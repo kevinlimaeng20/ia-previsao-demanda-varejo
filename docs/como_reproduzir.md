@@ -39,6 +39,17 @@ venv/bin/python analise/a0_previsoes_teste.py   # junta as previsões do teste e
 
 Cada bloco abaixo corresponde a uma seção do [relatório do estudo](relatorio_do_estudo.md). Dentro de um bloco, rode na ordem da tabela.
 
+Os `.parquet` intermediários (cerca de 300 MB) não vêm no repositório. Em um clone novo, cada script de avaliação precisa rodar depois dos que geram os arquivos que ele lê:
+
+- só `a0`: `a1`, `c1`, `e1`, `f1`, `f2` (e depois `f2b`), `h1`, `j1` e `l1`;
+- só os dados do repositório: `d1`, `i1` (e depois `i2`), `j0` e `k1`;
+- `b1` com os seis modelos: `b2`, e depois `e2` e `g1`; `c3` precisa também de `c2`;
+- `f3`: `f3b`;
+- `a0`, `b1` com os seis modelos, `f3 cruzado` e `m0`: `m1` a `m4` e `n1`;
+- `o1` e `o2`: `o3`.
+
+Rodando os blocos na ordem das tabelas, cada arquivo já existe quando é preciso.
+
 ### Perguntas 1 a 7
 
 | Script | O que responde | Saídas principais | Tempo |
