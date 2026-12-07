@@ -54,7 +54,7 @@ venv/bin/python analise/a0_previsoes_teste.py  # parte 2: base do período de te
 venv/bin/python analise/a1_assertividade.py    # e assim por diante: veja docs/como_reproduzir.md
 ```
 
-Rode tudo a partir da raiz do repositório. Para conferir os resultados sem rodar os modelos de novo, use as previsões que já estão em `previsoes/` e os scripts de avaliação listados em [Como reproduzir](docs/como_reproduzir.md).
+Rode tudo a partir da raiz do repositório. Na parte 1, os scripts de avaliação conferem os resultados sem rodar os modelos de novo, usando as previsões que já estão em `previsoes/`. Na parte 2, parte das avaliações lê previsões intermediárias que não vêm no repositório e precisa antes dos scripts que as geram; a ordem está em [Como reproduzir](docs/como_reproduzir.md).
 
 ## Versões anteriores e trabalho relacionado
 
