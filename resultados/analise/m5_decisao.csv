@@ -1,0 +1,73 @@
+nivel,servico_alvo,regra,custo_pct_venda_media,custo_pct_volume,servico,economia_vs_classico,IC_vs_classico,economia_vs_trad_calibrado,IC_vs_trad_calibrado
+item-loja,0.8,pedir a previsão central (sistema),32.574,20.548,56.262,-15.016,-17.6 a -12.3,-13.095,-14.7 a -11.2
+item-loja,0.8,estoque de segurança clássico: média móvel + z·desvio,28.322,17.003,80.253,0.0,0.0 a 0.0,1.67,0.6 a 2.6
+item-loja,0.8,tradicional calibrado: média móvel + margem histórica,28.803,18.666,79.611,-1.698,-2.7 a -0.6,0.0,0.0 a 0.0
+item-loja,0.8,faixa do Chronos-2 em conjunto,26.262,15.548,80.131,7.272,5.7 a 8.9,8.82,7.8 a 9.8
+item-loja,0.8,sistema + margem igual (proporcional à venda média),28.372,17.997,79.511,-0.177,-1.1 a 0.6,1.496,1.1 a 1.9
+item-loja,0.8,sistema + margem pela incerteza de cada item,26.329,15.815,79.496,7.035,5.6 a 8.5,8.588,7.7 a 9.5
+item-loja,0.8,sistema + margem adaptativa,26.328,15.815,79.481,7.04,5.6 a 8.6,8.592,7.7 a 9.5
+item-loja,0.8,sistema com preço e eventos + margem pela incerteza,26.325,15.812,79.494,7.049,5.6 a 8.6,8.601,7.7 a 9.5
+item-loja,0.8,Chronos-2 conjunto + margem pela incerteza,26.747,15.788,79.208,5.561,3.9 a 7.3,7.138,6.1 a 8.1
+item-loja,0.8,Chronos-2 conjunto + margem adaptativa,26.744,15.79,79.245,5.571,3.9 a 7.3,7.148,6.2 a 8.1
+item-loja,0.8,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem pela incerteza",25.996,15.418,79.406,8.21,6.7 a 9.8,9.743,8.8 a 10.7
+item-loja,0.8,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem adaptativa",25.996,15.418,79.419,8.213,6.7 a 9.8,9.746,8.8 a 10.7
+loja-departamento,0.8,pedir a previsão central (sistema),5.349,4.693,46.566,-32.365,-36.9 a -28.2,-28.715,-33.1 a -24.8
+loja-departamento,0.8,estoque de segurança clássico: média móvel + z·desvio,4.041,3.34,78.626,0.0,0.0 a 0.0,2.758,0.9 a 4.7
+loja-departamento,0.8,tradicional calibrado: média móvel + margem histórica,4.156,3.464,80.92,-2.836,-4.9 a -0.9,0.0,0.0 a 0.0
+loja-departamento,0.8,faixa do Chronos-2 em conjunto,2.941,2.45,72.184,27.215,23.4 a 30.6,29.223,24.9 a 33.0
+loja-departamento,0.8,sistema + margem igual (proporcional à venda média),3.937,3.262,81.058,2.571,-0.2 a 5.2,5.258,3.8 a 6.8
+loja-departamento,0.8,sistema + margem pela incerteza de cada item,3.648,3.098,79.89,9.717,6.6 a 12.6,12.207,9.7 a 14.5
+loja-departamento,0.8,sistema + margem adaptativa,3.652,3.103,79.657,9.64,6.5 a 12.5,12.132,9.6 a 14.5
+loja-departamento,0.8,sistema com preço e eventos + margem pela incerteza,3.648,3.096,79.863,9.737,6.7 a 12.6,12.227,9.8 a 14.5
+loja-departamento,0.8,Chronos-2 conjunto + margem pela incerteza,2.87,2.368,80.302,28.988,25.4 a 32.3,30.946,27.2 a 34.7
+loja-departamento,0.8,Chronos-2 conjunto + margem adaptativa,2.87,2.369,80.069,28.986,25.4 a 32.2,30.945,27.1 a 34.7
+loja-departamento,0.8,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem pela incerteza",3.058,2.49,80.137,24.327,21.9 a 26.7,26.414,23.5 a 29.1
+loja-departamento,0.8,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem adaptativa",3.06,2.492,79.849,24.288,21.8 a 26.7,26.376,23.5 a 29.0
+item-loja,0.9,pedir a previsão central (sistema),32.826,20.773,56.262,-65.621,-70.6 a -60.6,-49.211,-52.6 a -45.3
+item-loja,0.9,estoque de segurança clássico: média móvel + z·desvio,19.82,11.687,87.904,0.0,0.0 a 0.0,9.908,9.0 a 10.8
+item-loja,0.9,tradicional calibrado: média móvel + margem histórica,22.0,15.015,90.097,-10.998,-12.1 a -9.9,0.0,0.0 a 0.0
+item-loja,0.9,faixa do Chronos-2 em conjunto,18.438,10.731,89.753,6.974,5.2 a 8.8,16.191,14.9 a 17.6
+item-loja,0.9,sistema + margem igual (proporcional à venda média),21.736,14.611,90.069,-9.669,-10.8 a -8.6,1.197,0.9 a 1.5
+item-loja,0.9,sistema + margem pela incerteza de cada item,18.525,10.97,89.876,6.533,4.9 a 8.4,15.794,14.6 a 17.1
+item-loja,0.9,sistema + margem adaptativa,18.524,10.969,89.845,6.54,4.9 a 8.4,15.8,14.6 a 17.1
+item-loja,0.9,sistema com preço e eventos + margem pela incerteza,18.523,10.97,89.871,6.543,4.9 a 8.4,15.802,14.6 a 17.1
+item-loja,0.9,Chronos-2 conjunto + margem pela incerteza,18.888,11.082,89.808,4.702,2.9 a 6.6,14.144,12.7 a 15.6
+item-loja,0.9,Chronos-2 conjunto + margem adaptativa,18.887,11.08,89.795,4.706,2.9 a 6.6,14.147,12.8 a 15.6
+item-loja,0.9,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem pela incerteza",18.357,10.785,89.821,7.383,5.7 a 9.2,16.56,15.3 a 17.9
+item-loja,0.9,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem adaptativa",18.356,10.785,89.808,7.389,5.7 a 9.2,16.565,15.3 a 17.9
+loja-departamento,0.9,pedir a previsão central (sistema),5.485,4.846,46.566,-100.198,-110.9 a -90.4,-85.652,-96.3 a -76.2
+loja-departamento,0.9,estoque de segurança clássico: média móvel + z·desvio,2.74,2.199,87.871,0.0,0.0 a 0.0,7.266,3.6 a 10.6
+loja-departamento,0.9,tradicional calibrado: média móvel + margem histórica,2.955,2.422,91.044,-7.835,-11.9 a -3.7,0.0,0.0 a 0.0
+loja-departamento,0.9,faixa do Chronos-2 em conjunto,1.972,1.627,83.626,28.024,23.9 a 31.8,33.253,28.0 a 37.6
+loja-departamento,0.9,sistema + margem igual (proporcional à venda média),2.824,2.294,90.673,-3.071,-8.0 a 1.5,4.418,2.5 a 6.3
+loja-departamento,0.9,sistema + margem pela incerteza de cada item,2.41,2.056,90.151,12.054,6.7 a 16.8,18.444,14.2 a 22.3
+loja-departamento,0.9,sistema + margem adaptativa,2.413,2.059,90.014,11.946,6.5 a 16.7,18.344,14.1 a 22.2
+loja-departamento,0.9,sistema com preço e eventos + margem pela incerteza,2.409,2.054,90.151,12.074,6.8 a 16.8,18.462,14.3 a 22.3
+loja-departamento,0.9,Chronos-2 conjunto + margem pela incerteza,1.894,1.549,89.808,30.876,26.9 a 34.6,35.899,31.3 a 40.1
+loja-departamento,0.9,Chronos-2 conjunto + margem adaptativa,1.895,1.55,89.739,30.852,26.9 a 34.5,35.876,31.3 a 40.0
+loja-departamento,0.9,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem pela incerteza",2.025,1.643,89.478,26.085,23.0 a 28.7,31.455,28.0 a 34.6
+loja-departamento,0.9,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem adaptativa",2.026,1.644,89.396,26.059,23.0 a 28.7,31.431,27.9 a 34.6
+item-loja,0.95,pedir a previsão central (sistema),32.952,20.886,56.262,-149.668,-158.9 a -140.7,-107.415,-114.0 a -100.2
+item-loja,0.95,estoque de segurança clássico: média móvel + z·desvio,13.198,7.638,92.003,0.0,0.0 a 0.0,16.924,15.9 a 18.0
+item-loja,0.95,tradicional calibrado: média móvel + margem histórica,15.887,11.382,95.204,-20.371,-22.0 a -19.0,0.0,0.0 a 0.0
+item-loja,0.95,faixa do Chronos-2 em conjunto,12.089,6.91,94.886,8.407,6.6 a 10.4,23.908,22.4 a 25.5
+item-loja,0.95,sistema + margem igual (proporcional à venda média),15.759,11.182,95.207,-19.403,-21.0 a -18.0,0.805,0.4 a 1.2
+item-loja,0.95,sistema + margem pela incerteza de cada item,12.386,7.261,95.184,6.155,4.3 a 8.2,22.037,20.4 a 23.7
+item-loja,0.95,sistema + margem adaptativa,12.38,7.257,95.141,6.197,4.3 a 8.2,22.072,20.5 a 23.8
+item-loja,0.95,sistema com preço e eventos + margem pela incerteza,12.386,7.262,95.178,6.157,4.3 a 8.2,22.039,20.4 a 23.7
+item-loja,0.95,Chronos-2 conjunto + margem pela incerteza,12.673,7.422,95.143,3.983,1.9 a 6.2,20.232,18.6 a 22.0
+item-loja,0.95,Chronos-2 conjunto + margem adaptativa,12.668,7.414,95.098,4.016,2.0 a 6.2,20.26,18.6 a 22.0
+item-loja,0.95,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem pela incerteza",12.319,7.181,95.167,6.666,4.7 a 8.7,22.462,20.8 a 24.2
+item-loja,0.95,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem adaptativa",12.314,7.176,95.129,6.704,4.8 a 8.7,22.493,20.9 a 24.2
+loja-departamento,0.95,pedir a previsão central (sistema),5.553,4.922,46.566,-215.52,-240.3 a -194.0,-179.659,-203.4 a -158.6
+loja-departamento,0.95,estoque de segurança clássico: média móvel + z·desvio,1.76,1.367,92.692,0.0,0.0 a 0.0,11.366,6.4 a 16.1
+loja-departamento,0.95,tradicional calibrado: média móvel + margem histórica,1.986,1.593,94.986,-12.823,-19.2 a -6.8,0.0,0.0 a 0.0
+loja-departamento,0.95,faixa do Chronos-2 em conjunto,1.237,1.015,90.192,29.723,23.9 a 34.5,37.71,31.2 a 43.0
+loja-departamento,0.95,sistema + margem igual (proporcional à venda média),1.906,1.516,94.973,-8.278,-15.3 a -1.4,4.028,1.6 a 6.4
+loja-departamento,0.95,sistema + margem pela incerteza de cada item,1.498,1.287,95.192,14.867,6.6 a 21.2,24.543,18.3 a 29.8
+loja-departamento,0.95,sistema + margem adaptativa,1.5,1.289,95.11,14.794,6.5 a 21.2,24.478,18.2 a 29.7
+loja-departamento,0.95,sistema com preço e eventos + margem pela incerteza,1.498,1.286,95.179,14.899,6.7 a 21.2,24.571,18.4 a 29.8
+loja-departamento,0.95,Chronos-2 conjunto + margem pela incerteza,1.17,0.968,94.863,33.546,28.6 a 38.1,41.099,35.7 a 45.6
+loja-departamento,0.95,Chronos-2 conjunto + margem adaptativa,1.17,0.968,94.808,33.529,28.6 a 38.1,41.084,35.7 a 45.6
+loja-departamento,0.95,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem pela incerteza",1.259,1.035,94.78,28.475,24.0 a 32.4,36.604,32.1 a 40.6
+loja-departamento,0.95,"3 modelos (Chronos-2, LightGBM com preço, ETS) + margem adaptativa",1.26,1.036,94.739,28.414,23.9 a 32.3,36.55,32.1 a 40.6

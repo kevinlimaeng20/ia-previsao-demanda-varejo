@@ -1,0 +1,25 @@
+banco,servico_alvo,regra,custo,servico,economia_vs_faixa_pct,IC
+teste 2023–2025,0.8,faixa dos modelos,2.584,84.619,0.0,0.0 a 0.0
+teste 2023–2025,0.8,margem calibrada,2.48,80.94,4.003,2.5 a 5.4
+teste 2023–2025,0.8,média das duas,2.522,82.943,2.388,1.6 a 3.1
+teste 2023–2025,0.8,condicional (calibra se a faixa errou >2 pontos),2.514,81.33,2.69,1.5 a 3.8
+teste 2023–2025,0.9,faixa dos modelos,1.826,94.171,0.0,0.0 a 0.0
+teste 2023–2025,0.9,margem calibrada,1.686,91.483,7.678,5.4 a 9.6
+teste 2023–2025,0.9,média das duas,1.747,92.981,4.293,3.2 a 5.2
+teste 2023–2025,0.9,condicional (calibra se a faixa errou >2 pontos),1.707,91.562,6.505,4.4 a 8.3
+anual 2008–2026 sem 2020–21,0.8,faixa dos modelos,3.071,81.317,0.0,0.0 a 0.0
+anual 2008–2026 sem 2020–21,0.8,margem calibrada,3.168,84.756,-3.184,-3.7 a -2.7
+anual 2008–2026 sem 2020–21,0.8,média das duas,3.103,83.327,-1.055,-1.3 a -0.8
+anual 2008–2026 sem 2020–21,0.8,condicional (calibra se a faixa errou >2 pontos),3.17,84.939,-3.232,-3.7 a -2.7
+anual 2022–2026,0.8,faixa dos modelos,3.062,81.746,0.0,0.0 a 0.0
+anual 2022–2026,0.8,margem calibrada,3.069,82.164,-0.209,-0.8 a 0.4
+anual 2022–2026,0.8,média das duas,3.062,82.122,0.026,-0.2 a 0.3
+anual 2022–2026,0.8,condicional (calibra se a faixa errou >2 pontos),3.087,82.477,-0.81,-1.3 a -0.4
+anual 2008–2026 sem 2020–21,0.9,faixa dos modelos,2.047,90.828,0.0,0.0 a 0.0
+anual 2008–2026 sem 2020–21,0.9,margem calibrada,2.122,92.848,-3.685,-4.3 a -3.1
+anual 2008–2026 sem 2020–21,0.9,média das duas,2.073,91.995,-1.3,-1.6 a -1.0
+anual 2008–2026 sem 2020–21,0.9,condicional (calibra se a faixa errou >2 pontos),2.129,92.771,-4.04,-4.5 a -3.5
+anual 2022–2026,0.9,faixa dos modelos,2.113,92.157,0.0,0.0 a 0.0
+anual 2022–2026,0.9,margem calibrada,2.145,92.993,-1.509,-2.4 a -0.6
+anual 2022–2026,0.9,média das duas,2.125,92.586,-0.553,-1.0 a -0.1
+anual 2022–2026,0.9,condicional (calibra se a faixa errou >2 pontos),2.164,92.93,-2.398,-3.0 a -1.8

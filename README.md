@@ -1,0 +1,72 @@
+# IA na previsão de demanda: modelos, fatores externos e decisão de estoque no varejo brasileiro
+
+Francisco Kevin Lima Alves (Independent Researcher, Brazil)
+
+Este repositório reúne o código, os dados e os resultados de um estudo sobre previsão de demanda com IA no varejo brasileiro, em duas partes:
+
+- **Parte 1, modelos e fatores externos:** compara modelos pré-treinados usados sem treino (Chronos-Bolt small e base, TimesFM 2.5, Moirai 2.0 e Chronos-2) com métodos estatísticos (ingênuo sazonal, ETS, Theta e ARIMA), um LightGBM global ajustado e combinações. Testa 29 variáveis externas (economia, política, mercado mundial, clima e calendário), alinhadas pela data de divulgação, no LightGBM e no Chronos-2. Cada previsão vira uma decisão de estoque (modelo do jornaleiro).
+- **Parte 2, análises e decisão:** responde a perguntas práticas (assertividade, modelos, variáveis, simulação ano a ano, outliers) e testa melhorias para a previsão e para a decisão de estoque. Inclui a margem adaptativa e um teste com dados por produto e loja do Walmart (competição M5).
+
+A base são 171 séries mensais do volume de vendas da Pesquisa Mensal de Comércio (PMC/IBGE, jan/2000–ago/2026), com teste em 38 datas de previsão (jul/2022–ago/2025, 1 a 12 meses à frente) e uma simulação ano a ano de 2004 a 2025.
+
+## Principais resultados
+
+- **Dá para prever com assertividade, combinando modelos.** A mediana dos modelos erra 7,1% ao mês no teste e cerca de 6% no total do ano, contra 8,7% e 8,1% de repetir o ano anterior. A vantagem some quando a economia vira.
+- **O sistema completo erra 20% a 23% menos que repetir o ano anterior e corta o custo do estoque em 16% a 20%.** Quase todo o ganho de previsão vem do Chronos-2 prevendo as séries em conjunto.
+- **Na decisão de estoque, a margem pesa mais que o modelo.** Pedir a previsão central custou 35% a 61% mais que o método tradicional. Uma margem proporcional à incerteza de cada série custou cerca de 6% menos que uma margem igual para todas.
+- **A margem adaptativa (conformal adaptativo) foi a regra de pedido mais estável:** nunca ficou mais de 1,5% atrás da melhor regra em nenhum período testado, contra até 8,3% da faixa crua dos modelos.
+- **Por produto (Walmart), a conclusão se mantém.** O Chronos-2, sem treino, errou 5% menos que a média móvel por produto e 23% menos por departamento. A margem pela incerteza custou até 7% menos que o estoque de segurança clássico por produto e até 31% menos por departamento.
+- **Não ajudaram:**
+  - ajuste fino do modelo pré-treinado, que piorou de 4% a 11%;
+  - indicadores rápidos do Banco Central e do Ipeadata, que pioraram 3%;
+  - Google Trends e calendário de eventos, sem ganho;
+  - limpar outliers e corrigir o viés automaticamente, que pioraram.
+
+## Documentos
+
+| Documento | O que traz |
+|---|---|
+| [Relatório do estudo](docs/relatorio_do_estudo.md) | Perguntas, tabelas e conclusões das duas partes |
+| [Guia em 8 passos](docs/guia_8_passos.md) | Como aplicar o método numa empresa, com o exemplo em Python |
+| [Como reproduzir](docs/como_reproduzir.md) | Ambientes, ordem dos scripts, tempos e conferência |
+| [Dados](dados/README.md) | Fontes e datas de extração de cada arquivo |
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `codigo/` | Parte 1: scripts numerados na ordem de execução e `roda_tudo.sh` |
+| `analise/` | Parte 2: scripts das perguntas (`a`–`e`), dos testes de melhoria (`f`–`l`), do sistema completo (`m`) e dos testes disruptivos (`n`–`o`) |
+| `dados/` | Painel da PMC, arquivos brutos do SIDRA e dos fatores externos, painel de fatores, indicadores rápidos do Ipeadata e Google Trends |
+| `previsoes/` | Previsões da parte 1 (decis de todos os métodos e variantes: teste, validação, robustez e fatores externos) |
+| `resultados/` | Tabelas da parte 1; as da parte 2 ficam em `resultados/analise/` |
+| `figuras/`, `tabelas/` | Figuras e tabelas da parte 1 |
+| `logs/` | Registros de execução da parte 1, com os tempos |
+| `exemplos/` | Exemplo mínimo do guia: previsão com IA e quantidade a pedir |
+| `docs/` | Relatório, guia e instruções de reprodução |
+
+## Como reproduzir
+
+```bash
+python3.13 -m venv venv && venv/bin/pip install -r requirements.txt
+bash codigo/roda_tudo.sh                       # parte 1 completa: 10 a 12 horas em CPU
+venv/bin/python analise/a0_previsoes_teste.py  # parte 2: base do período de teste
+venv/bin/python analise/a1_assertividade.py    # e assim por diante: veja docs/como_reproduzir.md
+```
+
+Rode tudo a partir da raiz do repositório. Para conferir os resultados sem rodar os modelos de novo, use as previsões que já estão em `previsoes/` e os scripts de avaliação listados em [Como reproduzir](docs/como_reproduzir.md).
+
+## Versões anteriores e trabalho relacionado
+
+- A parte 1 foi publicada antes, em outubro de 2026, como pacote de reprodução próprio: [fm-external-factors-pmc](https://github.com/kevinlimaeng20/fm-external-factors-pmc) ([doi:10.5281/zenodo.23500176](https://doi.org/10.5281/zenodo.23500176)). Este repositório traz aquele conteúdo sem mudanças e acrescenta a parte 2.
+- Estudo inicial, só com tecidos, vestuário e calçados: [ia-demanda-sazonal-pmc](https://github.com/kevinlimaeng20/ia-demanda-sazonal-pmc).
+
+## Uso de IA generativa
+
+- **Parte 1:** um assistente de IA generativa (Claude, da Anthropic) ajudou a escrever e depurar o código, rodar os cálculos e redigir o texto. O autor desenhou o estudo, revisou o código e conferiu os resultados.
+- **Parte 2:** o autor definiu as perguntas e os testes e acompanhou as análises. O mesmo assistente escreveu e executou o código, conferiu os números contra os arquivos de resultados e redigiu os documentos.
+- **Calendário de eventos:** foi montado por IA de linguagem a partir de conhecimento geral (`analise/j0_eventos.py`) e é um rascunho a revisar.
+
+## Licença e citação
+
+Código sob a licença MIT (`LICENSE`). Os dados de origem seguem os termos de cada fonte, que deve ser citada. Para citar este trabalho, use `CITATION.cff`.

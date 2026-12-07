@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+venv/
+venv_moirai/
+# parte 1: arquivos grandes regenerados por 05_avaliacao.py e 07_decisao.py
+resultados/decisoes.parquet
+resultados/previsoes_avaliadas.parquet
+# parte 2: arquivos grandes regenerados pelos scripts de analise/
+resultados/analise/*.parquet
+resultados/analise/log_*.txt
+resultados/analise/outliers_detectados.csv
+# dados do M5 (baixar à parte)
+dados/m5/

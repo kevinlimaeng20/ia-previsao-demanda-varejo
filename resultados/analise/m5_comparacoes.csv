@@ -1,0 +1,15 @@
+nivel,comparacao,reducao_erro_pct,IC,pct_itens_melhor
+item-loja,LightGBM + preço e eventos × LightGBM,1.05,0.7 a 1.4,58.67
+item-loja,Sistema com preço e eventos × Sistema,0.02,0.0 a 0.0,51.73
+item-loja,Chronos-2 conjunto × Chronos-2,-0.24,-0.5 a 0.0,50.53
+item-loja,Chronos-2 conjunto + LightGBM com preço + ETS × Chronos-2 conjunto + LightGBM + ETS,0.22,0.2 a 0.3,56.93
+item-loja,Chronos-2 conjunto + LightGBM + ETS × Chronos-2 conjunto,-0.63,-1.1 a -0.2,56.93
+item-loja,Sistema × Estatísticos (mediana),0.61,0.5 a 0.7,74.73
+item-loja,Sistema × Chronos-2 conjunto,-3.03,-3.6 a -2.5,42.07
+loja-departamento,LightGBM + preço e eventos × LightGBM,3.58,1.2 a 6.3,50.0
+loja-departamento,Sistema com preço e eventos × Sistema,0.0,-0.0 a 0.0,37.14
+loja-departamento,Chronos-2 conjunto × Chronos-2,0.66,-0.7 a 2.1,51.43
+loja-departamento,Chronos-2 conjunto + LightGBM com preço + ETS × Chronos-2 conjunto + LightGBM + ETS,3.05,1.2 a 5.0,67.14
+loja-departamento,Chronos-2 conjunto + LightGBM + ETS × Chronos-2 conjunto,-6.98,-10.9 a -3.7,32.86
+loja-departamento,Sistema × Estatísticos (mediana),0.19,0.1 a 0.3,75.71
+loja-departamento,Sistema × Chronos-2 conjunto,-21.96,-28.6 a -16.2,21.43

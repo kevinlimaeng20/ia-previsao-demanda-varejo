@@ -1,0 +1,16 @@
+banco,regra,custo_pct_vendas,servico,economia_vs_tradicional_pct,IC_vs_tradicional,economia_vs_margem_fixa_pct,IC_vs_margem_fixa
+teste 2023–2025,pedir a previsão central,3.256,45.179,-61.444,-77.1 a -49.1,-80.646,-94.1 a -69.6
+teste 2023–2025,tradicional: repetir o ano anterior + margem histórica,2.016,89.777,0.0,0.0 a 0.0,-11.893,-15.7 a -8.0
+teste 2023–2025,faixa dos próprios modelos,1.826,94.171,9.453,2.5 a 16.2,-1.316,-8.5 a 5.4
+teste 2023–2025,margem igual para todas as séries,1.802,89.536,10.629,7.4 a 13.5,0.0,0.0 a 0.0
+teste 2023–2025,margem calibrada pela incerteza de cada série,1.686,91.483,16.405,11.5 a 21.2,6.463,1.8 a 11.1
+anual 2008–2026 sem 2020–21,pedir a previsão central,3.578,50.814,-35.227,-40.4 a -30.0,-58.085,-63.0 a -53.7
+anual 2008–2026 sem 2020–21,tradicional: repetir o ano anterior + margem histórica,2.646,93.526,0.0,0.0 a 0.0,-16.904,-19.8 a -14.0
+anual 2008–2026 sem 2020–21,faixa dos próprios modelos,2.047,90.828,22.644,19.7 a 25.9,9.568,7.2 a 12.3
+anual 2008–2026 sem 2020–21,margem igual para todas as séries,2.263,91.029,14.46,12.3 a 16.6,0.0,0.0 a 0.0
+anual 2008–2026 sem 2020–21,margem calibrada pela incerteza de cada série,2.122,92.848,19.794,16.8 a 23.1,6.236,3.9 a 9.1
+anual 2020–2021,pedir a previsão central,5.058,63.036,16.159,10.6 a 20.9,-20.418,-26.7 a -14.9
+anual 2020–2021,tradicional: repetir o ano anterior + margem histórica,6.033,84.162,0.0,0.0 a 0.0,-43.627,-51.5 a -36.4
+anual 2020–2021,faixa dos próprios modelos,4.224,89.644,29.985,25.7 a 33.7,-0.561,-6.3 a 4.4
+anual 2020–2021,margem igual para todas as séries,4.2,89.547,30.375,26.7 a 34.0,0.0,0.0 a 0.0
+anual 2020–2021,margem calibrada pela incerteza de cada série,4.32,90.838,28.389,24.1 a 32.3,-2.852,-8.7 a 2.1

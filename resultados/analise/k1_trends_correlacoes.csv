@@ -1,0 +1,241 @@
+ativ,termo,corr_bruta,corr_com_o_que_o_historico_nao_explica
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",calça jeans,0.252,0.06
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",celular,0.334,0.093
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",cesta básica,-0.124,-0.038
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",farmácia,-0.19,0.009
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",fogão,-0.036,-0.03
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",geladeira,0.056,-0.034
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",guarda roupa,0.086,-0.027
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",impressora,0.178,0.121
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",livro,0.254,0.05
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",material escolar,0.127,0.124
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",máquina de lavar,-0.165,-0.023
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",notebook,0.293,0.143
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",perfume,0.083,0.059
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",posto de gasolina,-0.082,-0.082
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",promoção,0.23,0.02
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",sofá,0.043,-0.093
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",supermercado,-0.049,-0.013
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",televisão,-0.185,-0.129
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",tênis,-0.183,-0.166
+"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",vestido,0.271,0.017
+Combustíveis e lubrificantes,calça jeans,0.15,0.193
+Combustíveis e lubrificantes,celular,0.186,0.14
+Combustíveis e lubrificantes,cesta básica,-0.273,-0.037
+Combustíveis e lubrificantes,farmácia,-0.242,-0.011
+Combustíveis e lubrificantes,fogão,-0.244,-0.094
+Combustíveis e lubrificantes,geladeira,-0.014,0.072
+Combustíveis e lubrificantes,guarda roupa,-0.058,-0.078
+Combustíveis e lubrificantes,impressora,0.215,0.284
+Combustíveis e lubrificantes,livro,0.206,0.143
+Combustíveis e lubrificantes,material escolar,0.006,0.052
+Combustíveis e lubrificantes,máquina de lavar,-0.195,-0.094
+Combustíveis e lubrificantes,notebook,0.048,0.0
+Combustíveis e lubrificantes,perfume,0.419,0.299
+Combustíveis e lubrificantes,posto de gasolina,-0.17,-0.194
+Combustíveis e lubrificantes,promoção,-0.08,0.04
+Combustíveis e lubrificantes,sofá,-0.016,0.04
+Combustíveis e lubrificantes,supermercado,-0.191,-0.156
+Combustíveis e lubrificantes,televisão,-0.074,0.089
+Combustíveis e lubrificantes,tênis,0.11,0.17
+Combustíveis e lubrificantes,vestido,0.132,0.052
+Eletrodomésticos,calça jeans,-0.278,-0.071
+Eletrodomésticos,celular,-0.139,-0.01
+Eletrodomésticos,cesta básica,-0.061,0.009
+Eletrodomésticos,farmácia,-0.368,-0.133
+Eletrodomésticos,fogão,-0.199,-0.115
+Eletrodomésticos,geladeira,-0.248,-0.117
+Eletrodomésticos,guarda roupa,-0.051,-0.102
+Eletrodomésticos,impressora,0.184,0.158
+Eletrodomésticos,livro,-0.302,-0.216
+Eletrodomésticos,material escolar,-0.233,0.003
+Eletrodomésticos,máquina de lavar,-0.355,-0.134
+Eletrodomésticos,notebook,0.292,0.06
+Eletrodomésticos,perfume,-0.131,0.056
+Eletrodomésticos,posto de gasolina,-0.062,-0.167
+Eletrodomésticos,promoção,-0.297,-0.119
+Eletrodomésticos,sofá,-0.138,-0.127
+Eletrodomésticos,supermercado,-0.286,-0.19
+Eletrodomésticos,televisão,-0.277,-0.119
+Eletrodomésticos,tênis,-0.379,-0.107
+Eletrodomésticos,vestido,-0.317,-0.253
+"Equipamentos e materiais para escritório, informática e comunicação",calça jeans,0.122,-0.013
+"Equipamentos e materiais para escritório, informática e comunicação",celular,0.274,0.051
+"Equipamentos e materiais para escritório, informática e comunicação",cesta básica,-0.218,-0.077
+"Equipamentos e materiais para escritório, informática e comunicação",farmácia,-0.398,-0.108
+"Equipamentos e materiais para escritório, informática e comunicação",fogão,-0.047,0.012
+"Equipamentos e materiais para escritório, informática e comunicação",geladeira,-0.09,-0.035
+"Equipamentos e materiais para escritório, informática e comunicação",guarda roupa,0.122,-0.014
+"Equipamentos e materiais para escritório, informática e comunicação",impressora,-0.104,0.027
+"Equipamentos e materiais para escritório, informática e comunicação",livro,-0.067,-0.03
+"Equipamentos e materiais para escritório, informática e comunicação",material escolar,-0.157,-0.026
+"Equipamentos e materiais para escritório, informática e comunicação",máquina de lavar,0.006,0.165
+"Equipamentos e materiais para escritório, informática e comunicação",notebook,0.525,0.155
+"Equipamentos e materiais para escritório, informática e comunicação",perfume,-0.24,-0.024
+"Equipamentos e materiais para escritório, informática e comunicação",posto de gasolina,-0.16,-0.058
+"Equipamentos e materiais para escritório, informática e comunicação",promoção,0.187,0.047
+"Equipamentos e materiais para escritório, informática e comunicação",sofá,-0.122,-0.167
+"Equipamentos e materiais para escritório, informática e comunicação",supermercado,-0.221,-0.178
+"Equipamentos e materiais para escritório, informática e comunicação",televisão,-0.335,-0.115
+"Equipamentos e materiais para escritório, informática e comunicação",tênis,-0.452,-0.118
+"Equipamentos e materiais para escritório, informática e comunicação",vestido,0.149,0.03
+Hipermercados e supermercados,calça jeans,0.01,-0.001
+Hipermercados e supermercados,celular,0.06,0.022
+Hipermercados e supermercados,cesta básica,-0.199,-0.059
+Hipermercados e supermercados,farmácia,-0.447,-0.128
+Hipermercados e supermercados,fogão,-0.275,-0.112
+Hipermercados e supermercados,geladeira,-0.238,-0.079
+Hipermercados e supermercados,guarda roupa,0.107,-0.024
+Hipermercados e supermercados,impressora,-0.201,-0.177
+Hipermercados e supermercados,livro,-0.146,-0.111
+Hipermercados e supermercados,material escolar,-0.213,-0.101
+Hipermercados e supermercados,máquina de lavar,-0.364,-0.27
+Hipermercados e supermercados,notebook,0.188,0.033
+Hipermercados e supermercados,perfume,0.009,-0.002
+Hipermercados e supermercados,posto de gasolina,0.017,0.043
+Hipermercados e supermercados,promoção,0.15,0.038
+Hipermercados e supermercados,sofá,-0.112,-0.18
+Hipermercados e supermercados,supermercado,-0.065,0.125
+Hipermercados e supermercados,televisão,-0.318,-0.074
+Hipermercados e supermercados,tênis,-0.399,-0.178
+Hipermercados e supermercados,vestido,0.061,-0.053
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",calça jeans,0.051,0.012
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",celular,0.089,0.02
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",cesta básica,-0.219,-0.061
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",farmácia,-0.467,-0.124
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",fogão,-0.245,-0.088
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",geladeira,-0.227,-0.071
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",guarda roupa,0.132,-0.021
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",impressora,-0.196,-0.169
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",livro,-0.12,-0.094
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",material escolar,-0.204,-0.088
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",máquina de lavar,-0.346,-0.251
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",notebook,0.217,0.045
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",perfume,-0.005,-0.004
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",posto de gasolina,0.005,0.038
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",promoção,0.184,0.034
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",sofá,-0.11,-0.187
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",supermercado,-0.05,0.134
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",televisão,-0.327,-0.072
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",tênis,-0.42,-0.182
+"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",vestido,0.087,-0.047
+"Livros, jornais, revistas e papelaria",calça jeans,0.354,0.188
+"Livros, jornais, revistas e papelaria",celular,0.358,0.158
+"Livros, jornais, revistas e papelaria",cesta básica,-0.446,-0.052
+"Livros, jornais, revistas e papelaria",farmácia,-0.481,-0.086
+"Livros, jornais, revistas e papelaria",fogão,-0.124,0.054
+"Livros, jornais, revistas e papelaria",geladeira,-0.14,-0.085
+"Livros, jornais, revistas e papelaria",guarda roupa,0.114,0.019
+"Livros, jornais, revistas e papelaria",impressora,0.145,0.193
+"Livros, jornais, revistas e papelaria",livro,0.054,0.006
+"Livros, jornais, revistas e papelaria",material escolar,0.004,0.146
+"Livros, jornais, revistas e papelaria",máquina de lavar,-0.207,-0.075
+"Livros, jornais, revistas e papelaria",notebook,0.277,0.119
+"Livros, jornais, revistas e papelaria",perfume,0.268,0.181
+"Livros, jornais, revistas e papelaria",posto de gasolina,-0.129,-0.139
+"Livros, jornais, revistas e papelaria",promoção,0.126,0.0
+"Livros, jornais, revistas e papelaria",sofá,-0.049,0.024
+"Livros, jornais, revistas e papelaria",supermercado,-0.24,-0.162
+"Livros, jornais, revistas e papelaria",televisão,-0.174,0.015
+"Livros, jornais, revistas e papelaria",tênis,-0.194,0.04
+"Livros, jornais, revistas e papelaria",vestido,0.38,0.128
+Móveis,calça jeans,-0.243,-0.089
+Móveis,celular,-0.173,-0.118
+Móveis,cesta básica,0.103,0.16
+Móveis,farmácia,-0.151,-0.082
+Móveis,fogão,-0.082,-0.007
+Móveis,geladeira,-0.179,-0.03
+Móveis,guarda roupa,-0.044,-0.069
+Móveis,impressora,0.097,0.175
+Móveis,livro,-0.161,-0.081
+Móveis,material escolar,-0.021,0.075
+Móveis,máquina de lavar,-0.252,-0.131
+Móveis,notebook,0.101,0.083
+Móveis,perfume,-0.262,-0.113
+Móveis,posto de gasolina,-0.155,-0.202
+Móveis,promoção,-0.163,-0.076
+Móveis,sofá,0.076,-0.053
+Móveis,supermercado,-0.254,-0.129
+Móveis,televisão,-0.086,0.003
+Móveis,tênis,-0.143,-0.103
+Móveis,vestido,-0.169,-0.17
+Móveis e eletrodomésticos,calça jeans,0.001,0.038
+Móveis e eletrodomésticos,celular,0.189,0.067
+Móveis e eletrodomésticos,cesta básica,-0.131,0.042
+Móveis e eletrodomésticos,farmácia,-0.454,-0.131
+Móveis e eletrodomésticos,fogão,-0.174,-0.053
+Móveis e eletrodomésticos,geladeira,-0.124,-0.092
+Móveis e eletrodomésticos,guarda roupa,0.16,-0.082
+Móveis e eletrodomésticos,impressora,-0.039,0.103
+Móveis e eletrodomésticos,livro,-0.337,-0.111
+Móveis e eletrodomésticos,material escolar,-0.191,0.059
+Móveis e eletrodomésticos,máquina de lavar,-0.111,-0.06
+Móveis e eletrodomésticos,notebook,0.361,0.059
+Móveis e eletrodomésticos,perfume,-0.231,0.06
+Móveis e eletrodomésticos,posto de gasolina,-0.142,-0.127
+Móveis e eletrodomésticos,promoção,0.054,-0.002
+Móveis e eletrodomésticos,sofá,-0.063,-0.125
+Móveis e eletrodomésticos,supermercado,-0.35,-0.189
+Móveis e eletrodomésticos,televisão,-0.42,-0.079
+Móveis e eletrodomésticos,tênis,-0.455,-0.103
+Móveis e eletrodomésticos,vestido,0.001,-0.089
+Outros artigos de uso pessoal e doméstico,calça jeans,0.096,-0.032
+Outros artigos de uso pessoal e doméstico,celular,0.066,-0.117
+Outros artigos de uso pessoal e doméstico,cesta básica,0.091,0.148
+Outros artigos de uso pessoal e doméstico,farmácia,-0.22,-0.125
+Outros artigos de uso pessoal e doméstico,fogão,0.048,-0.068
+Outros artigos de uso pessoal e doméstico,geladeira,-0.021,-0.041
+Outros artigos de uso pessoal e doméstico,guarda roupa,0.191,-0.038
+Outros artigos de uso pessoal e doméstico,impressora,-0.053,-0.018
+Outros artigos de uso pessoal e doméstico,livro,-0.171,-0.135
+Outros artigos de uso pessoal e doméstico,material escolar,-0.037,-0.071
+Outros artigos de uso pessoal e doméstico,máquina de lavar,0.002,-0.061
+Outros artigos de uso pessoal e doméstico,notebook,0.5,0.135
+Outros artigos de uso pessoal e doméstico,perfume,-0.258,-0.093
+Outros artigos de uso pessoal e doméstico,posto de gasolina,-0.021,-0.004
+Outros artigos de uso pessoal e doméstico,promoção,0.119,-0.039
+Outros artigos de uso pessoal e doméstico,sofá,0.059,-0.076
+Outros artigos de uso pessoal e doméstico,supermercado,-0.059,-0.061
+Outros artigos de uso pessoal e doméstico,televisão,-0.233,-0.097
+Outros artigos de uso pessoal e doméstico,tênis,-0.328,-0.126
+Outros artigos de uso pessoal e doméstico,vestido,0.099,-0.123
+"Tecidos, vestuário e calçados",calça jeans,0.177,0.095
+"Tecidos, vestuário e calçados",celular,0.092,0.044
+"Tecidos, vestuário e calçados",cesta básica,-0.039,0.091
+"Tecidos, vestuário e calçados",farmácia,-0.168,-0.149
+"Tecidos, vestuário e calçados",fogão,-0.107,0.001
+"Tecidos, vestuário e calçados",geladeira,-0.079,-0.077
+"Tecidos, vestuário e calçados",guarda roupa,-0.024,-0.05
+"Tecidos, vestuário e calçados",impressora,0.11,0.116
+"Tecidos, vestuário e calçados",livro,-0.067,-0.052
+"Tecidos, vestuário e calçados",material escolar,-0.031,0.096
+"Tecidos, vestuário e calçados",máquina de lavar,0.01,0.011
+"Tecidos, vestuário e calçados",notebook,0.235,0.097
+"Tecidos, vestuário e calçados",perfume,0.03,0.026
+"Tecidos, vestuário e calçados",posto de gasolina,0.005,0.018
+"Tecidos, vestuário e calçados",promoção,0.019,-0.036
+"Tecidos, vestuário e calçados",sofá,-0.025,-0.074
+"Tecidos, vestuário e calçados",supermercado,-0.329,-0.215
+"Tecidos, vestuário e calçados",televisão,-0.109,-0.093
+"Tecidos, vestuário e calçados",tênis,-0.002,0.021
+"Tecidos, vestuário e calçados",vestido,0.188,0.073
+Varejo total,calça jeans,0.129,0.063
+Varejo total,celular,0.212,0.027
+Varejo total,cesta básica,-0.178,0.05
+Varejo total,farmácia,-0.478,-0.141
+Varejo total,fogão,-0.231,-0.119
+Varejo total,geladeira,-0.145,-0.075
+Varejo total,guarda roupa,0.144,-0.092
+Varejo total,impressora,-0.047,-0.017
+Varejo total,livro,-0.145,-0.106
+Varejo total,material escolar,-0.163,-0.029
+Varejo total,máquina de lavar,-0.246,-0.19
+Varejo total,notebook,0.374,0.083
+Varejo total,perfume,-0.043,0.048
+Varejo total,posto de gasolina,-0.084,-0.036
+Varejo total,promoção,0.142,-0.018
+Varejo total,sofá,-0.064,-0.199
+Varejo total,supermercado,-0.242,-0.036
+Varejo total,televisão,-0.39,-0.076
+Varejo total,tênis,-0.39,-0.11
+Varejo total,vestido,0.145,-0.096

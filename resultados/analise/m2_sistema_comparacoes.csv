@@ -1,0 +1,29 @@
+banco,comparacao,medida,economia_pct,IC_economia,pct_series_melhoram
+teste 2023–2025,Sistema final × R0 Tradicional: repetir o ano anterior + margem histórica,"custo do estoque, serviço 80%",14.64,11.2 a 18.2,80.12
+teste 2023–2025,Sistema final × R0 Tradicional: repetir o ano anterior + margem histórica,"custo do estoque, serviço 90%",16.41,11.5 a 21.2,76.02
+teste 2023–2025,Sistema final × R1 Combinação original + faixa dos modelos,"custo do estoque, serviço 80%",9.74,7.3 a 11.9,78.95
+teste 2023–2025,Sistema final × R1 Combinação original + faixa dos modelos,"custo do estoque, serviço 90%",13.69,10.6 a 16.5,81.87
+teste 2023–2025,R3 + Chronos-2 em conjunto × R1 Combinação original + faixa dos modelos,erro da previsão (MASE),4.66,3.8 a 5.5,81.87
+teste 2023–2025,R3 + Chronos-2 em conjunto × R0 Tradicional: repetir o ano anterior + margem histórica,erro da previsão (MASE),22.98,20.4 a 25.7,90.64
+teste 2023–2025,R4 + correção de viés (atividade+mes) × R3 + Chronos-2 em conjunto,erro da previsão (MASE),-8.31,-10.7 a -5.9,28.07
+anual 2008–2026 sem 2020–21,Sistema final × R0 Tradicional: repetir o ano anterior + margem histórica,"custo do estoque, serviço 80%",17.02,14.7 a 19.6,91.81
+anual 2008–2026 sem 2020–21,Sistema final × R0 Tradicional: repetir o ano anterior + margem histórica,"custo do estoque, serviço 90%",19.79,16.8 a 23.1,91.23
+anual 2008–2026 sem 2020–21,Sistema final × R1 Combinação original + faixa dos modelos,"custo do estoque, serviço 80%",-2.19,-2.7 a -1.6,29.24
+anual 2008–2026 sem 2020–21,Sistema final × R1 Combinação original + faixa dos modelos,"custo do estoque, serviço 90%",-2.7,-3.4 a -2.1,23.98
+anual 2008–2026 sem 2020–21,R3 + Chronos-2 em conjunto × R1 Combinação original + faixa dos modelos,erro da previsão (MASE),1.06,0.9 a 1.3,74.85
+anual 2008–2026 sem 2020–21,R3 + Chronos-2 em conjunto × R0 Tradicional: repetir o ano anterior + margem histórica,erro da previsão (MASE),20.34,18.5 a 22.2,97.08
+anual 2008–2026 sem 2020–21,R4 + correção de viés (atividade+mes) × R3 + Chronos-2 em conjunto,erro da previsão (MASE),-1.69,-3.1 a -0.3,48.54
+anual 2020–2021,Sistema final × R0 Tradicional: repetir o ano anterior + margem histórica,"custo do estoque, serviço 80%",20.54,17.2 a 23.8,90.64
+anual 2020–2021,Sistema final × R0 Tradicional: repetir o ano anterior + margem histórica,"custo do estoque, serviço 90%",28.39,24.1 a 32.3,89.47
+anual 2020–2021,Sistema final × R1 Combinação original + faixa dos modelos,"custo do estoque, serviço 80%",-0.88,-1.5 a -0.3,38.6
+anual 2020–2021,Sistema final × R1 Combinação original + faixa dos modelos,"custo do estoque, serviço 90%",-2.07,-3.1 a -1.1,33.92
+anual 2020–2021,R3 + Chronos-2 em conjunto × R1 Combinação original + faixa dos modelos,erro da previsão (MASE),0.18,-0.2 a 0.5,56.14
+anual 2020–2021,R3 + Chronos-2 em conjunto × R0 Tradicional: repetir o ano anterior + margem histórica,erro da previsão (MASE),18.02,15.3 a 20.8,83.04
+anual 2020–2021,R4 + correção de viés (atividade+mes) × R3 + Chronos-2 em conjunto,erro da previsão (MASE),0.09,-1.3 a 1.4,53.8
+anual 2022–2026,Sistema final × R0 Tradicional: repetir o ano anterior + margem histórica,"custo do estoque, serviço 80%",16.5,12.9 a 20.1,83.04
+anual 2022–2026,Sistema final × R0 Tradicional: repetir o ano anterior + margem histórica,"custo do estoque, serviço 90%",19.75,15.1 a 24.2,83.63
+anual 2022–2026,Sistema final × R1 Combinação original + faixa dos modelos,"custo do estoque, serviço 80%",0.42,-0.3 a 1.1,52.05
+anual 2022–2026,Sistema final × R1 Combinação original + faixa dos modelos,"custo do estoque, serviço 90%",-0.83,-1.7 a 0.1,37.43
+anual 2022–2026,R3 + Chronos-2 em conjunto × R1 Combinação original + faixa dos modelos,erro da previsão (MASE),0.9,0.5 a 1.2,65.5
+anual 2022–2026,R3 + Chronos-2 em conjunto × R0 Tradicional: repetir o ano anterior + margem histórica,erro da previsão (MASE),18.88,16.4 a 21.2,87.72
+anual 2022–2026,R4 + correção de viés (atividade+mes) × R3 + Chronos-2 em conjunto,erro da previsão (MASE),-9.47,-11.8 a -7.0,25.73

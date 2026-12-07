@@ -1,0 +1,127 @@
+banco,recorte,grupo,pct_acima,vies_mediano_pct
+teste,modelo,ARIMA,45.1,-0.76
+teste,modelo,Chronos-2,43.62,-0.98
+teste,modelo,Chronos-2 conjunto,46.64,-0.5
+teste,modelo,Chronos-Bolt M,50.17,0.03
+teste,modelo,Chronos-Bolt P,52.95,0.53
+teste,modelo,ETS,42.49,-1.25
+teste,modelo,Ingênuo sazonal,35.41,-2.6
+teste,modelo,LightGBM,51.08,0.17
+teste,modelo,LightGBM + fatores,46.97,-0.45
+teste,modelo,LightGBM + fatores sel.,49.08,-0.14
+teste,modelo,Moirai 2.0,45.25,-0.73
+teste,modelo,Theta,45.37,-0.78
+teste,modelo,TimesFM 2.5,42.0,-1.3
+anual,modelo,ARIMA,52.23,0.43
+anual,modelo,Chronos-2,47.78,-0.4
+anual,modelo,Chronos-2 conjunto,45.65,-0.78
+anual,modelo,Chronos-Bolt M,57.66,1.73
+anual,modelo,Chronos-Bolt P,59.04,2.09
+anual,modelo,ETS,41.88,-1.61
+anual,modelo,Ingênuo sazonal,35.68,-3.36
+anual,modelo,LightGBM,57.02,1.32
+anual,modelo,Theta,42.21,-1.56
+anual,modelo,TimesFM 2.5,43.77,-1.21
+teste,h,1,52.4,0.27
+teste,h,2,50.78,0.11
+teste,h,3,48.78,-0.15
+teste,h,4,46.69,-0.44
+teste,h,5,46.34,-0.54
+teste,h,6,46.37,-0.5
+teste,h,7,45.15,-0.73
+teste,h,8,44.03,-0.89
+teste,h,9,44.49,-0.82
+teste,h,10,44.37,-0.96
+teste,h,11,43.12,-1.06
+teste,h,12,43.58,-1.05
+teste,ano,2022,57.78,1.01
+teste,ano,2023,50.53,0.09
+teste,ano,2024,38.26,-1.72
+teste,ano,2025,49.52,-0.06
+teste,ano,2026,47.43,-0.33
+teste,ativ,"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",39.93,-1.08
+teste,ativ,Combustíveis e lubrificantes,54.77,0.61
+teste,ativ,Eletrodomésticos,33.4,-3.28
+teste,ativ,"Equipamentos e materiais para escritório, informática e comunicação",52.75,1.06
+teste,ativ,Hipermercados e supermercados,36.74,-1.29
+teste,ativ,"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",36.12,-1.19
+teste,ativ,"Livros, jornais, revistas e papelaria",60.59,3.53
+teste,ativ,Móveis,52.13,0.6
+teste,ativ,Móveis e eletrodomésticos,43.64,-1.15
+teste,ativ,Outros artigos de uso pessoal e doméstico,52.68,0.58
+teste,ativ,"Tecidos, vestuário e calçados",52.65,0.53
+teste,ativ,Varejo total,43.73,-0.51
+teste,mes,1,48.63,-0.14
+teste,mes,2,50.25,0.06
+teste,mes,3,41.2,-1.33
+teste,mes,4,41.52,-1.26
+teste,mes,5,35.95,-2.04
+teste,mes,6,50.26,0.04
+teste,mes,7,44.06,-0.74
+teste,mes,8,46.63,-0.44
+teste,mes,9,54.85,0.66
+teste,mes,10,46.29,-0.51
+teste,mes,11,35.29,-2.05
+teste,mes,12,61.19,1.65
+teste,nivel,Brasil,47.13,-0.25
+teste,nivel,Estado,46.28,-0.55
+anual,h,1,52.71,0.36
+anual,h,2,57.53,1.21
+anual,h,3,49.24,-0.17
+anual,h,4,53.47,0.68
+anual,h,5,47.37,-0.48
+anual,h,6,54.78,0.78
+anual,h,7,50.32,0.06
+anual,h,8,50.2,0.07
+anual,h,9,52.66,0.43
+anual,h,10,46.79,-0.66
+anual,h,11,41.02,-1.69
+anual,h,12,49.62,-0.13
+anual,ano,2005,32.44,-4.18
+anual,ano,2006,46.05,-0.82
+anual,ano,2007,30.29,-3.34
+anual,ano,2008,34.71,-2.27
+anual,ano,2009,41.49,-1.33
+anual,ano,2010,26.84,-2.99
+anual,ano,2011,54.08,0.52
+anual,ano,2012,34.66,-2.27
+anual,ano,2013,54.48,0.64
+anual,ano,2014,70.71,3.24
+anual,ano,2015,91.08,9.23
+anual,ano,2016,86.55,7.19
+anual,ano,2017,35.87,-3.62
+anual,ano,2018,53.61,0.56
+anual,ano,2019,50.49,0.06
+anual,ano,2020,54.48,1.03
+anual,ano,2021,71.59,5.17
+anual,ano,2022,41.81,-1.6
+anual,ano,2023,44.69,-0.99
+anual,ano,2024,31.82,-2.97
+anual,ano,2025,47.66,-0.27
+anual,ano,2026,56.14,0.66
+anual,ativ,"Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",45.45,-0.59
+anual,ativ,Combustíveis e lubrificantes,56.24,1.0
+anual,ativ,Eletrodomésticos,53.8,1.02
+anual,ativ,"Equipamentos e materiais para escritório, informática e comunicação",57.66,3.89
+anual,ativ,Hipermercados e supermercados,50.0,0.0
+anual,ativ,"Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",49.32,-0.12
+anual,ativ,"Livros, jornais, revistas e papelaria",57.08,3.01
+anual,ativ,Móveis,59.77,3.51
+anual,ativ,Móveis e eletrodomésticos,47.04,-0.6
+anual,ativ,Outros artigos de uso pessoal e doméstico,49.19,-0.23
+anual,ativ,"Tecidos, vestuário e calçados",48.14,-0.4
+anual,ativ,Varejo total,44.93,-0.64
+anual,mes,1,52.71,0.36
+anual,mes,2,57.53,1.21
+anual,mes,3,49.24,-0.17
+anual,mes,4,53.47,0.68
+anual,mes,5,47.37,-0.48
+anual,mes,6,54.78,0.78
+anual,mes,7,50.32,0.06
+anual,mes,8,50.2,0.07
+anual,mes,9,52.66,0.43
+anual,mes,10,46.79,-0.66
+anual,mes,11,41.02,-1.69
+anual,mes,12,49.62,-0.13
+anual,nivel,Brasil,49.23,-0.13
+anual,nivel,Estado,50.63,0.13

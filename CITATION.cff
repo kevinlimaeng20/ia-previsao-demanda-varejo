@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Se usar este código ou estes dados, cite como abaixo."
+title: "IA na previsão de demanda: modelos, fatores externos e decisão de estoque no varejo brasileiro"
+authors:
+  - family-names: Alves
+    given-names: Francisco Kevin Lima
+    affiliation: "Independent Researcher, Brazil"
+version: "v1"
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/kevinlimaeng20/ia-previsao-demanda-varejo"
+keywords: [previsão de demanda, varejo, modelos pré-treinados, fatores externos, Chronos-2, combinação de previsões, decisão de estoque, conformal adaptativo, M5]
+references:
+  - type: software
+    title: "Foundation models, external factors and production planning decisions: reproduction package"
+    authors:
+      - family-names: Alves
+        given-names: Francisco Kevin Lima
+    doi: 10.5281/zenodo.23500176
+    repository-code: "https://github.com/kevinlimaeng20/fm-external-factors-pmc"

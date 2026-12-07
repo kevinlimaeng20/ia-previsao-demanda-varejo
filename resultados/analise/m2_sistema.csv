@@ -1,0 +1,46 @@
+banco,sistema,MAPE,MASE_rel_ingenuo,pct_acima,cobertura80,perda_quantilica_pct,custo_80,servico_80,custo_90,servico_90,custo_95,servico_95
+teste 2023–2025,R0 Tradicional: repetir o ano anterior + margem histórica,8.122,1.0,33.105,83.763,3.296,2.906,79.673,2.016,89.777,1.364,95.007
+teste 2023–2025,R1 Combinação original + faixa dos modelos,6.568,0.808,45.427,91.326,2.727,2.748,85.358,1.953,94.324,,
+teste 2023–2025,R2 + LightGBM com fatores,6.387,0.777,45.325,91.209,2.625,2.623,85.022,1.858,94.339,,
+teste 2023–2025,R3 + Chronos-2 em conjunto,6.349,0.77,45.179,90.953,2.598,2.584,84.619,1.826,94.171,,
+teste 2023–2025,R4 + correção de viés (atividade+mes),6.78,0.834,51.203,88.411,2.733,2.7,85.751,1.884,94.302,,
+teste 2023–2025,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,6.349,0.77,45.179,83.594,2.564,2.48,80.94,1.686,91.483,1.082,95.755
+teste 2023–2025,R5b R4 + margem calibrada (com correção de viés),6.78,0.834,51.203,79.935,2.765,2.647,83.832,1.787,92.75,1.14,96.354
+teste 2023–2025,R5c R3 + margem igual para todas as séries,6.349,0.77,45.179,83.318,2.677,2.506,80.169,1.802,89.536,1.232,94.666
+teste 2023–2025,"V1 Enxuto: ETS, Theta, ARIMA, Chronos-2 conjunto, LightGBM + margem calibrada",6.448,0.779,43.773,84.199,2.652,2.587,81.249,1.781,91.579,1.149,95.974
+teste 2023–2025,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",6.633,0.808,43.153,84.3,2.784,2.783,81.939,1.939,91.745,1.253,96.071
+teste 2023–2025,V3 Só Chronos-2 conjunto + margem calibrada,6.488,0.783,45.438,82.263,2.601,2.517,79.892,1.701,90.581,1.081,95.307
+teste 2023–2025,"V4 Só estatísticos: ETS, Theta, ARIMA + margem calibrada",6.982,0.853,42.771,84.482,3.0,3.048,82.297,2.149,91.974,1.399,96.154
+anual 2008–2026 sem 2020–21,R0 Tradicional: repetir o ano anterior + margem histórica,9.837,1.0,37.856,76.952,4.204,3.764,87.048,2.62,93.526,1.752,96.588
+anual 2008–2026 sem 2020–21,R1 Combinação original + faixa dos modelos,8.129,0.805,51.352,79.949,3.231,3.031,81.734,2.02,91.125,,
+anual 2008–2026 sem 2020–21,R3 + Chronos-2 em conjunto,8.039,0.797,50.814,80.042,3.196,3.005,81.317,2.002,90.828,,
+anual 2008–2026 sem 2020–21,R4 + correção de viés (atividade+mes),8.082,0.81,51.683,79.024,3.213,3.135,79.708,2.141,88.799,,
+anual 2008–2026 sem 2020–21,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,8.039,0.797,50.814,80.153,3.334,3.103,84.756,2.079,92.848,1.319,96.557
+anual 2008–2026 sem 2020–21,R5b R4 + margem calibrada (com correção de viés),8.082,0.81,51.683,80.775,3.273,3.209,80.803,2.235,89.907,1.456,94.525
+anual 2008–2026 sem 2020–21,R5c R3 + margem igual para todas as séries,8.039,0.797,50.814,78.059,3.41,3.132,82.968,2.23,91.029,1.5,95.19
+anual 2008–2026 sem 2020–21,"V1 Enxuto: ETS, Theta, ARIMA, Chronos-2 conjunto, LightGBM + margem calibrada",8.009,0.795,48.574,81.301,3.378,3.179,85.468,2.147,93.309,1.368,96.699
+anual 2008–2026 sem 2020–21,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",8.126,0.807,45.874,81.27,3.482,3.302,85.363,2.227,93.232,1.418,96.709
+anual 2008–2026 sem 2020–21,V3 Só Chronos-2 conjunto + margem calibrada,7.987,0.797,47.748,80.095,3.386,3.19,86.102,2.14,93.368,1.355,96.684
+anual 2008–2026 sem 2020–21,"V4 Só estatísticos: ETS, Theta, ARIMA + margem calibrada",8.51,0.84,45.075,81.886,3.682,3.531,85.146,2.405,93.077,1.544,96.622
+anual 2020–2021,R0 Tradicional: repetir o ano anterior + margem histórica,24.966,1.0,50.463,60.478,11.51,8.649,77.632,6.033,84.162,4.238,88.84
+anual 2020–2021,R1 Combinação original + faixa dos modelos,22.433,0.821,63.231,65.521,9.468,6.812,83.187,4.232,89.644,,
+anual 2020–2021,R3 + Chronos-2 em conjunto,22.398,0.82,63.036,65.643,9.468,6.783,83.309,4.224,89.644,,
+anual 2020–2021,R4 + correção de viés (atividade+mes),22.047,0.819,57.505,65.156,9.341,6.663,79.142,4.109,87.208,,
+anual 2020–2021,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,22.398,0.82,63.036,70.297,9.321,6.872,84.332,4.32,90.838,2.609,94.542
+anual 2020–2021,R5b R4 + margem calibrada (com correção de viés),22.047,0.819,57.505,69.737,9.247,6.758,80.556,4.262,90.253,2.603,95.102
+anual 2020–2021,R5c R3 + margem igual para todas as séries,22.398,0.82,63.036,63.938,9.84,6.506,81.628,4.2,89.547,2.676,93.421
+anual 2020–2021,"V1 Enxuto: ETS, Theta, ARIMA, Chronos-2 conjunto, LightGBM + margem calibrada",22.361,0.821,61.014,70.541,9.508,7.121,84.673,4.498,90.911,2.718,94.591
+anual 2020–2021,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",22.259,0.814,60.429,71.735,9.609,7.389,86.111,4.661,91.618,2.819,94.956
+anual 2020–2021,V3 Só Chronos-2 conjunto + margem calibrada,23.3,0.841,64.108,71.321,10.232,7.535,88.743,4.735,93.567,2.86,96.248
+anual 2020–2021,"V4 Só estatísticos: ETS, Theta, ARIMA + margem calibrada",22.358,0.827,58.918,72.1,9.586,7.668,84.43,4.875,90.229,2.946,94.566
+anual 2022–2026,R0 Tradicional: repetir o ano anterior + margem histórica,9.321,1.0,38.033,84.545,3.931,3.675,86.769,2.673,93.39,1.877,96.512
+anual 2022–2026,R1 Combinação original + faixa dos modelos,7.8,0.819,43.39,88.116,3.171,3.082,81.475,2.127,92.116,,
+anual 2022–2026,R3 + Chronos-2 em conjunto,7.74,0.811,43.588,88.2,3.149,3.062,81.746,2.113,92.157,,
+anual 2022–2026,R4 + correção de viés (atividade+mes),8.26,0.888,47.086,85.558,3.322,3.232,80.201,2.22,90.727,,
+anual 2022–2026,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,7.74,0.811,43.588,90.852,3.227,3.069,82.164,2.145,92.993,1.408,96.94
+anual 2022–2026,R5b R4 + margem calibrada (com correção de viés),8.26,0.888,47.086,89.547,3.395,3.284,82.456,2.325,93.191,1.535,97.431
+anual 2022–2026,R5c R3 + margem igual para todas as séries,7.74,0.811,43.588,82.425,3.253,3.066,77.245,2.24,88.565,1.538,94.121
+anual 2022–2026,"V1 Enxuto: ETS, Theta, ARIMA, Chronos-2 conjunto, LightGBM + margem calibrada",7.864,0.822,41.98,92.074,3.343,3.243,84.336,2.31,94.215,1.519,97.41
+anual 2022–2026,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",8.124,0.854,39.265,92.116,3.539,3.502,84.952,2.497,94.35,1.644,97.703
+anual 2022–2026,V3 Só Chronos-2 conjunto + margem calibrada,7.696,0.795,46.523,91.218,3.167,3.136,85.693,2.192,94.507,1.435,97.64
+anual 2022–2026,"V4 Só estatísticos: ETS, Theta, ARIMA + margem calibrada",8.672,0.914,36.957,92.345,3.908,3.905,85.693,2.836,94.57,1.874,97.64

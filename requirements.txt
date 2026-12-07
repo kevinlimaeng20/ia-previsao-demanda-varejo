@@ -1,0 +1,19 @@
+# Ambiente principal (Python 3.13). A parte 1 rodou com estas versões; a parte 2 rodou com
+# torch 2.15.0 e pyarrow 26.0.1, sem diferença esperada nos resultados.
+numpy==2.5.4
+pandas==2.3.3
+pyarrow==26.0.0
+scipy==1.18.1
+statsmodels==0.15.0
+statsforecast==2.1.1
+lightgbm==4.7.0
+optuna==5.0.0
+torch==2.14.1
+chronos-forecasting==2.3.2
+timesfm==3.0.2
+huggingface_hub==2.2.0
+matplotlib==3.11.2
+openpyxl==3.1.5
+python-dateutil==2.9.0.post0
+# só para baixar o Google Trends de novo (analise/k0_baixa_trends.py)
+pytrends==4.9.2

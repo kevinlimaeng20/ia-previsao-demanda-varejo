@@ -1,0 +1,8 @@
+banco,anual 2008–2026 sem 2020–21,anual 2008–2026 sem 2020–21,anual 2022–2026,anual 2022–2026,teste 2023–2025,teste 2023–2025,pior_caso
+servico_alvo,0.8,0.9,0.8,0.9,0.8,0.9,
+regra,,,,,,,
+ACI-nível (margem calibrada adaptativa),0.29,1.51,0.0,0.0,0.73,0.42,1.51
+margem calibrada (estática),3.16,3.66,2.99,4.33,0.0,0.0,4.33
+ACI-faixa (faixa dos modelos com ajuste adaptativo),5.24,4.69,4.19,3.65,3.79,6.76,6.76
+faixa dos modelos,0.0,0.0,2.75,2.77,4.19,8.3,8.3
+janela móvel,4.27,8.74,2.15,1.07,0.12,0.06,8.74

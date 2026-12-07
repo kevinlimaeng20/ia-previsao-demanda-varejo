@@ -1,0 +1,29 @@
+fase,sistema,MAPE,custo_90,servico_90,cobertura80
+2008,R0 Tradicional: repetir o ano anterior + margem histórica,10.86,2.59,86.21,80.4
+2009,R0 Tradicional: repetir o ano anterior + margem histórica,8.83,2.57,94.6,80.29
+2010–14,R0 Tradicional: repetir o ano anterior + margem histórica,9.0,2.14,93.3,81.15
+2015–16,R0 Tradicional: repetir o ano anterior + margem histórica,12.24,3.42,98.93,43.69
+2017–19,R0 Tradicional: repetir o ano anterior + margem histórica,10.26,2.74,92.24,79.26
+2020–21,R0 Tradicional: repetir o ano anterior + margem histórica,24.97,6.03,84.16,60.48
+2022–26,R0 Tradicional: repetir o ano anterior + margem histórica,9.32,2.67,93.39,84.54
+2008,R1 Combinação original + faixa dos modelos,7.17,1.78,84.83,80.98
+2009,R1 Combinação original + faixa dos modelos,6.52,1.5,92.18,86.38
+2010–14,R1 Combinação original + faixa dos modelos,6.74,1.64,91.09,82.04
+2015–16,R1 Combinação original + faixa dos modelos,11.86,2.48,99.0,57.92
+2017–19,R1 Combinação original + faixa dos modelos,8.91,2.31,85.87,76.77
+2020–21,R1 Combinação original + faixa dos modelos,22.43,4.23,89.64,65.52
+2022–26,R1 Combinação original + faixa dos modelos,7.8,2.13,92.12,88.12
+2008,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,7.18,1.83,92.3,83.39
+2009,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,6.48,1.77,97.18,86.38
+2010–14,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,6.7,1.73,93.71,77.49
+2015–16,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,11.46,2.53,98.71,57.77
+2017–19,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,8.87,2.34,86.39,79.66
+2020–21,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,22.4,4.32,90.84,70.3
+2022–26,R5 SISTEMA FINAL: R3 + margem calibrada pela incerteza,7.74,2.15,92.99,90.85
+2008,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",7.29,1.83,92.13,85.57
+2009,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",6.6,1.76,97.47,88.91
+2010–14,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",6.92,1.79,92.95,77.51
+2015–16,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",10.45,2.58,98.66,59.62
+2017–19,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",9.02,2.45,87.39,80.96
+2020–21,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",22.26,4.66,91.62,71.73
+2022–26,"V2 Sem LightGBM: ETS, Theta, ARIMA, Chronos-2 conjunto + margem calibrada",8.12,2.5,94.35,92.12

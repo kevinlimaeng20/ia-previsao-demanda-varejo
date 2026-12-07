@@ -1,0 +1,41 @@
+banco,servico_alvo,regra,custo,servico,desvio_servico_anual,economia_vs_faixa,IC_vs_faixa,economia_vs_estatica,IC_vs_estatica,economia_vs_tradicional,IC_vs_tradicional
+teste 2023–2025,0.8,faixa dos modelos,2.584,84.619,5.674,0.0,0.0 a 0.0,-4.17,-5.7 a -2.5,11.081,6.3 a 15.7
+teste 2023–2025,0.8,margem calibrada (estática),2.48,80.94,3.84,4.003,2.5 a 5.4,0.0,0.0 a 0.0,14.641,11.2 a 18.2
+teste 2023–2025,0.8,janela móvel,2.483,81.093,3.968,3.895,2.4 a 5.3,-0.113,-0.2 a -0.1,14.544,11.1 a 18.1
+teste 2023–2025,0.8,ACI-nível (margem calibrada adaptativa),2.498,81.436,4.016,3.311,1.9 a 4.6,-0.722,-0.9 a -0.6,14.025,10.5 a 17.6
+teste 2023–2025,0.8,ACI-faixa (faixa dos modelos com ajuste adaptativo),2.574,83.695,4.538,0.362,0.1 a 0.6,-3.794,-5.2 a -2.3,11.402,6.8 a 15.9
+teste 2023–2025,0.9,faixa dos modelos,1.826,94.171,3.97,0.0,0.0 a 0.0,-8.317,-10.7 a -5.7,9.453,2.5 a 16.2
+teste 2023–2025,0.9,margem calibrada (estática),1.686,91.483,2.141,7.678,5.4 a 9.6,0.0,0.0 a 0.0,16.405,11.5 a 21.2
+teste 2023–2025,0.9,janela móvel,1.687,91.502,2.16,7.61,5.3 a 9.5,-0.073,-0.1 a -0.1,16.344,11.5 a 21.1
+teste 2023–2025,0.9,ACI-nível (margem calibrada adaptativa),1.693,91.528,2.155,7.289,5.0 a 9.2,-0.422,-0.5 a -0.4,16.053,11.1 a 20.9
+teste 2023–2025,0.9,ACI-faixa (faixa dos modelos com ajuste adaptativo),1.8,93.605,3.414,1.434,1.0 a 1.8,-6.764,-8.9 a -4.4,10.751,4.1 a 17.2
+anual 2008–2019 (escolha do passo),0.8,faixa dos modelos,3.113,81.136,12.126,0.0,0.0 a 0.0,4.238,3.6 a 4.8,20.552,18.2 a 23.1
+anual 2008–2019 (escolha do passo),0.8,margem calibrada (estática),3.251,85.847,12.21,-4.425,-5.1 a -3.7,0.0,0.0 a 0.0,17.037,14.7 a 19.8
+anual 2008–2019 (escolha do passo),0.8,janela móvel,3.327,80.437,16.586,-6.887,-8.8 a -4.9,-2.357,-4.3 a -0.4,15.081,12.3 a 18.1
+anual 2008–2019 (escolha do passo),0.8,ACI-nível (margem calibrada adaptativa),3.173,80.89,14.32,-1.933,-3.2 a -0.7,2.386,1.2 a 3.7,19.016,16.6 a 21.7
+anual 2008–2019 (escolha do passo),0.8,ACI-faixa (faixa dos modelos com ajuste adaptativo),3.347,81.294,16.845,-7.505,-9.3 a -5.6,-2.949,-4.8 a -1.1,14.59,11.7 a 17.9
+anual 2022–2026,0.8,faixa dos modelos,3.062,81.746,5.053,0.0,0.0 a 0.0,0.209,-0.4 a 0.8,16.677,12.9 a 20.5
+anual 2022–2026,0.8,margem calibrada (estática),3.069,82.164,4.997,-0.209,-0.8 a 0.4,0.0,0.0 a 0.0,16.503,12.9 a 20.1
+anual 2022–2026,0.8,janela móvel,3.044,78.154,8.061,0.594,-0.7 a 1.7,0.802,-0.3 a 1.8,17.172,13.9 a 20.5
+anual 2022–2026,0.8,ACI-nível (margem calibrada adaptativa),2.98,77.924,6.812,2.689,1.3 a 3.9,2.892,1.6 a 4.1,18.918,15.6 a 22.2
+anual 2022–2026,0.8,ACI-faixa (faixa dos modelos com ajuste adaptativo),3.105,80.096,6.536,-1.388,-2.2 a -0.7,-1.176,-2.0 a -0.3,15.521,11.7 a 19.3
+anual 2008–2026 sem 2020–21,0.8,faixa dos modelos,3.071,81.317,10.55,0.0,0.0 a 0.0,3.086,2.6 a 3.5,19.583,17.3 a 22.2
+anual 2008–2026 sem 2020–21,0.8,margem calibrada (estática),3.168,84.756,10.61,-3.184,-3.7 a -2.7,0.0,0.0 a 0.0,17.023,14.7 a 19.6
+anual 2008–2026 sem 2020–21,0.8,janela móvel,3.202,79.761,14.605,-4.28,-5.7 a -2.9,-1.062,-2.5 a 0.3,16.141,13.8 a 18.7
+anual 2008–2026 sem 2020–21,0.8,ACI-nível (margem calibrada adaptativa),3.08,80.011,12.586,-0.292,-1.3 a 0.6,2.802,1.9 a 3.7,19.348,17.1 a 21.8
+anual 2008–2026 sem 2020–21,0.8,ACI-faixa (faixa dos modelos com ajuste adaptativo),3.232,80.939,14.59,-5.254,-6.4 a -4.0,-2.006,-3.2 a -0.8,15.358,12.9 a 18.2
+anual 2008–2019 (escolha do passo),0.9,faixa dos modelos,2.039,90.269,7.904,0.0,0.0 a 0.0,4.333,3.5 a 5.0,23.504,20.4 a 26.7
+anual 2008–2019 (escolha do passo),0.9,margem calibrada (estática),2.131,92.787,7.821,-4.529,-5.3 a -3.7,0.0,0.0 a 0.0,20.039,17.0 a 23.3
+anual 2008–2019 (escolha do passo),0.9,janela móvel,2.335,89.153,14.538,-14.498,-17.7 a -11.3,-9.538,-12.7 a -6.4,12.413,8.1 a 16.6
+anual 2008–2019 (escolha do passo),0.9,ACI-nível (margem calibrada adaptativa),2.118,89.953,10.647,-3.852,-5.2 a -2.4,0.647,-0.9 a 2.2,20.557,17.3 a 24.0
+anual 2008–2019 (escolha do passo),0.9,ACI-faixa (faixa dos modelos com ajuste adaptativo),2.179,90.26,11.238,-6.86,-8.5 a -5.3,-2.231,-4.0 a -0.6,18.256,14.7 a 21.9
+anual 2022–2026,0.9,faixa dos modelos,2.113,92.157,3.238,0.0,0.0 a 0.0,1.487,0.6 a 2.3,20.939,16.1 a 25.5
+anual 2022–2026,0.9,margem calibrada (estática),2.145,92.993,3.636,-1.509,-2.4 a -0.6,0.0,0.0 a 0.0,19.746,15.1 a 24.2
+anual 2022–2026,0.9,janela móvel,2.078,89.996,3.59,1.687,0.3 a 3.1,3.148,2.0 a 4.2,22.273,18.2 a 26.3
+anual 2022–2026,0.9,ACI-nível (margem calibrada adaptativa),2.056,90.8,2.81,2.734,1.6 a 3.8,4.18,3.3 a 5.1,23.1,19.1 a 27.1
+anual 2022–2026,0.9,ACI-faixa (faixa dos modelos com ajuste adaptativo),2.131,92.043,2.936,-0.859,-1.4 a -0.3,0.64,-0.2 a 1.4,20.26,15.5 a 24.8
+anual 2008–2026 sem 2020–21,0.9,faixa dos modelos,2.047,90.828,6.869,0.0,0.0 a 0.0,3.554,3.0 a 4.1,22.644,19.7 a 25.9
+anual 2008–2026 sem 2020–21,0.9,margem calibrada (estática),2.122,92.848,6.86,-3.685,-4.3 a -3.1,0.0,0.0 a 0.0,19.794,16.8 a 23.1
+anual 2008–2026 sem 2020–21,0.9,janela móvel,2.226,89.402,12.368,-8.757,-10.8 a -6.6,-4.892,-6.9 a -2.9,15.871,12.4 a 19.5
+anual 2008–2026 sem 2020–21,0.9,ACI-nível (margem calibrada adaptativa),2.078,90.204,9.074,-1.513,-2.5 a -0.5,2.095,1.1 a 3.1,21.474,18.5 a 24.7
+anual 2008–2026 sem 2020–21,0.9,ACI-faixa (faixa dos modelos com ajuste adaptativo),2.143,90.788,9.575,-4.701,-5.7 a -3.7,-0.98,-2.1 a 0.0,19.008,15.7 a 22.5

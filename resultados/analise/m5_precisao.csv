@@ -1,0 +1,33 @@
+nivel,modelo,erro_medio_pct_da_venda,erro_rel_media_movel,IC,pct_itens_melhor,vies_pct
+item-loja,Média móvel 8 sem.,64.889,1.0,1.000 a 1.000,0.0,-1.721
+item-loja,Ingênuo sazonal,100.123,1.439,1.415 a 1.464,8.0,-8.72
+item-loja,ETS,64.063,0.979,0.973 a 0.984,63.533,-1.101
+item-loja,Croston,81.477,1.083,1.067 a 1.101,52.133,-0.191
+item-loja,ADIDA,64.35,0.985,0.982 a 0.988,65.8,-2.068
+item-loja,IMAPA,63.95,0.98,0.977 a 0.983,69.2,-1.786
+item-loja,TSB,64.11,0.986,0.984 a 0.988,66.667,-1.881
+item-loja,Estatísticos (mediana),64.063,0.981,0.978 a 0.984,68.533,-1.959
+item-loja,Chronos-2,60.225,0.944,0.938 a 0.950,67.6,-7.623
+item-loja,Chronos-2 conjunto,60.634,0.947,0.941 a 0.953,68.267,-6.305
+item-loja,LightGBM,65.144,0.977,0.971 a 0.984,70.8,-3.639
+item-loja,LightGBM + preço e eventos,63.862,0.967,0.961 a 0.972,71.533,-3.837
+item-loja,Chronos-2 conjunto + LightGBM + ETS,62.158,0.953,0.948 a 0.957,76.933,-3.811
+item-loja,Chronos-2 conjunto + LightGBM com preço + ETS,62.016,0.951,0.946 a 0.955,77.133,-3.836
+item-loja,Sistema,63.639,0.975,0.972 a 0.978,72.333,-2.257
+item-loja,Sistema com preço e eventos,63.621,0.975,0.972 a 0.978,72.533,-2.255
+loja-departamento,Média móvel 8 sem.,10.494,1.0,1.000 a 1.000,0.0,-1.733
+loja-departamento,Ingênuo sazonal,16.774,1.602,1.438 a 1.798,17.143,-9.322
+loja-departamento,ETS,9.984,0.946,0.925 a 0.968,65.714,-0.989
+loja-departamento,Croston,9.909,0.944,0.932 a 0.956,87.143,-1.539
+loja-departamento,ADIDA,9.909,0.944,0.932 a 0.956,87.143,-1.539
+loja-departamento,IMAPA,9.909,0.944,0.932 a 0.956,87.143,-1.539
+loja-departamento,TSB,10.153,0.97,0.963 a 0.977,82.857,-1.784
+loja-departamento,Estatísticos (mediana),9.909,0.944,0.932 a 0.956,87.143,-1.539
+loja-departamento,Chronos-2,7.852,0.778,0.736 a 0.819,85.714,-1.259
+loja-departamento,Chronos-2 conjunto,7.786,0.773,0.733 a 0.812,85.714,-1.514
+loja-departamento,LightGBM,8.851,0.865,0.839 a 0.892,87.143,-0.866
+loja-departamento,LightGBM + preço e eventos,8.579,0.834,0.802 a 0.862,88.571,-0.61
+loja-departamento,Chronos-2 conjunto + LightGBM + ETS,8.442,0.827,0.801 a 0.852,94.286,-1.032
+loja-departamento,Chronos-2 conjunto + LightGBM com preço + ETS,8.215,0.801,0.773 a 0.829,97.143,-0.913
+loja-departamento,Sistema,9.881,0.942,0.931 a 0.954,88.571,-1.53
+loja-departamento,Sistema com preço e eventos,9.88,0.942,0.931 a 0.954,88.571,-1.528
