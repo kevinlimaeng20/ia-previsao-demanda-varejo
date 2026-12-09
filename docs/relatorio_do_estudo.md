@@ -323,7 +323,7 @@ Os resultados batem com a literatura recente em quase tudo. O que este estudo ac
 
 A margem que se corrige sozinha foi a regra de pedido mais robusta: em nenhum período ficou mais de 1,5% acima da melhor regra, contra até 8,3% da faixa dos modelos e 4,3% da margem calibrada fixa. Ela não é a mais barata em todos os períodos, mas é a única que nunca erra feio.
 
-Como funciona: a cada mês observado, se faltou produto mais vezes do que o nível de serviço prometia, o nível da margem sobe; se faltou menos, desce (conformal adaptativo, de Gibbs e Candès). O passo de ajuste foi escolhido na simulação 2008–2019 e avaliado fora dela.
+Como funciona: a cada mês observado, se faltou produto mais vezes do que o nível de serviço prometia, o nível da margem sobe; se faltou menos, desce (conformal adaptativo, de Gibbs e Candès). O passo de ajuste foi escolhido na simulação 2008–2019, que entra na coluna 2008–2026 da tabela abaixo; o teste e a simulação 2022–2026 ficam fora dessa escolha.
 
 Quanto cada regra ficou acima da melhor regra de cada período (% do custo do estoque):
 
