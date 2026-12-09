@@ -41,7 +41,7 @@ Cada bloco abaixo corresponde a uma seção do [relatório do estudo](relatorio_
 
 Os `.parquet` intermediários (cerca de 300 MB) não vêm no repositório. Em um clone novo, cada script de avaliação precisa rodar depois dos que geram os arquivos que ele lê:
 
-- só `a0`: `a1`, `c1`, `e1`, `f1`, `f2` (e depois `f2b`), `h1`, `j1` e `l1`;
+- só `a0`: `a1`, `c1`, `e1`, `f1`, `f2` (e depois `f2b`), `h1`, `j1`, `l1` e `p1`;
 - só os dados do repositório: `d1`, `i1` (e depois `i2`), `j0` e `k1`;
 - `b1` com os seis modelos: `b2`, e depois `e2` e `g1`; `c3` precisa também de `c2`;
 - `f3`: `f3b`;
@@ -75,7 +75,7 @@ Rodando os blocos na ordem das tabelas, cada arquivo já existe quando é precis
 | `h1_confianca.py` | Nota de confiança por previsão | `t5_*` | minutos |
 | `i1_rapidos.py`, `i2_ponte.py` | Indicadores rápidos do Banco Central e do Ipeadata | `i1_*`, `i2_ponte.csv` | minutos |
 | `j0_eventos.py`, `j1_eventos_teste.py` | Calendário de eventos | `j0_*`, `j1_*` | minutos |
-| `k0_baixa_trends.py`, `k1_trends.py` | Google Trends (o arquivo usado já está em `dados/ext/trends/`) | `k1_*` | minutos |
+| `k0_baixa_trends.py`, `k1_trends.py` | Google Trends, com um placebo de números aleatórios (o arquivo usado já está em `dados/ext/trends/`) | `k1_*` | minutos |
 | `l1_decisao.py` | Otimizar a decisão de estoque | `l1_*` | 2 min |
 
 ### Sistema completo e viés (seção 10)
@@ -98,6 +98,12 @@ Rodando os blocos na ordem das tabelas, cada arquivo já existe quando é precis
 | `o2_m5_modelos.py estat\|c2\|c2conj\|lgb\|lgbext` | Teste 5: previsões | `m5_prev_*.parquet`, `m5_importancia_*` | 4 a 23 min por opção |
 | `o3_m5_avalia.py` | Teste 5: precisão e decisão de estoque | `m5_precisao.csv`, `m5_comparacoes.csv`, `m5_decisao.csv` | segundos |
 
+### Ponte com o primeiro artigo
+
+| Script | O que faz | Saídas principais | Tempo |
+|---|---|---|---|
+| `p1_ponte_artigo1.py` | A série do primeiro artigo (Brasil, tecidos, vestuário e calçados) com os modelos deste estudo, o efeito de imputar a pandemia e o erro por ano-alvo (alvos de 2026, posteriores ao lançamento dos modelos pré-treinados) | `p1_serie_artigo1.csv`, `p1_imputacao.csv`, `p1_por_ano_alvo.csv` | segundos |
+
 Os dados do M5 não vêm neste repositório. Baixe `calendar.csv`, `sales_train_evaluation.csv` e `sell_prices.csv` da [cópia pública da Nixtla](https://github.com/Nixtla/m5-forecasts) ou da competição M5 no Kaggle, e passe a pasta para `o1_m5_prepara.py`.
 
 ## 4. Conferência
@@ -112,3 +118,12 @@ A parte 2 foi conferida em dezembro de 2026, já nesta organização de pastas. 
 `previsoes_teste.parquet` e `n1_arrependimento.csv` também não tinham script guardado. O novo `a0_previsoes_teste.py` e o trecho acrescentado ao fim de `n1_margem_adaptativa.py` os geram idênticos.
 
 Não foram rodados de novo os scripts que reexecutam modelos ou baixam dados: `b1`, `c2`, `e3`, `f3`, `m0`, `o1`, `o2` e `k0`. A conferência usou as saídas deles da execução original.
+
+**Revisão de 9 de dezembro de 2026.** Código, cálculos e números do relatório foram revisados. Os resultados principais foram recalculados com código independente, a partir das previsões brutas: tabela de assertividade, simulação ano a ano, passos do sistema e custo da decisão de estoque bateram com os arquivos. Mudanças:
+
+- `a1_assertividade.py`: a escolha do melhor modelo de cada série usava erros de alvos ainda não observados na data da escolha. Agora é refeita em cada data só com alvos já observados; o erro relativo dessa regra passou de 0,835 para 0,849 (a combinação continua melhor, 0,808). Os demais arquivos de `a1` não mudaram.
+- `k1_trends.py`: acrescentado um placebo, com números aleatórios no lugar das buscas. As linhas antigas de `k1_trends.csv` não mudaram.
+- `m1_vies.py`: passa a salvar dois números citados no relatório que não tinham arquivo, `m1_pct_acima_periodo.csv` e `m1_forma_sazonal_por_mes.csv`. As demais saídas não mudaram.
+- `j0_eventos.py`: o imposto sobre compras internacionais de até US$ 50 vigorou de ago/2024 a 12/mai/2026, e não até jul/2025, como estava no calendário. Com a correção, `j1` mostra 46% dos meses com evento (antes 44%), com 40% dos outliers; o efeito dos eventos no LightGBM não mudou (erro 0,3% maior). O calendário continua um rascunho a revisar.
+- `p1_ponte_artigo1.py`: novo.
+- `f3_chronos2_ft.py`: a pasta temporária do ajuste fino deixou de ser um caminho fixo da máquina original. Não foi rodado de novo.

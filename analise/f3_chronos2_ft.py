@@ -4,7 +4,7 @@ Uso: python analise/f3_chronos2_ft.py <cruzado|ft_uni|ft_cov> [passos]
   ft_uni  — ajuste fino (todos os pesos) nas 171 séries, só com dados até jul/2022, depois previsão das 38 origens;
   ft_cov  — ajuste fino com 6 fatores externos (4 passados, 2 conhecidos no futuro), alinhados à data de publicação.
 Saída: resultados/analise/c2_<modo>.parquet"""
-import os, sys, time
+import os, sys, tempfile, time
 import numpy as np
 import pandas as pd
 import torch
@@ -47,7 +47,7 @@ t0 = time.time()
 if modo.startswith("ft"):
     lote = 32 if modo == "ft_uni" else 4 * (1 + len(PASS + FUT))  # 4 séries por lote (limite de memória)
     pipe = pipe.fit([entrada(u, CORTE) for u in series], prediction_length=H, num_steps=PASSOS, batch_size=lote, learning_rate=5e-6,
-                    output_dir=f"/tmp/claude-0/-home-claude/c5ed94fe-e163-5a1d-adc2-22270f90eded/scratchpad/c2_{modo}", logging_steps=50, report_to="none", disable_tqdm=True)
+                    output_dir=tempfile.mkdtemp(prefix=f"c2_{modo}_"), logging_steps=50, report_to="none", disable_tqdm=True)
     print("ajuste fino:", f"{time.time() - t0:.0f}s", flush=True)
 out = []; us = list(series)
 for o in ORIGENS_TESTE:

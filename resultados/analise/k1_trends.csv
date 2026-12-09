@@ -31,3 +31,19 @@ Histórico + Google Trends × Só histórico,h ≤ 3 | Móveis e eletrodoméstic
 Histórico + Google Trends × Só histórico,h ≤ 3 | Outros artigos de uso pessoal e doméstic,13,7.3812,7.6085,1.0264,1.0127,1.0423,7.6923
 Histórico + Google Trends × Só histórico,"h ≤ 3 | Tecidos, vestuário e calçados",13,5.6571,5.6877,1.0057,0.9936,1.0208,61.5385
 Histórico + Google Trends × Só histórico,h ≤ 3 | Varejo total,28,2.9805,3.1142,1.054,1.0305,1.0793,21.4286
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),Todos os horizontes,171,7.4836,7.474,0.9989,0.9966,1.0011,50.2924
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h = 1,171,6.4861,6.4659,0.9958,0.9924,0.9993,53.2164
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h = 2–3,171,6.9167,6.9148,0.999,0.9962,1.0018,48.538
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h = 4–12,171,7.7204,7.7103,0.9991,0.9965,1.0016,50.8772
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),"h ≤ 3 | Artigos farmacêuticos, médicos, ortopédi",13,3.4863,3.4567,0.9909,0.9792,1.0022,69.2308
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h ≤ 3 | Combustíveis e lubrificantes,13,5.9417,6.0005,1.0122,1.0042,1.02,15.3846
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h ≤ 3 | Eletrodomésticos,13,6.7418,6.7419,1.0022,0.995,1.0099,46.1538
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h ≤ 3 | Equipamentos e materiais para escritório,13,19.3988,19.3678,0.9976,0.995,1.0005,76.9231
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h ≤ 3 | Hipermercados e supermercados,13,3.0198,3.0164,1.0002,0.9929,1.0081,61.5385
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),"h ≤ 3 | Hipermercados, supermercados, produtos a",13,2.7453,2.7465,1.0012,0.9945,1.0086,46.1538
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),"h ≤ 3 | Livros, jornais, revistas e papelaria",13,13.4088,13.4283,1.0026,0.9991,1.0062,53.8462
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h ≤ 3 | Móveis,13,8.4733,8.4371,1.0003,0.994,1.0063,53.8462
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h ≤ 3 | Móveis e eletrodomésticos,13,6.2563,6.2299,0.9948,0.9843,1.0039,38.4615
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h ≤ 3 | Outros artigos de uso pessoal e doméstic,13,7.6902,7.7381,1.0038,0.9987,1.0087,30.7692
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),"h ≤ 3 | Tecidos, vestuário e calçados",13,5.6892,5.6194,0.9883,0.9805,0.9963,76.9231
+Atual + buscas aleatórias (placebo) × Atual (histórico + fatores),h ≤ 3 | Varejo total,28,2.8981,2.8809,0.9902,0.9805,0.9995,60.7143

@@ -1,0 +1,18 @@
+modelo,MAPE,erro_mediano,n,erro_rel_ingenuo,MAPE_dezembro
+Chronos-2,3.76,3.15,456,0.855,6.48
+ETS (pandemia imputada),3.839,3.19,456,0.904,8.572
+LightGBM + fatores,4.029,3.438,456,0.862,2.995
+LightGBM + fatores sel.,4.067,3.606,456,0.866,3.058
+LightGBM,4.174,3.529,456,0.889,3.411
+TimesFM 2.5,4.245,3.696,456,0.951,6.909
+Combinação (todos),4.277,3.72,456,0.961,7.522
+Combinação (top-3),4.538,3.938,456,1.025,7.963
+Combinação (pré-treinados),4.645,4.207,456,1.073,9.929
+ARIMA,4.676,3.8,456,0.982,4.686
+Ingênuo sazonal,4.677,3.394,456,1.0,3.63
+Theta,4.786,3.955,456,1.104,10.032
+Moirai 2.0,4.826,3.844,456,1.126,11.086
+ARIMA (pandemia imputada),5.072,4.114,456,1.069,4.307
+Chronos-Bolt M,5.794,5.141,456,1.286,9.797
+Chronos-Bolt P,6.157,5.552,456,1.39,11.912
+ETS,9.156,7.318,456,1.891,5.729

@@ -81,3 +81,16 @@ esc = R[(R.recorte == "anual 2008–2019 (escolha)") & (R.metodo != "nenhum")].s
 json.dump({"metodo": esc.metodo, "janela_meses": int(esc.janela_meses)}, open(f"{OUT}/m1_vies_escolha.json", "w"))
 print("escolhido em 2008–2019:", esc.metodo, int(esc.janela_meses))
 print(R[(R.metodo == esc.metodo) & (R.janela_meses == esc.janela_meses)].round(3).to_string())
+
+# ---------------- (4) resumos citados no relatório
+# % de meses em que a previsão do sistema ficou acima do real na simulação ano a ano (alvos de 2008 a 2026)
+anoS = SA.data_alvo.dt.year
+res4 = {f"anual 2008–2026": 100 * (SA.prev > SA.y)[anoS.between(2008, 2026)].mean(),
+        f"anual 2008–2026 sem 2020–21": 100 * (SA.prev > SA.y)[anoS.between(2008, 2026) & ~anoS.isin([2020, 2021])].mean()}
+pd.Series(res4, name="pct_acima").round(2).to_csv(f"{OUT}/m1_pct_acima_periodo.csv")
+print({k: round(v, 1) for k, v in res4.items()})
+# corrigir só a forma sazonal (janela de 12 meses): erro por mês do ano no teste (26 últimas origens), com e sem correção
+bF = fator_vies(ST, "forma_mes", 12, OT); CF = aplica_vies(ST, bF); rows = ST.origem.isin(OT[12:])
+fm = pd.DataFrame({"mes": ST.mes[rows], "sem_correcao": (100 * (ST.prev - ST.y).abs() / ST.y)[rows],
+                   "com_correcao_forma": (100 * (CF.prev - CF.y).abs() / CF.y)[rows]}).groupby("mes").mean()
+fm.round(3).to_csv(f"{OUT}/m1_forma_sazonal_por_mes.csv"); print(fm.round(2).to_string())

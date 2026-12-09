@@ -11,7 +11,7 @@ A base são 171 séries mensais do volume de vendas da Pesquisa Mensal de Comér
 
 ## Principais resultados
 
-- **Dá para prever com assertividade, combinando modelos.** A mediana dos modelos erra 7,1% ao mês no teste e cerca de 6% no total do ano, contra 8,7% e 8,1% de repetir o ano anterior. A vantagem some quando a economia vira.
+- **Dá para prever com assertividade, combinando modelos.** A mediana dos modelos erra 7,1% ao mês no teste, contra 8,7% de repetir o ano anterior; numa simulação de 20 anos, erra 6,3% no total do ano, contra 8,1%. A vantagem some quando a economia vira.
 - **O sistema completo erra 20% a 23% menos que repetir o ano anterior e corta o custo do estoque em 16% a 20%.** Quase todo o ganho de previsão vem do Chronos-2 prevendo as séries em conjunto.
 - **Na decisão de estoque, a margem pesa mais que o modelo.** Pedir a previsão central custou 35% a 61% mais que o método tradicional. Uma margem proporcional à incerteza de cada série custou cerca de 6% menos que uma margem igual para todas.
 - **A margem adaptativa (conformal adaptativo) foi a regra de pedido mais estável:** nunca ficou mais de 1,5% atrás da melhor regra em nenhum período testado, contra até 8,3% da faixa crua dos modelos.
@@ -59,7 +59,7 @@ Rode tudo a partir da raiz do repositório. Na parte 1, os scripts de avaliaçã
 ## Versões anteriores e trabalho relacionado
 
 - A parte 1 foi publicada antes, em outubro de 2026, como pacote de reprodução próprio: [fm-external-factors-pmc](https://github.com/kevinlimaeng20/fm-external-factors-pmc) ([doi:10.5281/zenodo.23500176](https://doi.org/10.5281/zenodo.23500176)). Este repositório traz aquele conteúdo sem mudanças e acrescenta a parte 2.
-- Estudo inicial, só com tecidos, vestuário e calçados: [ia-demanda-sazonal-pmc](https://github.com/kevinlimaeng20/ia-demanda-sazonal-pmc).
+- Primeiro artigo, só com tecidos, vestuário e calçados: Alves (2026), *Revista Tópicos*, v. 4, n. 38 ([doi:10.70773/revistatopicos/792986326](https://doi.org/10.70773/revistatopicos/792986326)); código em [ia-demanda-sazonal-pmc](https://github.com/kevinlimaeng20/ia-demanda-sazonal-pmc). `analise/p1_ponte_artigo1.py` refaz, com os modelos deste estudo, a série usada nele.
 
 ## Uso de IA generativa
 

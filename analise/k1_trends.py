@@ -2,7 +2,8 @@
 Momento da previsão: divulgação da PMC do mês o (cerca de dia 15 de o+2). Nessa data o Trends dos meses o e o+1 já
 está fechado. Atributos por série (termos ligados à atividade; UF se houver, senão Brasil), em variação de 12 meses do log:
   tr@o, tr@o+1, variação em 3 meses, e um índice geral ("promoção").
-Testes: (1) modelo-ponte nas 12 séries do Brasil, 1 mês à frente; (2) LightGBM do estudo com e sem Trends, todos os horizontes.
+Testes: (1) modelo-ponte nas 12 séries do Brasil, 1 mês à frente; (2) LightGBM do estudo com e sem Trends, todos os horizontes,
+e com um placebo (os mesmos atributos preenchidos com números aleatórios).
 Ressalvas: o Trends começa em 2004, é uma amostra (muda um pouco a cada download) e é reescalado no período inteiro."""
 import json, sys
 import numpy as np
@@ -85,10 +86,16 @@ pega = lambda k: S.reindex(pd.MultiIndex.from_arrays([pd.DatetimeIndex(X.origem 
 X["tr@o+1"] = pega(1); X["tr@o"] = pega(0); X["tr@var3"] = X["tr@o+1"] - pega(-2)
 X["tr_geral@o+1"] = geral.reindex(pd.DatetimeIndex(X.origem + pd.DateOffset(months=1))).values
 TR = ["tr@o+1", "tr@o", "tr@var3", "tr_geral@o+1"]
+# placebo: os mesmos 4 atributos, mas com números aleatórios (mesma média e desvio-padrão de cada coluna, faltantes
+# nos mesmos lugares). Se o Trends não traz informação, o efeito dele deve ser parecido com o do placebo.
+rng_pl = np.random.default_rng(2026); TRP = [f"placebo_{c}" for c in TR]
+for c, cp in zip(TR, TRP):
+    v = X[c]; X[cp] = np.where(v.notna(), rng_pl.normal(v.mean(), v.std(), len(v)), np.nan)
 melhor = json.load(open("previsoes/lightgbm_hiperparametros.json"))["melhor"]
 refits = [o for o in ORIGENS_TESTE if o.month == 7]
 blocos = [(r, refits[k + 1] if k + 1 < len(refits) else ORIGENS_TESTE[-1] + pd.DateOffset(months=1)) for k, r in enumerate(refits)]
-P = None; VAR = {"Atual (histórico + fatores)": FEATS + C0, "Atual + Google Trends": FEATS + C0 + TR, "Só histórico": FEATS, "Histórico + Google Trends": FEATS + TR}
+P = None; VAR = {"Atual (histórico + fatores)": FEATS + C0, "Atual + Google Trends": FEATS + C0 + TR, "Só histórico": FEATS, "Histórico + Google Trends": FEATS + TR,
+                  "Atual + buscas aleatórias (placebo)": FEATS + C0 + TRP}
 for nome, feats in VAR.items():
     prev = []
     for r, fim in blocos:
@@ -101,7 +108,8 @@ for nome, feats in VAR.items():
     print(nome, "ok", flush=True)
 P = P.join(meta[["ativ"]], on="unique_id"); P.to_parquet(f"{OUT}/k1_previsoes.parquet", index=False)
 lin = []
-for a, b in (("Atual + Google Trends", "Atual (histórico + fatores)"), ("Histórico + Google Trends", "Só histórico")):
+for a, b in (("Atual + Google Trends", "Atual (histórico + fatores)"), ("Histórico + Google Trends", "Só histórico"),
+             ("Atual + buscas aleatórias (placebo)", "Atual (histórico + fatores)")):
     for rot, x in [("Todos os horizontes", P), ("h = 1", P[P.h == 1]), ("h = 2–3", P[P.h.between(2, 3)]), ("h = 4–12", P[P.h >= 4])] + [(f"h ≤ 3 | {k[:40]}", x[x.h <= 3]) for k, x in P.groupby("ativ")]:
         ms = ((x[a] - x.y_real).abs() / x.escala).groupby(x.unique_id).mean(); mb = ((x[b] - x.y_real).abs() / x.escala).groupby(x.unique_id).mean()
         r = np.log(ms / mb); ic = boot_ic(r.values)

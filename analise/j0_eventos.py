@@ -1,5 +1,6 @@
 """Ideia 7: calendário de eventos (2000–2026) montado com IA de linguagem a partir de conhecimento geral e
 conferência pontual na web. É um rascunho para revisão humana: datas em nível de mês, valores aproximados.
+Revisão de 9/12/2026: o imposto sobre compras internacionais de até US$ 50 vigorou de ago/2024 a 12/mai/2026 (MP 1.357/2026).
 antecipado = 1 se o evento era anunciado/conhecido antes de acontecer (pode entrar como variável de previsão)."""
 import pandas as pd
 from base import OUT
@@ -21,7 +22,7 @@ E = [  # tipo, nome, meses, antecipado, intensidade (R$ bi/mês quando faz senti
     ("decimo_inss_antecipado", "13º do INSS antecipado", m("2020-04", "2020-05") + m("2021-05", "2021-06") + m("2022-04", "2022-05") + m("2023-05", "2023-06")
      + m("2024-04", "2024-05") + m("2025-04", "2025-05") + m("2026-04", "2026-05"), 1, 1, "", "geral"),
     ("renegociacao_dividas", "Desenrola Brasil", m("2023-07", "2024-05"), 1, 1, "", "geral"),
-    ("imposto_importados", "Imposto sobre compras internacionais até US$ 50", m("2024-08", "2025-07"), 1, 1, "", "vestuario"),
+    ("imposto_importados", "Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026)", m("2024-08", "2026-04"), 1, 1, "", "vestuario"),
     ("alivio_ir", "Isenção de IR até R$ 5 mil", m("2026-01", "2026-12"), 1, 1, "", "geral"),
     ("racionamento", "Racionamento de energia", m("2001-06", "2002-02"), 1, 1, "", "eletro"),
     ("olimpiada", "Olimpíada do Rio", m("2016-08", "2016-08"), 1, 1, "Rio de Janeiro", "geral"),

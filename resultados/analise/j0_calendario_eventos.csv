@@ -122,18 +122,27 @@ renegociacao_dividas,Desenrola Brasil,2024-02,1,1.0,,geral
 renegociacao_dividas,Desenrola Brasil,2024-03,1,1.0,,geral
 renegociacao_dividas,Desenrola Brasil,2024-04,1,1.0,,geral
 renegociacao_dividas,Desenrola Brasil,2024-05,1,1.0,,geral
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2024-08,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2024-09,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2024-10,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2024-11,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2024-12,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2025-01,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2025-02,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2025-03,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2025-04,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2025-05,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2025-06,1,1.0,,vestuario
-imposto_importados,Imposto sobre compras internacionais até US$ 50,2025-07,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2024-08,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2024-09,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2024-10,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2024-11,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2024-12,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-01,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-02,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-03,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-04,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-05,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-06,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-07,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-08,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-09,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-10,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-11,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2025-12,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2026-01,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2026-02,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2026-03,1,1.0,,vestuario
+imposto_importados,Imposto de 20% sobre compras internacionais até US$ 50 (ago/2024 a 12/mai/2026),2026-04,1,1.0,,vestuario
 alivio_ir,Isenção de IR até R$ 5 mil,2026-01,1,1.0,,geral
 alivio_ir,Isenção de IR até R$ 5 mil,2026-02,1,1.0,,geral
 alivio_ir,Isenção de IR até R$ 5 mil,2026-03,1,1.0,,geral

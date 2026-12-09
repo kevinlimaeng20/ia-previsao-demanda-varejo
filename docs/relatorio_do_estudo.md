@@ -1,8 +1,8 @@
 # IA na previsão de demanda: o que 171 séries do varejo mostram
 
-*Francisco Kevin Lima Alves (Independent Researcher, Brazil) · versão de 7 de dezembro de 2026*
+*Francisco Kevin Lima Alves (Independent Researcher, Brazil) · versão de 9 de dezembro de 2026*
 
-Sim, dá para prever demanda com IA de forma assertiva: combinando modelos, o erro médio mensal fica em 7,1% no teste 2022–2025 e o total do ano erra cerca de 6%, contra 8,7% e 8,1% de repetir o ano anterior. Mas a vantagem vem de combinar modelos, não de um único modelo "mágico", e some quando a economia vira.
+Sim, dá para prever demanda com IA de forma assertiva: combinando modelos, o erro médio mensal fica em 7,1% no teste 2022–2025, contra 8,7% de repetir o ano anterior; numa simulação de 20 anos, o total do ano erra 6,3%, contra 8,1%. Mas a vantagem vem de combinar modelos, não de um único modelo "mágico", e some quando a economia vira.
 
 ## 1. É possível prever com assertividade?
 
@@ -24,7 +24,7 @@ Sim: a melhor abordagem acerta o mês dentro de ±10% em 79% das previsões e er
 
 - **Horizonte:** a combinação erra 5,5% um mês à frente e 8,0% doze meses à frente; repetir o ano anterior fica entre 8,4% e 9,2% em qualquer horizonte.
 - **Agregação:** séries do Brasil erram 4,0%; séries de estados, 7,4%. Quanto mais agregado, mais previsível.
-- **Faixa de incerteza:** a faixa de 80% da combinação contém o valor real em 90% dos casos (um pouco larga, mas segura); a do LightGBM, em 82%.
+- **Faixa de incerteza:** a faixa de 80% da combinação contém o valor real em 90% dos casos (um pouco larga, mas segura); a do LightGBM com fatores, em 82%.
 - **Limite:** 10% das previsões ainda erram mais de 16%. Assertivo não é infalível.
 
 ## 2. Os modelos tradicionais ainda são os mais eficientes?
@@ -47,7 +47,7 @@ Não mais, mas a diferença é moderada: a melhor IA erra 5% a 8% menos que o me
 
 ## 3. Quais são os melhores modelos?
 
-O melhor é a combinação (mediana) de todos os modelos; individualmente, LightGBM com fatores econômicos e Chronos-2. Escolher "o melhor modelo de cada série" pelo desempenho passado sai pior que combinar: erro relativo 0,835 contra 0,808 (o oráculo, que sabe o futuro, chegaria a 0,714).
+O melhor é a combinação (mediana) de todos os modelos; individualmente, LightGBM com fatores econômicos e Chronos-2. Escolher "o melhor modelo de cada série" pelo desempenho passado sai pior que combinar: erro relativo 0,849 contra 0,808, com a escolha refeita em cada data só com os alvos já observados (o oráculo, que sabe o futuro, chegaria a 0,714).
 
 | Atividade (Brasil + estados) | Melhor modelo | Erro do melhor (%) | Erro da combinação (%) | Erro do ingênuo (%) |
 | --- | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ Três testes diferentes apontam as mesmas variáveis:
 
 Outliers pesam muito: são 7% dos meses previstos, mas 16% de todo o erro, e um mês atípico erra 2,3 vezes mais que um mês normal. Mesmo assim, "limpar" o histórico antes de prever não ajudou os modelos estatísticos; só ajudou um pouco o Chronos-Bolt.
 
-**Quanto acontecem.** Um mês é outlier quando se afasta mais de 3 desvios robustos do esperado (tendência + sazonalidade). Isso ocorre em 10% dos meses de 2000 a 2026 (8,5% fora da pandemia). Os eventos que atingiram mais séries ao mesmo tempo foram abr/2020 (82% das séries, queda mediana de 31%), mai/2020 (75%), mar/2020 (61%) e mar/2003 (59%). Por atividade, vai de 8,6% (alimentos) a 12,6% (livros).
+**Quanto acontecem.** Um mês é outlier quando se afasta mais de 3 desvios robustos do esperado (tendência + sazonalidade). Isso ocorre em 10% dos meses de 2000 a 2026 (8,4% fora da pandemia). Os eventos que atingiram mais séries ao mesmo tempo foram abr/2020 (82% das séries, queda mediana de 31%), mai/2020 (75%), mar/2020 (61%) e mar/2003 (59%). Por atividade, vai de 8,6% (alimentos) a 12,6% (livros).
 
 **Quanto influenciam o erro** (combinação, teste 2022–2025):
 
@@ -187,11 +187,11 @@ De cinco ideias testadas para reduzir o erro, duas valeram a pena: fazer o Chron
 | --- | --- | --- | --- |
 | Chronos-2 prevendo as séries em conjunto (cross-learning) | erro 6,1% menor que o Chronos-2 normal; relativo ao ingênuo 0,836 → 0,785 | 4,7% a 7,5% | Adotar |
 | Chronos-2 com ajuste fino nas 171 séries (1.000 passos; com 6 fatores externos fica 10,7% pior, 0,925) | erro 4,3% maior que o Chronos-2 normal (0,872) | 2,3% a 6,5% pior | Descartar nesta configuração |
-| Incluir os LightGBM com fatores na mediana | erro 4,2% menor que a combinação original | 3,3% a 5,1% | Adotar |
+| Mediana de 12 modelos (a combinação original mais Chronos-2, os dois LightGBM com fatores e o ingênuo) | erro 4,2% menor que a combinação original | 3,3% a 5,1% | Adotar |
 | Pesos aprendidos por série e horizonte | erro 0,7% menor que a mediana simples | 0,1% a 1,2% | Ganho pequeno |
 | Empilhamento (modelo que aprende a combinar) | erro 6,8% maior que a mediana | 4,4% a 9,2% pior | Descartar |
 | Reconciliação hierárquica, pesos fixos | erro 0,9% maior | 0,3% a 1,8% pior | Descartar |
-| Reconciliação hierárquica, pesos reestimados a cada mês | erro 0,2% menor (1,1% nos totais dos estados) | −0,3% a 0,5% | Ganho pequeno |
+| Reconciliação hierárquica, pesos reestimados a cada mês | erro 0,2% menor (1,1% nos totais dos estados) | 0,0% a 0,5% | Ganho pequeno |
 | Troca de pesos IA × estatísticos guiada por sinais de regime | erro 0,7% menor que a mediana (2012–2026) | 0,5% a 0,9% | Ganho pequeno |
 | Regra de alarme (mais de 50% das séries em queda) | erro 0,2% maior | −0,2% a 0,5% | Descartar |
 
@@ -208,7 +208,7 @@ De cinco ideias testadas para reduzir o erro, duas valeram a pena: fazer o Chron
 | E (menos confiáveis) | 10% | 16,2 | 44,8% | 26,6% |
 
 - Dos 5% maiores erros, 82% estavam nas faixas D ou E antes de acontecer.
-- **Faixas de incerteza:** calibradas pela nota, as faixas de 80% ficam 23% mais estreitas que as dos modelos (largura média 22,8% contra 29,6%) e contêm o valor real em 83% dos casos, em todas as faixas de A a E. Uma largura única para todas as séries acerta 99% na faixa A e 48% na E.
+- **Faixas de incerteza:** calibradas pela nota, as faixas de 80% ficam 23% mais estreitas que as dos modelos (largura média 22,8% contra 29,6%) e contêm o valor real em 83% dos casos, de 81% a 89% conforme a faixa de A a E. Uma largura única para todas as séries acerta 99% na faixa A e 48% na E.
 - **Ressalva:** a nota aprendida ordena as previsões quase igual à simples largura da faixa que os modelos já entregam (correlação com o erro 0,47 contra 0,49). O ganho está em calibrar e traduzir em faixas, não em um sinal novo.
 
 **Dados novos: indicadores rápidos e eventos.** Nenhum dos dois reduziu o erro nestes dados mensais agregados.
@@ -218,12 +218,12 @@ De cinco ideias testadas para reduzir o erro, duas valeram a pena: fazer o Chron
 | LightGBM + 16 indicadores rápidos (Ipeadata/Banco Central) | erro 3,2% maior que o modelo atual (IC 2,2% a 4,1%); sem ganho 1 mês à frente | Mais variáveis nacionais, várias com histórico curto, só acrescentam ruído |
 | Idem + valor do mês seguinte dos indicadores que saem antes da PMC | erro 1,9% maior; 1 mês à frente igual ao atual | Saber o mês corrente de confiança, câmbio e juros não ajuda |
 | Modelo-ponte, Brasil, 1 mês à frente, com o indicador do próprio mês (caso mais favorável) | melhores: diesel −4,9%, concessões de crédito −4,6%, papelão −2,9%, licenciamentos −2,1% | Teto baixo, e diesel e crédito saem depois da PMC |
-| Calendário de eventos: explica os outliers? | meses com evento são 44% do total e têm 40% dos outliers | Não concentra; só pandemia, enchentes no RS e saques do FGTS de 2019–2020 se destacam |
+| Calendário de eventos: explica os outliers? | meses com evento são 46% do total e têm 40% dos outliers | Não concentra; só pandemia, enchentes no RS e saques do FGTS de 2019–2020 se destacam |
 | LightGBM + eventos anunciados com antecedência | erro 0,3% maior (IC 0,1% a 0,6%) | Poucos casos de cada evento para o modelo aprender |
 
 - Indicadores usados: emplacamentos e licenciamentos de veículos, papelão ondulado, papel-moeda, concessões de crédito, ocupados no comércio, intenção de consumo, confiança do comércio e da construção, endividamento, energia, gasolina, diesel, expectativas do consumidor e de inflação.
 - O calendário tem 28 eventos (Copas, saques do FGTS, IPI reduzido, 13º antecipado, greve dos caminhoneiros e outros) e foi montado por IA de linguagem com conferência pontual: é um rascunho a revisar. Os maiores choques simultâneos fora da pandemia (2002–2003) não têm evento associado nele.
-- Google Trends (20 termos por atividade, Brasil, 2004–2026): sem ganho. No LightGBM o erro ficou 0,1% maior, igual ao de um teste com buscas aleatórias; as buscas quase não se correlacionam com a parte das vendas que o histórico não explica (mediana 0,08). Não testados: vendas no cartão, fluxo em pedágios, notícias, Trends por estado. O efeito de eventos pode aparecer em dados diários ou por produto, que este painel não tem.
+- Google Trends (20 termos por atividade, Brasil, 2004–2026): sem ganho. No LightGBM o erro ficou 0,1% maior; com números aleatórios no lugar das buscas (placebo), ficou 0,1% menor, e as duas diferenças estão dentro do ruído; as buscas quase não se correlacionam com a parte das vendas que o histórico não explica (mediana 0,08). Não testados: vendas no cartão, fluxo em pedágios, notícias, Trends por estado. O efeito de eventos pode aparecer em dados diários ou por produto, que este painel não tem.
 
 **Decisão de estoque: a margem pesa mais que o modelo.** Pedindo a previsão mais uma margem calibrada pela incerteza de cada série, o custo do erro cai 49% frente a pedir só a previsão e 15,5% frente ao método tradicional (repetir o ano anterior + margem), quando faltar custa 9 vezes mais que sobrar (nível de serviço de 90%).
 
@@ -242,7 +242,7 @@ De cinco ideias testadas para reduzir o erro, duas valeram a pena: fazer o Chron
 
 ## 10. Sistema completo de ponta a ponta
 
-Juntando as melhorias confirmadas, o sistema erra 23% menos que repetir o ano anterior e reduz o custo do estoque em 16% a 20%, nos dois bancos de prova. A correção automática do viés piorou a previsão e ficou de fora. Quase todo o ganho de previsão vem com um único modelo: o Chronos-2 prevendo as séries em conjunto.
+Juntando as melhorias confirmadas, o sistema erra 20% a 23% menos que repetir o ano anterior e reduz o custo do estoque em 16% a 20%, nos dois bancos de prova. A correção automática do viés piorou a previsão e ficou de fora. Quase todo o ganho de previsão vem com um único modelo: o Chronos-2 prevendo as séries em conjunto.
 
 **Montagem passo a passo** (teste: 26 datas de jul/2023 a ago/2025; simulação: previsões de cada dezembro, alvos de 2008 a 2026 sem 2020–2021):
 
@@ -284,7 +284,7 @@ O Chronos-2 em conjunto sozinho fica a 2% do sistema completo, mas é o pior na 
 - **O que depende do período:** calibrar a margem com os erros passados ganhou 7,7% da faixa crua dos modelos no teste, onde a faixa era larga demais, e perdeu 3,7% na simulação, onde a faixa já estava certa. Nem a média das duas nem uma regra condicional resolveram isso.
 - Com isso, o ganho de 49% e de 15,5% medido antes (seção 9) valia para o teste; no conjunto dos dois bancos, o ganho robusto frente ao método tradicional é de 16% a 20%.
 
-**O viés das previsões.** No longo prazo não há viés estável: a previsão do sistema fica acima do real em 51% dos meses de 2008 a 2026. Ele muda com a economia:
+**O viés das previsões.** No longo prazo não há viés estável: a previsão do sistema fica acima do real em 51% dos meses de 2008 a 2026, fora a pandemia. Ele muda com a economia:
 
 - anos de crescimento (2005–2010, 2024): acima do real em só 27% a 46% dos meses;
 - recessão (2014–2016): acima em 71% a 91%;
@@ -342,7 +342,7 @@ Quanto cada regra ficou acima da melhor regra de cada período (% do custo do es
 
 ### Teste 5. Dados por produto e loja (Walmart, M5)
 
-No nível de produto, a conclusão principal se confirma com mais força: a forma de pedir pesa muito mais que o modelo. O sistema custou 7% menos que o estoque de segurança clássico por produto e 31% menos por departamento. Já o melhor modelo erra só 5% menos que a média móvel por produto.
+No nível de produto, a conclusão principal se confirma com mais força: a forma de pedir pesa muito mais que o modelo. Com a margem pela incerteza, o pedido custou até 7% menos que o estoque de segurança clássico por produto (mediana de 3 modelos) e até 31% menos por departamento (Chronos-2 em conjunto). Já o melhor modelo erra só 5% menos que a média móvel por produto.
 
 **Desenho.** 1.500 produtos-loja sorteados (50 por loja e categoria; 10 lojas em 3 estados) e as 70 séries loja × departamento, com vendas semanais de 2011 a 2016 da competição M5. Foram 38 datas de previsão a cada 2 semanas, de 1 a 4 semanas à frente; as 26 últimas (mai/2015 a mai/2016) avaliam e as 12 primeiras só calibram as margens. Os produtos vendem em mediana 3,7 unidades por semana e ficam 20% das semanas sem venda. O M5 não está entre os dados de treino do Chronos-2; ele aparece só na avaliação do fev-bench.
 
@@ -385,7 +385,10 @@ Decisão de estoque, serviço-alvo 90% (custo do erro em % da venda semanal méd
 - **Teste principal:** 38 datas de previsão (jul/2022–ago/2025), de 1 a 12 meses à frente; ajuste de parâmetros feito só em 2016–2019.
 - **Simulação ano a ano:** previsão feita em cada dezembro de 2004 a 2025 para os 12 meses seguintes, sempre só com dados até aquela data.
 - **Medidas:** erro percentual absoluto médio (MAPE), erro relativo ao ingênuo sazonal (MASE relativo, média geométrica), cobertura da faixa de 80%, intervalos de confiança por bootstrap das séries.
-- **Ressalva:** os modelos pré-treinados podem ter visto parte destes dados no seu treino; nos anos após o lançamento deles (2025–2026) os resultados se mantêm.
+- **Ressalva:** os modelos pré-treinados podem ter visto parte destes dados no seu treino. Nos alvos de 2026, posteriores ao lançamento de todos eles, todos os modelos ficaram mais perto do ingênuo, mas a ordem se manteve: erro relativo de 0,89 da combinação e do LightGBM com fatores, 0,92 do Chronos-2, 0,94 do ARIMA e 0,98 do ETS (em 2022–2025: 0,80, 0,80, 0,83, 0,87 e 0,91).
+- **Escolhas feitas com o teste à vista:** os componentes do sistema (seção 10) foram escolhidos depois dos testes da seção 9, no mesmo período; a simulação ano a ano e os dados do Walmart servem de checagem fora dele. Os hiperparâmetros do LightGBM, escolhidos em 2016–2019, também foram usados nas previsões da simulação feitas antes de 2016.
+- **Pandemia no histórico:** todos os modelos recebem o histórico bruto, com a pandemia. Com a pandemia imputada, o ETS erra 7,7% em vez de 8,1% (em vestuário, 6,4% em vez de 9,7%); os pré-treinados não precisam desse tratamento.
+- **Walmart:** a amostra exige venda no último ano (itens ainda ativos) e o LightGBM com preço usa o preço planejado da semana-alvo.
 
 Fontes: [IBGE – Pesquisa Mensal de Comércio (SIDRA, tabelas 8880 e 8882)](https://sidra.ibge.gov.br/pesquisa/pmc/tabelas) · [código, dados e resultados (GitHub)](https://github.com/kevinlimaeng20/ia-previsao-demanda-varejo) · [versão anterior da parte de modelos e fatores externos (Zenodo)](https://doi.org/10.5281/zenodo.23500176) · [dados M5 do Walmart (cópia pública da Nixtla)](https://github.com/Nixtla/m5-forecasts)
 

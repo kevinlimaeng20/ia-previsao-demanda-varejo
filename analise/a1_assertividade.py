@@ -62,16 +62,24 @@ pd.DataFrame(linhas).round(3).to_csv(f"{OUT}/q2_familias_pareado.csv", index=Fal
 print(pd.DataFrame(linhas).round(3).to_string(index=False))
 
 # ---------------------------------------------------------------- 4. escolher o modelo por série compensa?
-# escolhe, em cada série, o modelo com menor erro nas 12 primeiras origens do teste e avalia nas 26 seguintes
+# em cada uma das 26 últimas origens do teste, escolhe para cada série o modelo de menor erro nas previsões cujo
+# alvo já foi observado naquela data (data_alvo <= origem), sem olhar o futuro, e avalia a previsão desse modelo
 orig = sorted(d.origem.unique()); corte = orig[11]
 cand = [m for m in ps.columns if not m.startswith("Combinação")]
-a1 = d[(d.origem <= corte) & d.modelo.isin(cand)].groupby(["unique_id", "modelo"]).mase.mean().unstack()
-escolha = a1.idxmin(axis=1)
+dc = d[d.modelo.isin(cand)]
+escolhidas = []
+for o in orig[12:]:
+    obs = dc[dc.data_alvo <= o].groupby(["unique_id", "modelo"]).mase.mean().unstack()
+    melhor_o = obs.idxmin(axis=1).rename("escolhido")
+    x = dc[dc.origem == o].join(melhor_o, on="unique_id")
+    escolhidas.append(x[x.modelo == x.escolhido])
+esc_df = pd.concat(escolhidas)
+escolha = esc_df.groupby("unique_id").modelo.agg(lambda v: v.value_counts().index[0])   # escolha mais frequente (só para o resumo)
 b2 = d[d.origem > corte].groupby(["unique_id", "modelo"]).mase.mean().unstack()
-sel = pd.Series([b2.loc[u, escolha[u]] for u in b2.index], index=b2.index)
+sel = esc_df.groupby("unique_id").mase.mean().reindex(b2.index)
 oraculo = b2[cand].min(axis=1)
 comp = pd.DataFrame({
-    "Escolha por série (passado recente)": np.exp(np.log(sel / b2[REF]).mean()),
+    "Escolha por série (só alvos já observados)": np.exp(np.log(sel / b2[REF]).mean()),
     "Combinação (todos)": np.exp(np.log(b2["Combinação (todos)"] / b2[REF]).mean()),
     "LightGBM + fatores (para todas)": np.exp(np.log(b2["LightGBM + fatores"] / b2[REF]).mean()),
     "Oráculo (melhor modelo a posteriori)": np.exp(np.log(oraculo / b2[REF]).mean()),
