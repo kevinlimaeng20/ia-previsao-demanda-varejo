@@ -137,7 +137,7 @@ A revisão respondeu a um parecer sobre a primeira versão do artigo: separar a 
 | Passo | Comando | O que faz | Tempo |
 |---|---|---|---|
 | Safra nova da PMC | `python analise/r1_safra_nova.py --baixar` | Baixa as tabelas 8880 e 8882 em `dados/safra_2026-12-11/`, guarda os alvos de set e out/2026 e mede as revisões em relação ao painel de 17/10/2026 (`r1_*.csv`) | 1 min |
-| Teste prospectivo | `bash codigo/roda_prospectivo.sh` | Todos os modelos nas origens de ago/2025 a ago/2026 (`FM_ORIGENS=prospectivo`), com hiperparâmetros, membros e regras congelados; previsões em `previsoes/*_prosp.parquet`; tempo, CPU e memória de cada modelo em `r3_tempos.csv` (`codigo/mede.py`) | 35 min |
+| Teste em meses novos | `bash codigo/roda_prospectivo.sh` | Teste temporal, refeito depois e não em tempo real: todos os modelos nas origens de ago/2025 a ago/2026 (`FM_ORIGENS=prospectivo`), com hiperparâmetros, membros e regras congelados; previsões em `previsoes/*_prosp.parquet`; tempo, CPU e memória de cada modelo em `r3_tempos.csv` (`codigo/mede.py`) | 35 min |
 | Análises da revisão | `bash analise/roda_revisao.sh` | Refaz os intermediários `.parquet` (`a0`, `f3 cruzado`, `b1` com os seis modelos, `m0`), confere a reprodução (`b2` e `m4` devem deixar os CSV versionados iguais) e roda `r2` a `r5` | 45 min |
 | M5 ampliado | `bash analise/roda_revisao.sh m5` | `o1` com os segmentos novos, `o2` (estatísticos, Chronos-2 em conjunto, LightGBM com e sem preço; Chronos-2 série a série só na amostra original) e `o3` por segmento | 1,5 h |
 
@@ -148,6 +148,6 @@ A revisão respondeu a um parecer sobre a primeira versão do artigo: separar a 
 | `r4_prazo_entrega.py` | Decisão com revisão mensal e prazo de entrega de 0, 1 e 2 meses, com três formas de somar as margens dos meses | `r4_prazo_entrega.csv` |
 | `r5_requisitos.py` | Tempo, memória, custo de nuvem e licença por modelo; commit, datas e licença de cada repositório de pesos (consulta ao Hugging Face) | `r5_requisitos.csv`, `r5_pesos.csv` |
 
-**Conferência.** A origem de agosto de 2025, refeita no teste prospectivo, deu previsões idênticas às guardadas em todos os 13 modelos (`r3_reproducao.csv`). Os intermediários refeitos (`f3 cruzado`, `b1`, `m0`) reproduziram os arquivos versionados de `b2` (`q6_*`) e `m4` sem nenhuma diferença. O esquema "séries" de `r2` reproduz os intervalos publicados das Tabelas 3 e 6.
+**Conferência.** A origem de agosto de 2025, refeita no teste em meses novos, deu previsões idênticas às guardadas em todos os 13 modelos (`r3_reproducao.csv`). Os intermediários refeitos (`f3 cruzado`, `b1`, `m0`) reproduziram os arquivos versionados de `b2` (`q6_*`) e `m4` sem nenhuma diferença. O esquema "séries" de `r2` reproduz os intervalos publicados das Tabelas 3 e 6.
 
 **M5 ampliado.** `o1_m5_prepara.py` mantém a amostra original (1.500 produtos-loja, mesma semente) e acrescenta 1.000 intermitentes, 1.000 de histórico curto e os 629 lançamentos (`m5_segmentos.csv`). Como o LightGBM é treinado com todas as séries e o Chronos-2 em conjunto prevê as séries de cada loja juntas, os números da amostra original mudam um pouco em relação à primeira versão.

@@ -1,10 +1,10 @@
 # IA na previsão de demanda: o que 171 séries do varejo mostram
 
-*Francisco Kevin Lima Alves (Independent Researcher, Brazil) · versão de 11 de dezembro de 2026*
+*Francisco Kevin Lima Alves (Independent Researcher, Brazil) · versão de 12 de dezembro de 2026*
 
 Sim, dá para prever demanda com IA de forma assertiva: combinando modelos, o erro médio mensal fica em 7,1% no teste 2022–2025, contra 8,7% de repetir o ano anterior; numa simulação de 20 anos, o total do ano erra 6,3%, contra 8,1%. Mas a vantagem vem de combinar modelos, não de um único modelo "mágico", e some quando a economia vira.
 
-> **Revisão de 11 de dezembro de 2026.** Num teste com setembro e outubro de 2026, meses que nenhuma escolha do estudo viu, a vantagem de precisão só se manteve a 1 a 3 meses à frente; a economia na decisão de estoque se manteve. A seção 13 traz esse teste, uma referência operacional, intervalos que respeitam a dependência entre séries, a decisão com prazo de entrega, os requisitos de cada modelo e o teste por produto ampliado.
+> **Revisão de dezembro de 2026.** Num teste temporal com setembro e outubro de 2026, meses cujos valores nenhuma escolha do estudo usou (refeito depois, não em tempo real), a vantagem de precisão só se manteve a 1 a 3 meses à frente; a economia na decisão de estoque, com uma margem escolhida depois de ver o teste inicial, se manteve. Os ganhos de estoque são de simulação, não economia demonstrada numa operação real. A seção 13 traz esse teste, uma referência operacional, intervalos que respeitam a dependência entre séries, a decisão com prazo de entrega, os requisitos de cada modelo e o teste por produto ampliado.
 
 ## 1. É possível prever com assertividade?
 
@@ -382,24 +382,26 @@ Decisão de estoque, serviço-alvo 90% (custo do erro em % da venda semanal méd
 - **Margem adaptativa:** igual à fixa neste ano sem mudança de regime; não atrapalha.
 - Os resultados se repetem nos níveis de serviço de 80% e 95%: por produto, os 3 modelos com margem economizam 8,2% e 6,7%; por departamento, o Chronos-2 com margem economiza 29,0% e 33,5%.
 
-## 13. Revisão do artigo: teste prospectivo, referência operacional e incerteza
+
+## 13. Revisão do artigo: teste em meses novos, referência operacional e incerteza
 
 *Revisão de 11 de dezembro de 2026, em resposta a um parecer sobre a primeira versão do artigo.*
 
-O parecer pediu oito ajustes, em ordem de prioridade: separar a descoberta da demonstração; testar o sistema em meses não usados em nenhuma escolha; comparar com uma referência operacional forte e dizer o que cada modelo exige; aprofundar a decisão de estoque; usar intervalos de confiança que respeitem a dependência entre séries e entre meses; ampliar o teste por produto; registrar a versão dos modelos pré-treinados; e enxugar o resumo. O artigo passou a se apresentar como estudo de previsão e de simulação de decisões de estoque com dados públicos agregados, e não como validação de implantação num varejista.
+O parecer pediu oito ajustes, em ordem de prioridade: separar a descoberta da demonstração; testar o sistema em meses não usados em nenhuma escolha; comparar com uma referência operacional forte e dizer o que cada modelo exige; aprofundar a decisão de estoque; usar intervalos de confiança que respeitem a dependência entre séries e entre meses; ampliar o teste por produto; registrar a versão dos modelos pré-treinados; e enxugar o resumo. O artigo passou a se apresentar como estudo de previsão e de simulação de decisões de estoque com dados públicos agregados, e não como validação de implantação num varejista. Os ganhos de estoque são evidência de simulação, e não economia demonstrada numa operação real.
 
 O que mudou nas conclusões:
 
 - **A vantagem de precisão não se repetiu no total dos meses novos.** Em setembro e outubro de 2026, os modelos só erraram menos que repetir o ano anterior a 1 a 3 meses à frente (o sistema completo, 0,80); a 4 a 12 meses, todos erraram mais (1,04 a 1,42), numa desaceleração que nenhum previu.
-- **A economia na decisão se manteve:** o sistema completo com margem pela incerteza custou 14,4% menos que o método tradicional nos meses novos (IC 1,0% a 26,8%) e 8,2% menos que a referência operacional, um ETS com margem calibrada nos próprios erros (IC 2,7% a 13,5%).
+- **A economia na decisão se manteve nos meses novos, com uma margem escolhida depois de ver o teste inicial:** o sistema completo com margem pela incerteza custou 14,4% menos que o método tradicional nos meses novos (IC 1,0% a 26,8%) e 8,2% menos que a referência operacional, um ETS com margem calibrada nos próprios erros (IC 2,7% a 13,5%).
 - **A regra fixada antes das análises de decisão não se distinguiu do método tradicional:** a combinação dos 8 modelos pedindo no próprio quantil economizou 3,1% no teste (IC −5,2% a 11,2%) e 0,6% nos meses novos. O ganho vem da calibração das margens com erros passados, escolhida com o teste à vista, e que se manteve depois.
 - **Com intervalos que respeitam a dependência, 12 das 19 comparações seguem significativas, contra 17 no estudo.** A vantagem do Chronos-2 sobre o ARIMA deixa de ser (IC 0,897 a 1,025); a da combinação e a do LightGBM com fatores sobre o ARIMA se mantêm.
 - **Com prazo de entrega, a vantagem da margem pela incerteza cresce:** com 1 mês de prazo, o custo caiu 40% em relação ao método tradicional, desde que a margem seja calibrada na soma dos meses protegidos.
-- **Por produto (M5), o ganho encolhe quando falta histórico.** Com a margem pela incerteza, a mediana de três modelos custou 7,1% menos que o estoque de segurança clássico nos produtos estabelecidos e 5,6% nos intermitentes, mas só 1,4% nos de histórico curto e 3,0% nos lançamentos.
+- **Por produto (M5), o ganho encolhe quando falta histórico.** Com a mesma regra do estudo com o IBGE (mediana de todos os modelos com margem pela incerteza), o custo ficou 6,3% abaixo do estoque de segurança clássico nos produtos estabelecidos e 5,2% nos intermitentes, mas só 1,2% nos de histórico curto e 2,9% nos lançamentos. A mediana de três modelos, que não foi fixada antes deste teste, deu um pouco mais e é exploratória.
+- **O teste em meses novos não é um teste em tempo real.** Os alvos de setembro e outubro de 2026 não foram usados em nenhuma escolha, mas as previsões foram refeitas em dezembro de 2026, com a safra de outubro e com modelos que não existiam em todas as origens (o Chronos-2 foi lançado em outubro de 2025).
 
-### Teste prospectivo: setembro e outubro de 2026
+### Teste em meses novos: setembro e outubro de 2026
 
-Tudo ficou congelado antes: hiperparâmetros do LightGBM, membros das combinações, regras de pedido e os pesos dos modelos pré-treinados, agora carregados pelo commit. Os modelos rodaram nas origens de agosto de 2025 a agosto de 2026, com o painel de 17/10/2026, e foram avaliados nos valores de setembro e outubro de 2026 da safra de 11/12/2026: são 3.933 previsões por modelo (23 por série). A origem de agosto de 2025, refeita, deu previsões idênticas às guardadas nos 13 modelos.
+Tudo ficou congelado antes: hiperparâmetros do LightGBM, membros das combinações, regras de pedido e os pesos dos modelos pré-treinados, agora carregados pelo commit. Os modelos rodaram nas origens de agosto de 2025 a agosto de 2026, com o painel de 17/10/2026, e foram avaliados nos valores de setembro e outubro de 2026 da safra de 11/12/2026: são 3.933 previsões por modelo (23 por série). A origem de agosto de 2025, refeita, deu previsões idênticas às guardadas nos 13 modelos. É um teste temporal com alvos fora da seleção, e não o que um varejista teria em mãos em cada origem: as previsões foram feitas em dezembro de 2026, com dados já revisados (pouco) e com pré-treinados lançados depois de algumas origens. Por isso não deve ser lido como implantação em tempo real.
 
 Erro de cada modelo em relação ao ingênuo sazonal (abaixo de 1 = melhor):
 
@@ -478,7 +480,7 @@ A decisão do estudo é de período único: pede-se para um mês, e a sobra não
 
 ### Requisitos práticos de cada modelo
 
-Tempo e memória medidos no teste prospectivo, numa máquina de 2 núcleos sem GPU (`codigo/mede.py`). O custo usa o preço de uma máquina de nuvem sob demanda (AWS Fargate: US$ 0,000011244 por vCPU-segundo e US$ 0,000001235 por GB-segundo) e escala linearmente o tempo das 171 séries para 100 mil.
+Tempo e memória medidos no teste em meses novos, numa máquina de 2 núcleos sem GPU (`codigo/mede.py`). O custo usa o preço de uma máquina de nuvem sob demanda (AWS Fargate: US$ 0,000011244 por vCPU-segundo e US$ 0,000001235 por GB-segundo) e escala linearmente o tempo das 171 séries para 100 mil.
 
 | Modelo | Dados exigidos | Tempo por origem (s) | Memória máxima (GB) | Custo para 100 mil séries (US$) | Licença |
 | --- | --- | --- | --- | --- | --- |
@@ -507,7 +509,7 @@ Os pesos agora são carregados pelo commit do repositório no Hugging Face (`REV
 | `google/timesfm-2.5-200m-pytorch` | `1d952420fba8` | 2025-09-02 | 2025-10-02 | Apache 2.0 |
 | `Salesforce/moirai-2.0-R-small` | `30f43ff08c84` | 2025-08-06 | 2026-01-29 | CC BY-NC 4.0 (só uso não comercial) |
 
-- **Contaminação:** nenhum dos corpora documentados inclui a PMC, mas não dá para descartar que séries públicas do IBGE tenham entrado no treino. Os mais expostos são os alvos do teste 2022–2025 nos modelos lançados depois (Moirai 2.0, TimesFM 2.5 e Chronos-2, de agosto a outubro de 2025). Os meses do teste prospectivo foram divulgados depois da última alteração de todos os pesos e não podem ter sido vistos. O M5, em que o único pré-treinado usado foi o Chronos-2, está entre os dados de avaliação da família Chronos e fora do seu treino.
+- **Contaminação:** nenhum dos corpora documentados inclui a PMC, mas não dá para descartar que séries públicas do IBGE tenham entrado no treino. Os mais expostos são os alvos do teste 2022–2025 nos modelos lançados depois (Moirai 2.0, TimesFM 2.5 e Chronos-2, de agosto a outubro de 2025). Os meses novos foram divulgados depois da última alteração de todos os pesos e não podem ter sido vistos. O M5, em que o único pré-treinado usado foi o Chronos-2, está entre os dados de avaliação da família Chronos e fora do seu treino.
 
 ### Teste por produto ampliado (M5)
 
@@ -524,8 +526,10 @@ Erro em relação à média móvel de 8 semanas (abaixo de 1 = melhor):
 | LightGBM com preço, eventos e SNAP | 0,966 | 0,975 | 0,967 | 0,965 | 0,841 |
 | Chronos-2 série a série | 0,944 | — | — | — | 0,778 |
 | Chronos-2 em conjunto | 0,946 | 0,935 | 0,970 | 0,963 | 0,777 |
-| Mediana de Chronos-2, LightGBM com preço e ETS | 0,950 | 0,952 | 0,961 | 0,953 | 0,807 |
+| Mediana de Chronos-2, LightGBM com preço e ETS¹ | 0,950 | 0,952 | 0,961 | 0,953 | 0,807 |
 | Mediana dos sete modelos (sistema) | 0,975 | 0,980 | 0,976 | 0,972 | 0,943 |
+
+¹ Combinação não fixada antes deste teste; resultado exploratório.
 
 Decisão de estoque, serviço de 90%: economia contra o estoque de segurança clássico (IC 95%):
 
@@ -536,14 +540,17 @@ Decisão de estoque, serviço de 90%: economia contra o estoque de segurança cl
 | Média móvel + margem proporcional às vendas | −14,2% (−15,3 a −13,1) | −6,7% (−7,6 a −5,8) | −10,1% (−11,3 a −9,0) | −13,1% (−15,2 a −11,0) | −7,8% (−11,9 a −3,7) |
 | Quantil do Chronos-2 em conjunto | 6,8% (5,1 a 8,7) | 5,2% (3,7 a 6,6) | 0,9% (0,1 a 1,8) | 3,7% (2,0 a 5,7) | 27,8% (23,5 a 31,6) |
 | Chronos-2 em conjunto + margem pela incerteza | 4,3% (2,5 a 6,3) | 3,3% (1,8 a 4,7) | −1,8% (−2,8 a −0,8) | 0,3% (−1,8 a 2,5) | 30,5% (26,5 a 34,3) |
-| 3 modelos + margem pela incerteza | 7,1% (5,4 a 8,9) | 5,6% (4,3 a 6,9) | 1,4% (0,5 a 2,3) | 3,0% (1,2 a 5,1) | 25,9% (22,7 a 28,8) |
-| 3 modelos + margem adaptativa | 7,1% (5,4 a 9,0) | 5,6% (4,3 a 7,0) | 1,4% (0,5 a 2,3) | 3,1% (1,3 a 5,1) | 25,9% (22,7 a 28,8) |
+| Mediana de todos os modelos + margem pela incerteza | 6,3% (4,6 a 8,1) | 5,2% (3,9 a 6,5) | 1,2% (0,4 a 2,1) | 2,9% (1,4 a 4,8) | 11,4% (5,9 a 16,3) |
+| 3 modelos + margem pela incerteza¹ | 7,1% (5,4 a 8,9) | 5,6% (4,3 a 6,9) | 1,4% (0,5 a 2,3) | 3,0% (1,2 a 5,1) | 25,9% (22,7 a 28,8) |
+| 3 modelos + margem adaptativa¹ | 7,1% (5,4 a 9,0) | 5,6% (4,3 a 7,0) | 1,4% (0,5 a 2,3) | 3,1% (1,3 a 5,1) | 25,9% (22,7 a 28,8) |
 | Semanas sem falta: clássico | 88% | 88% | 87% | 86% | 88% |
-| Semanas sem falta: 3 modelos + margem pela incerteza | 90% | 90% | 90% | 90% | 90% |
+| Semanas sem falta: mediana de todos os modelos + margem | 90% | 90% | 90% | 90% | 90% |
 
-- **Previsão:** o melhor modelo errou de 3,9% (histórico curto) a 6,5% (intermitentes) menos que a média móvel, e 22,3% por loja e departamento. Prever em conjunto não melhorou o Chronos-2, e a mediana de sete modelos atrapalhou; a de três modelos bons foi a melhor nos produtos de histórico curto e nos lançamentos.
+¹ Combinação não fixada antes deste teste; resultado exploratório.
+
+- **Previsão:** o Chronos-2 em conjunto errou de 3,0% (histórico curto) a 6,5% (intermitentes) menos que a média móvel, e 22,3% por loja e departamento. Prever em conjunto não melhorou o Chronos-2, e a mediana de sete modelos atrapalhou; a de três modelos bons foi a melhor nos produtos de histórico curto e nos lançamentos, mas é exploratória.
 - **Decisão:** pedir a previsão central custou de 61% a 76% mais que o clássico. O clássico ficou abaixo do serviço-alvo em todos os segmentos (86% a 88% das semanas sem falta); as margens calibradas ficaram perto do alvo também nos segmentos novos.
-- **Outros níveis de serviço:** a 80% e 95%, a mediana de três modelos com margem economizou 8,2% e 5,9% nos estabelecidos, 7,1% e 5,2% nos intermitentes, 5,0% e 1,4% nos lançamentos e 3,7% e −0,8% nos de histórico curto. A margem adaptativa praticamente não mudou o resultado.
+- **Outros níveis de serviço:** a 80% e 95%, a mediana de todos os modelos com margem economizou 7,0% e 5,4% nos estabelecidos, 6,2% e 5,1% nos intermitentes, 4,3% e 1,8% nos lançamentos e 3,3% e −0,7% nos de histórico curto. A margem adaptativa praticamente não mudou o resultado.
 
 ### Correções
 
