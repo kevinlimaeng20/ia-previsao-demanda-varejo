@@ -1,0 +1,43 @@
+prazo_meses,protecao_meses,regra,soma,custo_pct_vendas,meses_sem_falta,estoque_medio_meses_de_venda,economia_vs_tradicional,IC_series,IC_atividades
+0,1,tradicional: ingênuo sazonal + margem histórica,dependência total (soma dos quantis),2.140851198321024,91.34053081421503,0.14089347230612467,0.0,0.0 a 0.0,0.0 a 0.0
+0,1,tradicional: ingênuo sazonal + margem histórica,sem dependência (raiz da soma dos quadrados),2.140851198321024,91.34053081421503,0.14089347230612467,0.0,0.0 a 0.0,0.0 a 0.0
+0,1,tradicional: ingênuo sazonal + margem histórica,margem calibrada na soma,2.1455349416596365,91.47548358074674,0.14260180965987598,0.0,0.0 a 0.0,0.0 a 0.0
+0,1,baseline operacional: ETS + margem dos próprios erros,dependência total (soma dos quantis),1.8710688402162972,92.06027890238417,0.11596213514116502,12.601639867184854,0.6 a 21.9,-3.9 a 25.6
+0,1,baseline operacional: ETS + margem dos próprios erros,sem dependência (raiz da soma dos quadrados),1.8710688402162972,92.06027890238417,0.11596213514116502,12.601639867184854,0.6 a 21.9,-3.9 a 25.6
+0,1,baseline operacional: ETS + margem dos próprios erros,margem calibrada na soma,1.83525376743102,90.89068825910931,0.10444166016841457,14.461716199718689,2.9 a 23.9,-1.6 a 26.9
+0,1,"pré-especificado: combinação dos 8, no próprio quantil",dependência total (soma dos quantis),1.4679168408487895,93.94961763382817,0.11763630450597601,31.43302804043493,23.5 a 38.5,16.7 a 42.4
+0,1,"pré-especificado: combinação dos 8, no próprio quantil",sem dependência (raiz da soma dos quadrados),1.4679168408487895,93.94961763382817,0.11763630450597601,31.43302804043493,23.5 a 38.5,16.7 a 42.4
+0,1,combinação dos 8 + margem pela incerteza,dependência total (soma dos quantis),1.401442698016877,91.61043634727845,0.09993300791967656,34.538061350739035,26.8 a 41.3,21.8 a 44.5
+0,1,combinação dos 8 + margem pela incerteza,sem dependência (raiz da soma dos quadrados),1.401442698016877,91.61043634727845,0.09993300791967656,34.538061350739035,26.8 a 41.3,21.8 a 44.5
+0,1,combinação dos 8 + margem pela incerteza,margem calibrada na soma,1.3965683595891685,91.20557804768332,0.09778657283457468,34.90815122736336,27.2 a 41.6,22.4 a 44.8
+0,1,sistema completo + margem pela incerteza,dependência total (soma dos quantis),1.3199326020751005,90.89068825910931,0.09341869833436307,38.34542993411845,32.1 a 43.9,28.9 a 45.9
+0,1,sistema completo + margem pela incerteza,sem dependência (raiz da soma dos quadrados),1.3199326020751005,90.89068825910931,0.09341869833436307,38.34542993411845,32.1 a 43.9,28.9 a 45.9
+0,1,sistema completo + margem pela incerteza,margem calibrada na soma,1.316292702192101,90.30589293747188,0.0911762706125831,38.64967301935859,32.5 a 44.1,29.3 a 46.0
+1,2,tradicional: ingênuo sazonal + margem histórica,dependência total (soma dos quantis),3.795599897572831,93.09941520467837,0.27563592400991627,0.0,0.0 a 0.0,0.0 a 0.0
+1,2,tradicional: ingênuo sazonal + margem histórica,sem dependência (raiz da soma dos quadrados),3.6852714711091803,85.35672514619883,0.19705356552061457,0.0,0.0 a 0.0,0.0 a 0.0
+1,2,tradicional: ingênuo sazonal + margem histórica,margem calibrada na soma,3.7164812487202172,92.0233918128655,0.2539794081167213,0.0,0.0 a 0.0,0.0 a 0.0
+1,2,baseline operacional: ETS + margem dos próprios erros,dependência total (soma dos quantis),3.3971509572626215,92.84210526315789,0.22641360294276072,10.497653890364077,-3.1 a 21.4,-7.9 a 25.1
+1,2,baseline operacional: ETS + margem dos próprios erros,sem dependência (raiz da soma dos quadrados),3.2765571653532892,88.30409356725146,0.1676583877307356,11.09048027967605,-4.7 a 23.7,-11.2 a 27.9
+1,2,baseline operacional: ETS + margem dos próprios erros,margem calibrada na soma,3.297970943580984,90.73684210526316,0.19453742469445134,11.260928742297537,-3.4 a 22.5,-9.1 a 26.8
+1,2,"pré-especificado: combinação dos 8, no próprio quantil",dependência total (soma dos quantis),2.679480679653979,96.60818713450293,0.2435949310071135,29.405607757355444,21.3 a 37.4,12.4 a 42.0
+1,2,"pré-especificado: combinação dos 8, no próprio quantil",sem dependência (raiz da soma dos quadrados),2.331775093916893,91.01754385964912,0.17687127764690755,36.72718245597567,28.9 a 43.9,24.1 a 46.6
+1,2,combinação dos 8 + margem pela incerteza,dependência total (soma dos quantis),2.4371221988844716,94.05847953216374,0.2049222545284857,35.790856132045526,28.9 a 42.5,22.3 a 46.3
+1,2,combinação dos 8 + margem pela incerteza,sem dependência (raiz da soma dos quadrados),2.309910296917134,87.48538011695906,0.15082361231889818,37.32048466372804,30.0 a 43.8,26.6 a 45.7
+1,2,combinação dos 8 + margem pela incerteza,margem calibrada na soma,2.326698281768564,91.18128654970761,0.175242719944754,37.39512926185837,30.6 a 43.7,25.4 a 46.9
+1,2,sistema completo + margem pela incerteza,dependência total (soma dos quantis),2.3152869112927075,93.6374269005848,0.19012727644581026,39.000764733573156,33.2 a 44.8,27.9 a 48.0
+1,2,sistema completo + margem pela incerteza,sem dependência (raiz da soma dos quadrados),2.2268900985443785,86.85380116959065,0.14023910148973603,39.573241320153365,33.2 a 45.5,31.1 a 46.4
+1,2,sistema completo + margem pela incerteza,margem calibrada na soma,2.22909717467806,90.83040935672516,0.16236692317151644,40.02129903263586,34.2 a 45.5,30.2 a 47.9
+2,3,tradicional: ingênuo sazonal + margem histórica,dependência total (soma dos quantis),5.401726068635459,93.51851851851852,0.40754159362885073,0.0,0.0 a 0.0,0.0 a 0.0
+2,3,tradicional: ingênuo sazonal + margem histórica,sem dependência (raiz da soma dos quadrados),5.42333225929341,80.36062378167641,0.24008150701078018,0.0,0.0 a 0.0,0.0 a 0.0
+2,3,tradicional: ingênuo sazonal + margem histórica,margem calibrada na soma,5.231538436600564,92.03216374269006,0.3664396004985102,0.0,0.0 a 0.0,0.0 a 0.0
+2,3,baseline operacional: ETS + margem dos próprios erros,dependência total (soma dos quantis),4.900107642860823,92.9093567251462,0.3330300965361226,9.286261824479213,-5.3 a 21.2,-10.6 a 25.2
+2,3,baseline operacional: ETS + margem dos próprios erros,sem dependência (raiz da soma dos quadrados),4.797220168237661,84.4541910331384,0.2075622021012359,11.54478577230529,-5.5 a 24.8,-14.4 a 30.6
+2,3,baseline operacional: ETS + margem dos próprios erros,margem calibrada na soma,4.755685788591977,90.25341130604289,0.2766479363699592,9.09584539567666,-6.7 a 21.7,-14.6 a 26.7
+2,3,"pré-especificado: combinação dos 8, no próprio quantil",dependência total (soma dos quantis),4.081352742959199,97.19785575048732,0.381814452691831,24.443544691073203,15.0 a 33.4,4.9 a 38.5
+2,3,"pré-especificado: combinação dos 8, no próprio quantil",sem dependência (raiz da soma dos quadrados),3.2612484749806296,88.57212475633528,0.2290264569998157,39.86633458807246,32.3 a 46.7,27.9 a 49.3
+2,3,combinação dos 8 + margem pela incerteza,dependência total (soma dos quantis),3.6200906411605143,95.39473684210526,0.3199312522132198,32.9827059876253,25.1 a 40.4,16.8 a 44.9
+2,3,combinação dos 8 + margem pela incerteza,sem dependência (raiz da soma dos quadrados),3.2860718732601915,85.23391812865498,0.19588583046846184,39.408619716610836,32.1 a 45.7,29.3 a 47.8
+2,3,combinação dos 8 + margem pela incerteza,margem calibrada na soma,3.32449063652577,91.61793372319688,0.25962232290879417,36.45290621842372,29.3 a 43.0,23.0 a 46.8
+2,3,sistema completo + margem pela incerteza,dependência total (soma dos quantis),3.3944183750530357,95.12670565302143,0.29367805673926034,37.16048663107223,30.7 a 43.4,24.3 a 47.1
+2,3,sistema completo + margem pela incerteza,sem dependência (raiz da soma dos quadrados),3.186889236485225,84.55165692007797,0.1805793818368907,41.237433295292234,34.9 a 47.2,33.4 a 48.0
+2,3,sistema completo + margem pela incerteza,margem calibrada na soma,3.1505657169307235,90.78947368421053,0.23378662769457495,39.77745255795253,33.6 a 45.5,29.1 a 48.1

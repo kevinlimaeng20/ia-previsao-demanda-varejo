@@ -127,3 +127,27 @@ Não foram rodados de novo os scripts que reexecutam modelos ou baixam dados: `b
 - `j0_eventos.py`: o imposto sobre compras internacionais de até US$ 50 vigorou de ago/2024 a 12/mai/2026, e não até jul/2025, como estava no calendário. Com a correção, `j1` mostra 46% dos meses com evento (antes 44%), com 40% dos outliers; o efeito dos eventos no LightGBM não mudou (erro 0,3% maior). O calendário continua um rascunho a revisar.
 - `p1_ponte_artigo1.py`: novo.
 - `f3_chronos2_ft.py`: a pasta temporária do ajuste fino deixou de ser um caminho fixo da máquina original. Não foi rodado de novo.
+
+## 5. Revisão do artigo (11 de dezembro de 2026)
+
+A revisão respondeu a um parecer sobre a primeira versão do artigo: separar a descoberta da demonstração, testar o sistema em meses não usados em nenhuma escolha, comparar com uma referência operacional, estender a decisão de estoque para prazo de entrega, refazer os intervalos de confiança com dependência entre séries e entre meses, ampliar o teste por produto e registrar a versão dos pesos pré-treinados.
+
+**Ambientes.** O principal segue `requirements.txt`. O do Moirai segue `requirements-moirai.txt` num ambiente Python 3.11 à parte; o `uni2ts` depende de `antlr4-python3-runtime` 4.9.3, que só existe como código-fonte, então instale com `pip` comum (não só com rodas binárias). Os pesos pré-treinados agora são carregados pelo commit, fixado em `codigo/comum.py` (`REVISOES`); a última alteração de cada repositório é anterior às execuções do estudo.
+
+| Passo | Comando | O que faz | Tempo |
+|---|---|---|---|
+| Safra nova da PMC | `python analise/r1_safra_nova.py --baixar` | Baixa as tabelas 8880 e 8882 em `dados/safra_2026-12-11/`, guarda os alvos de set e out/2026 e mede as revisões em relação ao painel de 17/10/2026 (`r1_*.csv`) | 1 min |
+| Teste prospectivo | `bash codigo/roda_prospectivo.sh` | Todos os modelos nas origens de ago/2025 a ago/2026 (`FM_ORIGENS=prospectivo`), com hiperparâmetros, membros e regras congelados; previsões em `previsoes/*_prosp.parquet`; tempo, CPU e memória de cada modelo em `r3_tempos.csv` (`codigo/mede.py`) | 35 min |
+| Análises da revisão | `bash analise/roda_revisao.sh` | Refaz os intermediários `.parquet` (`a0`, `f3 cruzado`, `b1` com os seis modelos, `m0`), confere a reprodução (`b2` e `m4` devem deixar os CSV versionados iguais) e roda `r2` a `r5` | 45 min |
+| M5 ampliado | `bash analise/roda_revisao.sh m5` | `o1` com os segmentos novos, `o2` (estatísticos, Chronos-2 em conjunto, LightGBM com e sem preço; Chronos-2 série a série só na amostra original) e `o3` por segmento | 1,5 h |
+
+| Script | O que faz | Saídas |
+|---|---|---|
+| `r2_intervalos_dependencia.py` | IC de 95% das comparações principais com sete esquemas de reamostragem: séries (o do estudo, que reproduz os publicados), atividades, UFs, blocos móveis de origens e combinações | `r2_intervalos.csv`, `r2_intervalos_resumo.csv` |
+| `r3_teste_prospectivo.py` | Conferência da origem ago/2025 refeita; precisão nos alvos de set e out/2026 (por faixa de horizonte); decisão de estoque do sistema pré-especificado, do sistema completo e da referência operacional (ETS com margem) no teste, no prospectivo e na simulação | `r3_reproducao.csv`, `r3_precisao_prospectiva.csv`, `r3_comparacoes_prospectivas.csv`, `r3_decisao.csv` |
+| `r4_prazo_entrega.py` | Decisão com revisão mensal e prazo de entrega de 0, 1 e 2 meses, com três formas de somar as margens dos meses | `r4_prazo_entrega.csv` |
+| `r5_requisitos.py` | Tempo, memória, custo de nuvem e licença por modelo; commit, datas e licença de cada repositório de pesos (consulta ao Hugging Face) | `r5_requisitos.csv`, `r5_pesos.csv` |
+
+**Conferência.** A origem de agosto de 2025, refeita no teste prospectivo, deu previsões idênticas às guardadas em todos os 13 modelos (`r3_reproducao.csv`). Os intermediários refeitos (`f3 cruzado`, `b1`, `m0`) reproduziram os arquivos versionados de `b2` (`q6_*`) e `m4` sem nenhuma diferença. O esquema "séries" de `r2` reproduz os intervalos publicados das Tabelas 3 e 6.
+
+**M5 ampliado.** `o1_m5_prepara.py` mantém a amostra original (1.500 produtos-loja, mesma semente) e acrescenta 1.000 intermitentes, 1.000 de histórico curto e os 629 lançamentos (`m5_segmentos.csv`). Como o LightGBM é treinado com todas as séries e o Chronos-2 em conjunto prevê as séries de cada loja juntas, os números da amostra original mudam um pouco em relação à primeira versão.

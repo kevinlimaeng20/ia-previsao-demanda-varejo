@@ -8,6 +8,7 @@ import torch
 from statsforecast import StatsForecast
 from statsforecast.models import AutoETS, AutoTheta
 from base import OUT, painel, QCOLS
+from comum import REVISOES  # commits fixos dos pesos
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 from chronos import BaseChronosPipeline, Chronos2Pipeline
@@ -18,8 +19,8 @@ p = painel(); series = {u: g.set_index("data").valor for u, g in p.groupby("uniq
 real = p.set_index(["unique_id", "data"]).valor
 # só séries com pelo menos 12 anos em todas as origens, para a comparação ser justa
 ok = [u for u, s in series.items() if (ORIG.min() - s.index.min()).days / 365.25 >= 12]
-bolt = BaseChronosPipeline.from_pretrained("amazon/chronos-bolt-small", device_map="cpu")
-c2 = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
+bolt = BaseChronosPipeline.from_pretrained("amazon/chronos-bolt-small", device_map="cpu", revision=REVISOES["amazon/chronos-bolt-small"])
+c2 = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu", revision=REVISOES["amazon/chronos-2"])
 QL = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 out = []; t0 = time.time()
 for o in ORIG:

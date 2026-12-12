@@ -1,0 +1,14 @@
+modelo,previsoes,dif_rel_max_pct,dif_rel_media_pct,pct_identicas,dif_rel_mediana_q50_pct
+ARIMA,2052,0.0,0.0,100.0,0.0
+Chronos-2,2052,0.0,0.0,100.0,0.0
+Chronos-2 conjunto,2052,0.0,0.0,100.0,0.0
+Chronos-Bolt M,2052,0.0,0.0,100.0,0.0
+Chronos-Bolt P,2052,0.0,0.0,100.0,0.0
+ETS,2052,0.0,0.0,100.0,0.0
+Ingênuo sazonal,2052,0.0,0.0,100.0,0.0
+LightGBM,2052,0.0,0.0,100.0,0.0
+LightGBM + fatores,2052,0.0,0.0,100.0,0.0
+LightGBM + fatores sel.,2052,0.0,0.0,100.0,0.0
+Moirai 2.0,2052,0.0,0.0,100.0,0.0
+Theta,2052,0.0,0.0,100.0,0.0
+TimesFM 2.5,2052,0.0,0.0,100.0,0.0

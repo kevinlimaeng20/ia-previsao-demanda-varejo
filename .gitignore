@@ -11,3 +11,5 @@ resultados/analise/log_*.txt
 resultados/analise/outliers_detectados.csv
 # dados do M5 (baixar à parte)
 dados/m5/
+# cache de lotes do Chronos-2 série a série (refeito pelo script)
+previsoes/tmp_*/

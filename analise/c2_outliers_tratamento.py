@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from statsmodels.tsa.seasonal import STL
 from base import OUT, painel, QCOLS
+from comum import REVISOES  # commits fixos dos pesos
 
 LIM = float(sys.argv[1]); QUAL = sys.argv[2] if len(sys.argv) > 2 else "estat"
 H = 12; MIN_HIST = 36
@@ -37,7 +38,7 @@ else:
     import torch
     from chronos import BaseChronosPipeline
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
-    pipe = BaseChronosPipeline.from_pretrained("amazon/chronos-bolt-small", device_map="cpu")
+    pipe = BaseChronosPipeline.from_pretrained("amazon/chronos-bolt-small", device_map="cpu", revision=REVISOES["amazon/chronos-bolt-small"])
 for o in ORIGENS:
     lin = []
     for u, s in series.items():

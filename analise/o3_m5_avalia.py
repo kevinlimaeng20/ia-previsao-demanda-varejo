@@ -4,7 +4,10 @@
 (c) Decisão de estoque (serviço 80%, 90%, 95%): pedir a previsão; estoque de segurança clássico (z·σ);
     tradicional calibrado; faixa do Chronos-2; sistema + margem igual; sistema + margem pela incerteza; + margem adaptativa.
 Custo do erro = serviço·falta + (1 − serviço)·sobra, em % da venda semanal média do item. Avaliação nas 26 últimas origens
-(≈ 1 ano, mai/2015–mai/2016); as 12 primeiras só calibram as margens. IC por bootstrap dos itens."""
+(≈ 1 ano, mai/2015–mai/2016); as 12 primeiras só calibram as margens. IC por bootstrap dos itens.
+Resultados por segmento: estabelecido (amostra original), intermitente, histórico curto, lançamento e loja-departamento.
+As margens são calibradas com todos os itens-loja juntos (como faria um varejista), e o serviço é medido em cada segmento."""
+import os
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
@@ -13,11 +16,14 @@ from sistema_util import compara
 
 pd.set_option("display.width", 250)
 T = pd.read_parquet(f"{OUT}/m5_semanal.parquet")
-P = pd.concat([pd.read_parquet(f"{OUT}/m5_prev_{q}.parquet") for q in ("estat", "c2conj", "c2", "lgb", "lgbext")], ignore_index=True)
+P = pd.concat([pd.read_parquet(f"{OUT}/m5_prev_{q}.parquet") for q in ("estat", "c2conj", "c2", "lgb", "lgbext")
+               if os.path.exists(f"{OUT}/m5_prev_{q}.parquet")], ignore_index=True)
 P["origem"] = pd.to_datetime(P.origem); P["ds"] = pd.to_datetime(P.ds)
 ORIG = np.sort(P.origem.unique()); AVAL = ORIG[12:]
 real = T.set_index(["unique_id", "ds"]).y
 nivel = T.drop_duplicates("unique_id").set_index("unique_id").nivel
+segm = T.drop_duplicates("unique_id").set_index("unique_id").segmento
+SEGS = ["estabelecido", "intermitente", "histórico curto", "lançamento", "loja-departamento"]
 # escala de avaliação (depois do fato): venda semanal média de cada série no ano avaliado
 esc = T[(T.ds > AVAL[0]) & (T.ds <= T.ds.max())].groupby("unique_id").y.mean().clip(lower=0.1)
 K = ["unique_id", "origem", "h", "ds"]
@@ -26,7 +32,9 @@ c2q = P[P.modelo == "Chronos-2 conjunto"].set_index(K)[["q10", "q20", "q30", "q4
 W = W.join(c2q.add_prefix("c2_"), on=K)
 W["y"] = real.reindex(pd.MultiIndex.from_frame(W[["unique_id", "ds"]])).values
 W = W.dropna(subset=["y"]).reset_index(drop=True)
-W["nivel"] = W.unique_id.map(nivel); W["escala"] = W.unique_id.map(esc)
+W["nivel"] = W.unique_id.map(nivel); W["segmento"] = W.unique_id.map(segm); W["escala"] = W.unique_id.map(esc)
+if "Chronos-2" not in W:
+    W["Chronos-2"] = np.nan
 # estoque de segurança clássico: desvio-padrão da venda semanal nas 52 semanas até a origem
 Tg = T.sort_values(["unique_id", "ds"]).copy(); gg = Tg.groupby("unique_id").y
 Tg["sd52"] = gg.transform(lambda v: v.rolling(52, min_periods=8).std())
@@ -48,6 +56,9 @@ def mae_serie(x, col):
 
 
 def razao(x, a, b):
+    x = x.dropna(subset=[a, b])                                  # o ingênuo sazonal não existe antes de 52 semanas
+    if x.empty:
+        return np.nan, np.nan, np.nan, np.nan
     ma, mb = mae_serie(x, a), mae_serie(x, b)
     lr = np.log((ma + 1e-3) / (mb + 1e-3)); rng = np.random.default_rng(2026); idx = rng.integers(0, len(lr), (1000, len(lr)))
     bs = np.exp(lr.values[idx].mean(1))
@@ -55,15 +66,15 @@ def razao(x, a, b):
 
 
 lin = []
-for nv, x in A.groupby("nivel"):
+for nv, x in A.groupby("segmento"):
     for m in MODS:
         r, lo, hi, pm = razao(x, m, "Média móvel 8 sem.")
-        lin.append(dict(nivel=nv, modelo=m, erro_medio_pct_da_venda=100 * (np.abs(x[m] - x.y) / x.escala).mean(),
+        lin.append(dict(nivel=nv, series=x.unique_id.nunique(), previsoes=int(x[m].notna().sum()), modelo=m, erro_medio_pct_da_venda=100 * (np.abs(x[m] - x.y) / x.escala).mean(),
                         erro_rel_media_movel=r, IC=f"{lo:.3f} a {hi:.3f}", pct_itens_melhor=pm, vies_pct=100 * (x[m] - x.y).sum() / x.y.sum()))
 Pp = pd.DataFrame(lin); Pp.round(3).to_csv(f"{OUT}/m5_precisao.csv", index=False)
 print(Pp.round(3).to_string(index=False))
 lin = []
-for nv, x in A.groupby("nivel"):
+for nv, x in A.groupby("segmento"):
     for a, b in (("LightGBM + preço e eventos", "LightGBM"), ("Sistema com preço e eventos", "Sistema"), ("Chronos-2 conjunto", "Chronos-2"),
                  ("Chronos-2 conjunto + LightGBM com preço + ETS", "Chronos-2 conjunto + LightGBM + ETS"), ("Chronos-2 conjunto + LightGBM + ETS", "Chronos-2 conjunto"),
                  ("Sistema", "Estatísticos (mediana)"), ("Sistema", "Chronos-2 conjunto")):
@@ -116,8 +127,10 @@ for t in (0.8, 0.9, 0.95):
               "Chronos-2 conjunto + margem adaptativa": calib(W["Chronos-2 conjunto"].values, u_band, t, adapt=0.25),
               "3 modelos (Chronos-2, LightGBM com preço, ETS) + margem pela incerteza": calib(W["Chronos-2 conjunto + LightGBM com preço + ETS"].values, u_band, t),
               "3 modelos (Chronos-2, LightGBM com preço, ETS) + margem adaptativa": calib(W["Chronos-2 conjunto + LightGBM com preço + ETS"].values, u_band, t, adapt=0.25)}
-    for nv in ("item-loja", "loja-departamento"):
-        rows = (W.origem.isin(AVAL) & (W.nivel == nv)).values; x = W[rows]
+    for nv in SEGS:
+        rows = (W.origem.isin(AVAL) & (W.segmento == nv)).values; x = W[rows]
+        if not rows.any():
+            continue
         def custo(q):
             c = 100 * (t * np.clip(x.y.values - q[rows], 0, None) + (1 - t) * np.clip(q[rows] - x.y.values, 0, None)) / x.escala.values
             return pd.Series(c).groupby(x.unique_id.values).mean()

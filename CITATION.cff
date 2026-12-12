@@ -5,8 +5,8 @@ authors:
   - family-names: Alves
     given-names: Francisco Kevin Lima
     affiliation: "Independent Researcher, Brazil"
-version: "v1"
-date-released: 2026-12-07
+version: "v2"
+date-released: 2026-12-12
 license: MIT
 repository-code: "https://github.com/kevinlimaeng20/ia-previsao-demanda-varejo"
 keywords: [previsão de demanda, varejo, modelos pré-treinados, fatores externos, Chronos-2, combinação de previsões, decisão de estoque, conformal adaptativo, M5]

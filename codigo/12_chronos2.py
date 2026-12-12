@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import torch
 from chronos import Chronos2Pipeline
-from comum import carrega_painel, ORIGENS, H, QUANTIS, QCOLS, SUFIXO
+from comum import carrega_painel, ORIGENS, H, QUANTIS, QCOLS, SUFIXO, REVISOES
 
 modo = sys.argv[1] if len(sys.argv) > 1 else "uni"
 torch.set_num_threads(2)
@@ -46,7 +46,7 @@ FUTURAS = [v for v, r in info.iterrows() if r.futuro_conhecido]
 if modo == "oraculo":
     FUTURAS = FUTURAS + [v + "_real" for v in PASSADAS]
 
-pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
+pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu", revision=REVISOES["amazon/chronos-2"])
 base = p[["unique_id", "data", "valor"]].rename(columns={"unique_id": "id", "data": "timestamp", "valor": "target"})
 base["geo_cod"] = base.id.map(geo)
 if modo != "uni":

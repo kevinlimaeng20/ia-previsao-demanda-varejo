@@ -5,7 +5,8 @@ Todos os dados de origem são públicos. Eles estão aqui sem alteração, para 
 ## Vendas (parte 1)
 
 - **Fonte:** IBGE, Pesquisa Mensal de Comércio, tabelas 8882 e 8880 do SIDRA (variável 7169, índice de volume 2022 = 100, sem ajuste sazonal), extraídas em 17/10/2026.
-- **Painel:** `painel_pmc.csv` tem as 171 séries mensais, de jan/2000 a ago/2026.
+- **Painel:** `painel_pmc.csv` tem as 171 séries mensais, sem lacunas, do primeiro mês de cada uma até ago/2026. As séries começam em jan/2000 (93), 2003 (4), 2004 (48) ou 2011 (26), conforme a atividade e a UF.
+- **Safra nova:** `safra_2026-12-11/` tem as mesmas tabelas baixadas de novo em 11/12/2026, já com set e out/2026. Serve ao teste prospectivo (`analise/r1_safra_nova.py`), que usa só os valores desses dois meses, e para medir as revisões dos meses anteriores.
 
 ## Fatores externos (parte 1)
 

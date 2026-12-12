@@ -6,13 +6,13 @@ import pandas as pd
 import torch
 from gluonts.dataset.common import ListDataset
 from uni2ts.model.moirai2 import Moirai2Forecast, Moirai2Module
-from comum import carrega_painel, ORIGENS, H, QUANTIS, formato_longo, contexto, SUFIXO
+from comum import carrega_painel, ORIGENS, H, QUANTIS, formato_longo, contexto, SUFIXO, REVISOES
 
 torch.manual_seed(0)
 torch.set_num_threads(2)
 p = carrega_painel()
 series = {u: g.set_index("data").valor for u, g in p.groupby("unique_id")}
-modulo = Moirai2Module.from_pretrained("Salesforce/moirai-2.0-R-small")
+modulo = Moirai2Module.from_pretrained("Salesforce/moirai-2.0-R-small", revision=REVISOES["Salesforce/moirai-2.0-R-small"])
 CTX = 320  # cobre o histórico completo (máximo de 320 meses no painel)
 model = Moirai2Forecast(module=modulo, prediction_length=H, context_length=CTX, target_dim=1,
                         feat_dynamic_real_dim=0, past_feat_dynamic_real_dim=0)

@@ -8,6 +8,7 @@ import os, sys, time
 import numpy as np
 import pandas as pd
 from base import OUT, painel, QCOLS
+from comum import REVISOES  # commits fixos dos pesos
 
 H = 12
 ORIGENS = pd.date_range("2004-12-01", "2025-12-01", freq="12MS")
@@ -72,21 +73,21 @@ else:
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
     if qual.startswith("chronos-bolt"):
         from chronos import BaseChronosPipeline
-        pipe = BaseChronosPipeline.from_pretrained(f"amazon/{qual}", device_map="cpu")
+        pipe = BaseChronosPipeline.from_pretrained(f"amazon/{qual}", device_map="cpu", revision=REVISOES[f"amazon/{qual}"])
         nome = {"chronos-bolt-small": "Chronos-Bolt P", "chronos-bolt-base": "Chronos-Bolt M"}[qual]
         def prev(ctxs):
             q, _ = pipe.predict_quantiles(inputs=[torch.tensor(c, dtype=torch.float32) for c in ctxs], prediction_length=H, quantile_levels=QUANTIS)
             return [x.numpy() for x in q]
     elif qual == "chronos2":
         from chronos import Chronos2Pipeline
-        pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
+        pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu", revision=REVISOES["amazon/chronos-2"])
         nome = "Chronos-2"
         def prev(ctxs):
             q, _ = pipe.predict_quantiles([torch.tensor(c, dtype=torch.float32) for c in ctxs], prediction_length=H, quantile_levels=QUANTIS)
             return [np.asarray(x).reshape(-1, H, len(QUANTIS))[0] if np.asarray(x).ndim == 3 else np.asarray(x) for x in q]
     elif qual == "timesfm":
         import timesfm
-        tfm = timesfm.TimesFM_2p5_200M_torch.from_pretrained("google/timesfm-2.5-200m-pytorch")
+        tfm = timesfm.TimesFM_2p5_200M_torch.from_pretrained("google/timesfm-2.5-200m-pytorch", revision=REVISOES["google/timesfm-2.5-200m-pytorch"])
         tfm.compile(timesfm.ForecastConfig(max_context=512, max_horizon=128, normalize_inputs=True, use_continuous_quantile_head=True,
                                            force_flip_invariance=True, infer_is_positive=True, fix_quantile_crossing=True))
         nome = "TimesFM 2.5"

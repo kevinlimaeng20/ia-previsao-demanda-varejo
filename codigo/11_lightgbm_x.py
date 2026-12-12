@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from lgb_base import *  # noqa: F401,F403
 from lgb_base import X, FEATS, CATS, treino_ate, ajusta, meta
-from comum import ORIGENS_TESTE, ORIGENS_VALID, QUANTIS, QCOLS
+from comum import ORIGENS_TESTE, ORIGENS_VALID, QUANTIS, QCOLS, ORIGENS, CONJ, SUFIXO
 
 modo = sys.argv[1] if len(sys.argv) > 1 else "real"
 cov = pd.read_parquet("dados/covariaveis.parquet")
@@ -51,9 +51,13 @@ def fit(params, dados, feats, alpha):
     return m
 
 
-refits = [o for o in ORIGENS_TESTE if o.month == 7]
-blocos = [(r, refits[k + 1] if k + 1 < len(refits) else ORIGENS_TESTE[-1] + pd.DateOffset(months=1))
-          for k, r in enumerate(refits)]
+def julho(o):   # cada origem usa o modelo reajustado no último mês de julho até ela
+    return pd.Timestamp(o.year if o.month >= 7 else o.year - 1, 7, 1)
+
+
+blocos = [(r, [o for o in ORIGENS if julho(o) == r]) for r in sorted({julho(o) for o in ORIGENS})]
+if CONJ != "teste" and modo not in ("real", "selecionado"):
+    raise SystemExit("fora do teste original, só os modos real e selecionado")
 
 SEL = None
 if modo == "selecionado":   # grupos escolhidos na validação (ver modo "valid")
@@ -65,16 +69,16 @@ if SO_SHAP:
     modo = "real"
 if modo in ("real", "oraculo", "selecionado"):
     saida, contrib = [], []
-    for r, fim in blocos:
+    for r, origs in blocos:
         tr = treino_ate(r)
-        alvo = X[X.origem.isin([o for o in ORIGENS_TESTE if r <= o < fim])].copy()
+        alvo = X[X.origem.isin(origs)].copy()
         t0 = time.time()
         for q, c in zip(QUANTIS, QCOLS):
             if SO_SHAP and q != 0.5:
                 continue
             mdl = fit(melhor, tr, F2, q)
             alvo[c] = np.exp(alvo.base_log + mdl.predict(alvo[F2]))
-            if q == 0.5 and modo == "real" and SEL is None:
+            if q == 0.5 and modo == "real" and SEL is None and CONJ == "teste":
                 sh = mdl.predict(alvo[F2], pred_contrib=True)[:, :-1]
                 s = pd.DataFrame(np.abs(sh), columns=F2)
                 s["_uid"] = alvo.unique_id.values; s["_h"] = alvo.h.values   # nomes distintos dos atributos h e mes_alvo
@@ -94,7 +98,7 @@ if modo in ("real", "oraculo", "selecionado"):
     out["modelo"] = {"real": "LightGBM + external factors", "oraculo": "LightGBM + external factors (oracle)",
                      "selecionado": "LightGBM + selected factors"}[modo]
     if not SO_SHAP:
-        out.to_parquet(f"previsoes/LightGBM_X_{modo}.parquet", index=False)
+        out.to_parquet(f"previsoes/LightGBM_X_{modo}{SUFIXO}.parquet", index=False)
     if contrib and SEL is None:
         c = pd.concat(contrib, ignore_index=True)
         grupos = {"Own history": [f for f in FEATS if f not in ("geo", "ativ", "mes_alvo", "h", "fds_dif")],
@@ -115,9 +119,9 @@ elif modo == "ablacao":
                         [(f"All minus {g}", [f for f in F2 if GRUPO.get(f) != g]) for g in grupos] + \
                         [(f"Base plus {g}", FEATS + [f for f in COV if GRUPO[f] == g]) for g in grupos]:
         prev = []
-        for r, fim in blocos:
+        for r, origs in blocos:
             tr = treino_ate(r)
-            alvo = X[X.origem.isin([o for o in ORIGENS_TESTE if r <= o < fim])].copy()
+            alvo = X[X.origem.isin(origs)].copy()
             mdl = fit(melhor, tr, feats, 0.5)
             alvo["q50"] = np.exp(alvo.base_log + mdl.predict(alvo[feats]))
             prev.append(alvo[["unique_id", "origem", "h", "data_alvo", "q50", "y_real", "escala", "mes_alvo"]])

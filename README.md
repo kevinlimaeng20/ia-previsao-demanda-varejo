@@ -6,16 +6,18 @@ Este repositório reúne o código, os dados e os resultados de um estudo sobre 
 
 - **Parte 1, modelos e fatores externos:** compara modelos pré-treinados usados sem treino (Chronos-Bolt small e base, TimesFM 2.5, Moirai 2.0 e Chronos-2) com métodos estatísticos (ingênuo sazonal, ETS, Theta e ARIMA), um LightGBM global ajustado e combinações. Testa 29 variáveis externas (economia, política, mercado mundial, clima e calendário), alinhadas pela data de divulgação, no LightGBM e no Chronos-2. Cada previsão vira uma decisão de estoque (modelo do jornaleiro).
 - **Parte 2, análises e decisão:** responde a perguntas práticas (assertividade, modelos, variáveis, simulação ano a ano, outliers) e testa melhorias para a previsão e para a decisão de estoque. Inclui a margem adaptativa e um teste com dados por produto e loja do Walmart (competição M5).
+- **Revisão (dezembro de 2026):** teste prospectivo, com tudo congelado, em setembro e outubro de 2026; uma referência operacional (ETS com margem); intervalos de confiança que respeitam a dependência entre séries e entre meses; decisão com prazo de entrega; requisitos de cada modelo; versão dos pesos pré-treinados; e o teste por produto ampliado para itens intermitentes, de histórico curto e lançamentos.
 
-A base são 171 séries mensais do volume de vendas da Pesquisa Mensal de Comércio (PMC/IBGE, jan/2000–ago/2026), com teste em 38 datas de previsão (jul/2022–ago/2025, 1 a 12 meses à frente) e uma simulação ano a ano de 2004 a 2025.
+A base são 171 séries mensais do volume de vendas da Pesquisa Mensal de Comércio (PMC/IBGE, do início de cada série, entre 2000 e 2011, até ago/2026), com teste em 38 datas de previsão (jul/2022–ago/2025, 1 a 12 meses à frente) e uma simulação ano a ano de 2004 a 2025.
 
 ## Principais resultados
 
 - **Dá para prever com assertividade, combinando modelos.** A mediana dos modelos erra 7,1% ao mês no teste, contra 8,7% de repetir o ano anterior; numa simulação de 20 anos, erra 6,3% no total do ano, contra 8,1%. A vantagem some quando a economia vira.
-- **O sistema completo erra 20% a 23% menos que repetir o ano anterior e corta o custo do estoque em 16% a 20%.** Quase todo o ganho de previsão vem do Chronos-2 prevendo as séries em conjunto.
+- **O sistema completo erra 20% a 23% menos que repetir o ano anterior e corta o custo do estoque em 16% a 20%.** Seus componentes foram escolhidos com o teste à vista. Quase todo o ganho de previsão vem do Chronos-2 prevendo as séries em conjunto.
+- **Nos meses que nenhuma escolha viu (set e out/2026), a vantagem de precisão ficou só a 1 a 3 meses à frente; a economia na decisão se manteve.** A 4 a 12 meses, todos os modelos erraram mais que repetir o ano anterior, numa desaceleração que nenhum previu. Ainda assim, o sistema completo com margem pela incerteza custou 14% menos que o método tradicional e 8% menos que uma referência operacional (ETS com margem calibrada nos próprios erros). A regra fixada antes das análises de decisão, a combinação de 8 modelos pedindo no próprio quantil, não se distinguiu do método tradicional.
 - **Na decisão de estoque, a margem pesa mais que o modelo.** Pedir a previsão central custou 35% a 61% mais que o método tradicional. Uma margem proporcional à incerteza de cada série custou cerca de 6% menos que uma margem igual para todas.
 - **A margem adaptativa (conformal adaptativo) foi a regra de pedido mais estável:** nunca ficou mais de 1,5% atrás da melhor regra em nenhum período testado, contra até 8,3% da faixa crua dos modelos.
-- **Por produto (Walmart), a conclusão se mantém.** O Chronos-2, sem treino, errou 5% menos que a média móvel por produto e 23% menos por departamento. A margem pela incerteza custou até 7% menos que o estoque de segurança clássico por produto e até 31% menos por departamento.
+- **Por produto (Walmart), a forma de pedir continua pesando mais que o modelo, mas o ganho encolhe quando falta histórico.** O melhor modelo errou de 3,9% a 6,5% menos que a média móvel por produto e 22% menos por departamento. A margem pela incerteza custou 7,1% menos que o estoque de segurança clássico nos produtos estabelecidos, só 1,4% a 3,0% menos nos de histórico curto e nos lançamentos, e 30,5% menos por departamento.
 - **Não ajudaram:**
   - ajuste fino do modelo pré-treinado, que piorou de 4% a 11%;
   - indicadores rápidos do Banco Central e do Ipeadata, que pioraram 3%;
@@ -65,6 +67,7 @@ Rode tudo a partir da raiz do repositório. Na parte 1, os scripts de avaliaçã
 
 - **Parte 1:** um assistente de IA generativa (Claude, da Anthropic) ajudou a escrever e depurar o código, rodar os cálculos e redigir o texto. O autor desenhou o estudo, revisou o código e conferiu os resultados.
 - **Parte 2:** o autor definiu as perguntas e os testes e acompanhou as análises. O mesmo assistente escreveu e executou o código, conferiu os números contra os arquivos de resultados e redigiu os documentos.
+- **Revisão de dezembro de 2026:** o autor recebeu o parecer, definiu a ordem de prioridade e aprovou o plano. O mesmo assistente planejou e executou as análises, escreveu o código, reescreveu o artigo e os documentos e conferiu os números contra os arquivos de resultados.
 - **Calendário de eventos:** foi montado por IA de linguagem a partir de conhecimento geral (`analise/j0_eventos.py`) e é um rascunho a revisar.
 
 ## Licença e citação

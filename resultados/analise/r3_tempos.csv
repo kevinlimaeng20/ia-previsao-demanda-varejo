@@ -1,0 +1,11 @@
+rotulo,segundos,cpu_segundos,memoria_max_mb,codigo_saida,quando
+"Estatísticos (ingênuo, ETS, Theta, ARIMA)",509.4,973.8,352.1,0,2026-12-11 22:44
+Chronos-Bolt Small,24.0,36.4,1359.9,0,2026-12-11 22:44
+Chronos-Bolt Base,65.3,117.9,2231.3,0,2026-12-11 22:45
+TimesFM 2.5,729.4,1432.1,2535.7,0,2026-12-11 22:58
+Moirai 2.0,21.5,28.4,519.5,0,2026-12-11 22:58
+LightGBM,134.9,203.1,1889.9,0,2026-12-11 23:00
+LightGBM + fatores,186.4,298.0,2505.4,0,2026-12-11 23:03
+LightGBM + fatores selecionados,173.4,273.2,2375.0,0,2026-12-11 23:06
+Chronos-2,68.6,125.3,1625.4,0,2026-12-11 23:07
+Chronos-2 conjunto,79.6,144.9,1689.9,0,2026-12-11 23:09

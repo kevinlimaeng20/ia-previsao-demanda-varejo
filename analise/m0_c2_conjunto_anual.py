@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import torch
 from base import OUT, painel, QCOLS
+from comum import REVISOES  # commits fixos dos pesos
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 from chronos import Chronos2Pipeline
@@ -13,7 +14,7 @@ H = 12; MIN_HIST = 36; QUANTIS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 ORIGENS = pd.date_range("2004-12-01", "2025-12-01", freq="12MS")
 torch.set_num_threads(2)
 p = painel(); series = {u: g.set_index("data").valor for u, g in p.groupby("unique_id")}
-pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
+pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu", revision=REVISOES["amazon/chronos-2"])
 out = []; t0 = time.time()
 for o in ORIGENS:
     us = [u for u, s in series.items() if len(s[:o]) >= MIN_HIST]

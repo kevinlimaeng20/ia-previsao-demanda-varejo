@@ -1,8 +1,10 @@
 # IA na previsão de demanda: o que 171 séries do varejo mostram
 
-*Francisco Kevin Lima Alves (Independent Researcher, Brazil) · versão de 9 de dezembro de 2026*
+*Francisco Kevin Lima Alves (Independent Researcher, Brazil) · versão de 11 de dezembro de 2026*
 
 Sim, dá para prever demanda com IA de forma assertiva: combinando modelos, o erro médio mensal fica em 7,1% no teste 2022–2025, contra 8,7% de repetir o ano anterior; numa simulação de 20 anos, o total do ano erra 6,3%, contra 8,1%. Mas a vantagem vem de combinar modelos, não de um único modelo "mágico", e some quando a economia vira.
+
+> **Revisão de 11 de dezembro de 2026.** Num teste com setembro e outubro de 2026, meses que nenhuma escolha do estudo viu, a vantagem de precisão só se manteve a 1 a 3 meses à frente; a economia na decisão de estoque se manteve. A seção 13 traz esse teste, uma referência operacional, intervalos que respeitam a dependência entre séries, a decisão com prazo de entrega, os requisitos de cada modelo e o teste por produto ampliado.
 
 ## 1. É possível prever com assertividade?
 
@@ -342,6 +344,8 @@ Quanto cada regra ficou acima da melhor regra de cada período (% do custo do es
 
 ### Teste 5. Dados por produto e loja (Walmart, M5)
 
+> Resultados da primeira rodada, só com a amostra original. A revisão de dezembro de 2026 ampliou o teste para itens intermitentes, de histórico curto e lançamentos e refez os números (seção 13); como o LightGBM e a calibração das margens passaram a usar todas as séries, os da amostra original mudaram pouco, e os arquivos `m5_*.csv` agora trazem os resultados por segmento.
+
 No nível de produto, a conclusão principal se confirma com mais força: a forma de pedir pesa muito mais que o modelo. Com a margem pela incerteza, o pedido custou até 7% menos que o estoque de segurança clássico por produto (mediana de 3 modelos) e até 31% menos por departamento (Chronos-2 em conjunto). Já o melhor modelo erra só 5% menos que a média móvel por produto.
 
 **Desenho.** 1.500 produtos-loja sorteados (50 por loja e categoria; 10 lojas em 3 estados) e as 70 séries loja × departamento, com vendas semanais de 2011 a 2016 da competição M5. Foram 38 datas de previsão a cada 2 semanas, de 1 a 4 semanas à frente; as 26 últimas (mai/2015 a mai/2016) avaliam e as 12 primeiras só calibram as margens. Os produtos vendem em mediana 3,7 unidades por semana e ficam 20% das semanas sem venda. O M5 não está entre os dados de treino do Chronos-2; ele aparece só na avaliação do fev-bench.
@@ -378,9 +382,178 @@ Decisão de estoque, serviço-alvo 90% (custo do erro em % da venda semanal méd
 - **Margem adaptativa:** igual à fixa neste ano sem mudança de regime; não atrapalha.
 - Os resultados se repetem nos níveis de serviço de 80% e 95%: por produto, os 3 modelos com margem economizam 8,2% e 6,7%; por departamento, o Chronos-2 com margem economiza 29,0% e 33,5%.
 
-## 13. Dados, método e fontes
+## 13. Revisão do artigo: teste prospectivo, referência operacional e incerteza
 
-- **Dados:** 171 séries mensais do volume de vendas do varejo (PMC/IBGE, índice sem ajuste sazonal), jan/2000–ago/2026: 11 atividades no Brasil e em 12 estados, mais o varejo total no Brasil e em 27 UFs.
+*Revisão de 11 de dezembro de 2026, em resposta a um parecer sobre a primeira versão do artigo.*
+
+O parecer pediu oito ajustes, em ordem de prioridade: separar a descoberta da demonstração; testar o sistema em meses não usados em nenhuma escolha; comparar com uma referência operacional forte e dizer o que cada modelo exige; aprofundar a decisão de estoque; usar intervalos de confiança que respeitem a dependência entre séries e entre meses; ampliar o teste por produto; registrar a versão dos modelos pré-treinados; e enxugar o resumo. O artigo passou a se apresentar como estudo de previsão e de simulação de decisões de estoque com dados públicos agregados, e não como validação de implantação num varejista.
+
+O que mudou nas conclusões:
+
+- **A vantagem de precisão não se repetiu no total dos meses novos.** Em setembro e outubro de 2026, os modelos só erraram menos que repetir o ano anterior a 1 a 3 meses à frente (o sistema completo, 0,80); a 4 a 12 meses, todos erraram mais (1,04 a 1,42), numa desaceleração que nenhum previu.
+- **A economia na decisão se manteve:** o sistema completo com margem pela incerteza custou 14,4% menos que o método tradicional nos meses novos (IC 1,0% a 26,8%) e 8,2% menos que a referência operacional, um ETS com margem calibrada nos próprios erros (IC 2,7% a 13,5%).
+- **A regra fixada antes das análises de decisão não se distinguiu do método tradicional:** a combinação dos 8 modelos pedindo no próprio quantil economizou 3,1% no teste (IC −5,2% a 11,2%) e 0,6% nos meses novos. O ganho vem da calibração das margens com erros passados, escolhida com o teste à vista, e que se manteve depois.
+- **Com intervalos que respeitam a dependência, 12 das 19 comparações seguem significativas, contra 17 no estudo.** A vantagem do Chronos-2 sobre o ARIMA deixa de ser (IC 0,897 a 1,025); a da combinação e a do LightGBM com fatores sobre o ARIMA se mantêm.
+- **Com prazo de entrega, a vantagem da margem pela incerteza cresce:** com 1 mês de prazo, o custo caiu 40% em relação ao método tradicional, desde que a margem seja calibrada na soma dos meses protegidos.
+- **Por produto (M5), o ganho encolhe quando falta histórico.** Com a margem pela incerteza, a mediana de três modelos custou 7,1% menos que o estoque de segurança clássico nos produtos estabelecidos e 5,6% nos intermitentes, mas só 1,4% nos de histórico curto e 3,0% nos lançamentos.
+
+### Teste prospectivo: setembro e outubro de 2026
+
+Tudo ficou congelado antes: hiperparâmetros do LightGBM, membros das combinações, regras de pedido e os pesos dos modelos pré-treinados, agora carregados pelo commit. Os modelos rodaram nas origens de agosto de 2025 a agosto de 2026, com o painel de 17/10/2026, e foram avaliados nos valores de setembro e outubro de 2026 da safra de 11/12/2026: são 3.933 previsões por modelo (23 por série). A origem de agosto de 2025, refeita, deu previsões idênticas às guardadas nos 13 modelos.
+
+Erro de cada modelo em relação ao ingênuo sazonal (abaixo de 1 = melhor):
+
+| Modelo | Meses novos, total | 1 a 3 meses | 4 a 12 meses | Teste 2022–2025 |
+| --- | --- | --- | --- | --- |
+| Ingênuo sazonal | 1,000 | 1,000 | 1,000 | 1,000 |
+| Chronos-2 conjunto | 1,009 | 0,799 | 1,042 | 0,785 |
+| Sistema completo (11 modelos) | 1,021 | 0,797 | 1,059 | 0,770 |
+| Chronos-2 | 1,028 | 0,826 | 1,056 | 0,836 |
+| LightGBM | 1,032 | 0,816 | 1,070 | 0,836 |
+| ARIMA | 1,033 | 0,797 | 1,077 | 0,880 |
+| Combinação dos 8 modelos | 1,038 | 0,834 | 1,070 | 0,806 |
+| TimesFM 2.5 | 1,076 | 0,841 | 1,116 | 0,881 |
+| LightGBM + fatores | 1,077 | 0,877 | 1,113 | 0,808 |
+| Moirai 2.0 | 1,078 | 0,900 | 1,102 | 0,855 |
+| ETS | 1,099 | 0,891 | 1,120 | 0,911 |
+| LightGBM + fatores sel. | 1,099 | 0,886 | 1,136 | 0,805 |
+| Theta | 1,172 | 0,894 | 1,223 | 0,946 |
+| Chronos-Bolt M | 1,259 | 1,020 | 1,302 | 0,938 |
+| Chronos-Bolt P | 1,386 | 1,192 | 1,417 | 0,960 |
+
+- **Desaceleração:** a variação anual mediana das séries foi de 1,0% em setembro e −0,1% em outubro, com 47% e 51% das séries em queda. Os modelos superestimaram as vendas em 3,5% a 6,9%, contra 2,4% do ingênuo.
+- **Fatores externos:** o LightGBM com fatores errou 4,3% mais que sem eles (IC 0,2% a 8,6%).
+- **Combinações:** a dos 8 modelos empatou com o ARIMA (razão 1,005; IC 0,954 a 1,065); o sistema completo errou 1,7% menos que ela (IC 0,2% a 3,3%).
+- **Revisões da PMC:** entre as safras de outubro e dezembro, só os quatro últimos meses do painel mudaram; agosto de 2026 foi revisado em 60% das séries, em média 0,14%. Entre os alvos do teste 2022–2025, 2,1% dos valores foram revisados.
+- Com só dois meses-alvo, esses números refletem sobretudo o choque comum a esses meses.
+
+### Decisão: regra pré-especificada, sistema completo e referência operacional
+
+Custo do estoque em % das vendas e economia em relação ao método tradicional, nível de serviço de 90% (IC 95% por reamostragem das séries):
+
+| Regra de pedido | Teste: custo | Teste: economia | Meses novos: custo | Meses novos: economia | Meses novos: sem falta |
+| --- | --- | --- | --- | --- | --- |
+| Tradicional: ingênuo sazonal + margem histórica | 2,02 | — | 2,66 | — | 90% |
+| Referência operacional: ETS + margem dos próprios erros | 2,10 | −4,2% (−12,2 a 2,0) | 2,48 | 6,8% (−7,7 a 19,3) | 93% |
+| Pré-especificada: combinação dos 8, no próprio quantil | 1,95 | 3,1% (−5,2 a 11,2) | 2,64 | 0,6% (−17,6 a 17,6) | 94% |
+| Combinação dos 8 + margem pela incerteza | 1,80 | 10,9% (4,8 a 16,7) | 2,40 | 9,5% (−5,5 a 23,3) | 92% |
+| Sistema completo + margem igual | 1,80 | 10,6% (7,4 a 13,5) | 2,28 | 14,0% (4,1 a 22,4) | 92% |
+| Sistema completo + margem pela incerteza | 1,69 | 16,4% (11,5 a 21,2) | 2,27 | 14,4% (1,0 a 26,8) | 92% |
+| Sistema completo, pedido na previsão central | 3,26 | −61,4% (−77,1 a −49,1) | 2,83 | −6,5% (−24,7 a 8,1) | 64% |
+
+- **Referência operacional:** o ETS com margem calibrada nos próprios erros é o que um planejador faria com uma planilha ou um sistema de mercado básico. Custou 4,2% mais que o tradicional no teste e 6,8% menos nos meses novos, sem diferença significativa; na simulação ano a ano, economizou 6,3% (IC 2,5% a 9,8%). O sistema completo com margem pela incerteza custou 19,8% menos que ele no teste, 8,2% nos meses novos e 14,4% na simulação.
+- **Por que a regra pré-especificada falhou:** a faixa da combinação é larga demais e leva a sobras (94% dos meses sem falta nos meses novos, para um alvo de 90%).
+
+### Intervalos de confiança com dependência
+
+Os intervalos do estudo reamostram as séries como se fossem independentes, mas séries da mesma atividade em estados diferentes sofrem os mesmos choques, e meses vizinhos também. A revisão refez as 19 comparações principais com seis outros esquemas: reamostrando as 12 atividades (todas as séries de uma atividade juntas), as 28 UFs, blocos de 12 origens no teste e de 3 anos na simulação, e as combinações (`r2_intervalos_dependencia.py`).
+
+| Esquema de reamostragem | Largura mediana (estudo = 1) | Comparações significativas (de 19) |
+| --- | --- | --- |
+| séries (estudo) | 1,00 | 17 |
+| atividades | 1,95 | 13 |
+| UFs | 0,99 | 16 |
+| blocos de origens | 1,01 | 15 |
+| séries + blocos | 1,54 | 14 |
+| atividades + blocos | 2,42 | 12 |
+| UFs + blocos | 1,54 | 14 |
+
+- **O choque comum vem mais da atividade que da região:** reamostrar UFs quase não muda os intervalos; reamostrar atividades os dobra.
+- **Seguem significativos** com atividades e blocos: a combinação sobre o ARIMA (0,916; IC 0,866 a 0,981), o ganho dos fatores no LightGBM (0,967; IC 0,924 a 0,995) e a economia do sistema completo com margem pela incerteza no teste (16,4%; IC 3,2% a 25,0%).
+- **Deixam de ser:** a vantagem do Chronos-2 e do Moirai 2.0 sobre o ARIMA, a do LightGBM com fatores sobre o Chronos-2, a economia do sistema completo pedindo no próprio quantil e a da combinação dos 8 com margem pela incerteza. A regra pré-especificada não é significativa em nenhum esquema (economia de −22,2% a 17,0% com atividades e blocos).
+
+### Decisão com prazo de entrega
+
+A decisão do estudo é de período único: pede-se para um mês, e a sobra não passa para o mês seguinte. A revisão acrescentou uma versão estilizada com revisão mensal, prazo de entrega de 0, 1 ou 2 meses, estoque que passa de um mês para o outro, pedidos em trânsito e falta atendida depois (`r4_prazo_entrega.py`). Cada pedido cobre o prazo mais um mês; o estoque inicial é o nível-alvo e os primeiros meses ficam fora do custo. Os custos de sobra e de falta seguem a proporção 1 para 9 (serviço de 90%), por falta de custos de empresa. A simulação cobre as 26 origens avaliadas do teste (jul/2023 a ago/2025).
+
+| Prazo de entrega | Tradicional: custo | Referência operacional (ETS) | Combinação dos 8 + margem pela incerteza | Sistema completo + margem pela incerteza |
+| --- | --- | --- | --- | --- |
+| 0 meses | 2,15 | 14,5% (2,9 a 23,9) | 34,9% (27,2 a 41,6) | 38,6% (32,5 a 44,1) |
+| 1 mês | 3,72 | 11,3% (−3,4 a 22,5) | 37,4% (30,6 a 43,7) | 40,0% (34,2 a 45,5) |
+| 2 meses | 5,23 | 9,1% (−6,7 a 21,7) | 36,5% (29,3 a 43,0) | 39,8% (33,6 a 45,5) |
+
+- **A soma das margens importa:** somar as margens mensais como se os erros dos meses fossem independentes deixou faltar em 13% dos meses com 1 mês de prazo; somar os quantis, como se fossem totalmente dependentes, sobrou estoque (94% dos meses sem falta). Calibrar a margem direto nos erros passados da soma acerta o serviço.
+- **Por que as economias crescem:** cada pedido cobre só os próximos 1 a 3 meses, em que os modelos erram muito menos que o ingênuo; o custo de período único mistura horizontes de 1 a 12 meses.
+- Valores em % das vendas do período; economia em relação ao método tradicional, com IC 95% por reamostragem das séries.
+
+### Requisitos práticos de cada modelo
+
+Tempo e memória medidos no teste prospectivo, numa máquina de 2 núcleos sem GPU (`codigo/mede.py`). O custo usa o preço de uma máquina de nuvem sob demanda (AWS Fargate: US$ 0,000011244 por vCPU-segundo e US$ 0,000001235 por GB-segundo) e escala linearmente o tempo das 171 séries para 100 mil.
+
+| Modelo | Dados exigidos | Tempo por origem (s) | Memória máxima (GB) | Custo para 100 mil séries (US$) | Licença |
+| --- | --- | --- | --- | --- | --- |
+| Estatísticos (ingênuo, ETS, Theta, ARIMA) | histórico de cada série | 39,2 | 0,34 | 0,50 | Apache 2.0 |
+| LightGBM | histórico de todas as séries | 10,4 | 1,85 | 0,12 | MIT |
+| LightGBM + fatores | histórico + 29 fatores externos com data de divulgação | 14,3 | 2,45 | 0,18 | MIT |
+| LightGBM + fatores selecionados | histórico + fatores de economia, clima e calendário | 13,3 | 2,32 | 0,16 | MIT |
+| Chronos-Bolt Small | histórico de cada série | 1,8 | 1,33 | 0,02 | Apache 2.0 |
+| Chronos-Bolt Base | histórico de cada série | 5,0 | 2,18 | 0,07 | Apache 2.0 |
+| TimesFM 2.5 | histórico de cada série | 56,1 | 2,48 | 0,82 | Apache 2.0 |
+| Moirai 2.0 | histórico de cada série | 1,7 | 0,51 | 0,01 | CC BY-NC 4.0 (só uso não comercial) |
+| Chronos-2 | histórico de cada série | 5,3 | 1,59 | 0,07 | Apache 2.0 |
+| Chronos-2 conjunto | histórico de todas as séries, previstas juntas | 6,1 | 1,65 | 0,08 | Apache 2.0 |
+
+- **O custo de computação é irrelevante** diante do custo do estoque: menos de US$ 1 por rodada para 100 mil séries em qualquer modelo. Pesam mais a coleta mensal dos fatores externos, o ambiente separado do Moirai e a licença: o Moirai 2.0 não pode ser usado comercialmente.
+
+### Versão dos modelos pré-treinados
+
+Os pesos agora são carregados pelo commit do repositório no Hugging Face (`REVISOES` em `codigo/comum.py`). Em todos, o commit é o mesmo que as execuções do estudo usaram (`r5_pesos.csv`):
+
+| Repositório | Commit | Criado em | Última alteração | Licença |
+| --- | --- | --- | --- | --- |
+| `amazon/chronos-bolt-small` | `772f3d25d38a` | 2024-11-25 | 2025-11-21 | Apache 2.0 |
+| `amazon/chronos-bolt-base` | `5d9f166d69f4` | 2024-11-25 | 2025-11-21 | Apache 2.0 |
+| `amazon/chronos-2` | `29ec3766d36d` | 2025-10-30 | 2026-06-05 | Apache 2.0 |
+| `google/timesfm-2.5-200m-pytorch` | `1d952420fba8` | 2025-09-02 | 2025-10-02 | Apache 2.0 |
+| `Salesforce/moirai-2.0-R-small` | `30f43ff08c84` | 2025-08-06 | 2026-01-29 | CC BY-NC 4.0 (só uso não comercial) |
+
+- **Contaminação:** nenhum dos corpora documentados inclui a PMC, mas não dá para descartar que séries públicas do IBGE tenham entrado no treino. Os mais expostos são os alvos do teste 2022–2025 nos modelos lançados depois (Moirai 2.0, TimesFM 2.5 e Chronos-2, de agosto a outubro de 2025). Os meses do teste prospectivo foram divulgados depois da última alteração de todos os pesos e não podem ter sido vistos. O M5, em que o único pré-treinado usado foi o Chronos-2, está entre os dados de avaliação da família Chronos e fora do seu treino.
+
+### Teste por produto ampliado (M5)
+
+À amostra original de 1.500 produtos-loja estabelecidos somaram-se três segmentos (`o1_m5_prepara.py`, `m5_segmentos.csv`): 1.000 intermitentes (intervalo médio entre vendas de 1,32 semana ou mais no ano anterior ao teste, sorteados de 8.593), 1.000 de histórico curto (primeira venda de 13 a 52 semanas antes da avaliação, sorteados de 2.091) e todos os 629 lançamentos (primeira venda menos de 13 semanas antes da avaliação ou durante ela). Uma série só entra numa origem quando tem 13 semanas de vendas, então as primeiras semanas de um lançamento ficam fora do teste. O LightGBM é treinado com todas as séries e as margens são calibradas com todos os produtos juntos, por isso os números da amostra original mudam um pouco em relação à primeira versão.
+
+Erro em relação à média móvel de 8 semanas (abaixo de 1 = melhor):
+
+| Modelo | Estabelecidos | Intermitentes | Histórico curto | Lançamentos | Loja × departamento |
+| --- | --- | --- | --- | --- | --- |
+| Séries avaliadas | 1.500 | 1.000 | 1.000 | 629 | 70 |
+| Repetir a semana do ano anterior | 1,439 | 1,378 | 1,453 | — | 1,602 |
+| ETS e métodos de demanda intermitente (mediana) | 0,981 | 0,988 | 0,982 | 0,978 | 0,944 |
+| LightGBM | 0,977 | 0,989 | 0,975 | 0,971 | 0,880 |
+| LightGBM com preço, eventos e SNAP | 0,966 | 0,975 | 0,967 | 0,965 | 0,841 |
+| Chronos-2 série a série | 0,944 | — | — | — | 0,778 |
+| Chronos-2 em conjunto | 0,946 | 0,935 | 0,970 | 0,963 | 0,777 |
+| Mediana de Chronos-2, LightGBM com preço e ETS | 0,950 | 0,952 | 0,961 | 0,953 | 0,807 |
+| Mediana dos sete modelos (sistema) | 0,975 | 0,980 | 0,976 | 0,972 | 0,943 |
+
+Decisão de estoque, serviço de 90%: economia contra o estoque de segurança clássico (IC 95%):
+
+| Regra de pedido | Estabelecidos | Intermitentes | Histórico curto | Lançamentos | Loja × departamento |
+| --- | --- | --- | --- | --- | --- |
+| Estoque de segurança clássico: custo (% da venda semanal média) | 19,8 | 25,4 | 20,3 | 17,8 | 2,7 |
+| Pedir a previsão central | −65,8% (−70,7 a −60,8) | −61,3% (−65,0 a −57,7) | −70,9% (−74,1 a −67,6) | −76,1% (−81,6 a −70,7) | −100,3% (−111,1 a −90,5) |
+| Média móvel + margem proporcional às vendas | −14,2% (−15,3 a −13,1) | −6,7% (−7,6 a −5,8) | −10,1% (−11,3 a −9,0) | −13,1% (−15,2 a −11,0) | −7,8% (−11,9 a −3,7) |
+| Quantil do Chronos-2 em conjunto | 6,8% (5,1 a 8,7) | 5,2% (3,7 a 6,6) | 0,9% (0,1 a 1,8) | 3,7% (2,0 a 5,7) | 27,8% (23,5 a 31,6) |
+| Chronos-2 em conjunto + margem pela incerteza | 4,3% (2,5 a 6,3) | 3,3% (1,8 a 4,7) | −1,8% (−2,8 a −0,8) | 0,3% (−1,8 a 2,5) | 30,5% (26,5 a 34,3) |
+| 3 modelos + margem pela incerteza | 7,1% (5,4 a 8,9) | 5,6% (4,3 a 6,9) | 1,4% (0,5 a 2,3) | 3,0% (1,2 a 5,1) | 25,9% (22,7 a 28,8) |
+| 3 modelos + margem adaptativa | 7,1% (5,4 a 9,0) | 5,6% (4,3 a 7,0) | 1,4% (0,5 a 2,3) | 3,1% (1,3 a 5,1) | 25,9% (22,7 a 28,8) |
+| Semanas sem falta: clássico | 88% | 88% | 87% | 86% | 88% |
+| Semanas sem falta: 3 modelos + margem pela incerteza | 90% | 90% | 90% | 90% | 90% |
+
+- **Previsão:** o melhor modelo errou de 3,9% (histórico curto) a 6,5% (intermitentes) menos que a média móvel, e 22,3% por loja e departamento. Prever em conjunto não melhorou o Chronos-2, e a mediana de sete modelos atrapalhou; a de três modelos bons foi a melhor nos produtos de histórico curto e nos lançamentos.
+- **Decisão:** pedir a previsão central custou de 61% a 76% mais que o clássico. O clássico ficou abaixo do serviço-alvo em todos os segmentos (86% a 88% das semanas sem falta); as margens calibradas ficaram perto do alvo também nos segmentos novos.
+- **Outros níveis de serviço:** a 80% e 95%, a mediana de três modelos com margem economizou 8,2% e 5,9% nos estabelecidos, 7,1% e 5,2% nos intermitentes, 5,0% e 1,4% nos lançamentos e 3,7% e −0,8% nos de histórico curto. A margem adaptativa praticamente não mudou o resultado.
+
+### Correções
+
+- **Início das séries:** as 171 séries não começam todas em janeiro de 2000; começam em jan/2000 (93), 2003 (4), 2004 (48) ou 2011 (26), conforme a atividade e a UF. Os textos foram corrigidos; os resultados não mudam.
+- **Estoque de segurança clássico no M5:** a primeira versão do artigo o descrevia como média móvel mais z vezes o desvio-padrão dos erros; o código usa o desvio-padrão da venda semanal nas 52 semanas até a data da previsão. O texto foi corrigido; os números não mudam.
+- **Moirai 2.0:** o pacote `uni2ts` depende de uma versão de `antlr4-python3-runtime` que só existe como código-fonte; o ambiente separado segue `requirements-moirai.txt` com `pip` comum (veja [como reproduzir](como_reproduzir.md)).
+
+## 14. Dados, método e fontes
+
+- **Dados:** 171 séries mensais do volume de vendas do varejo (PMC/IBGE, índice sem ajuste sazonal), do início de cada série (jan/2000 em 93 delas; 2003, 2004 ou 2011 nas demais) até ago/2026: 11 atividades no Brasil e em 12 estados, mais o varejo total no Brasil e em 27 UFs.
 - **Fatores externos:** 29 variáveis mensais de economia, política, calendário, mercado mundial e clima, usadas só com valores disponíveis na data de cada previsão.
 - **Teste principal:** 38 datas de previsão (jul/2022–ago/2025), de 1 a 12 meses à frente; ajuste de parâmetros feito só em 2016–2019.
 - **Simulação ano a ano:** previsão feita em cada dezembro de 2004 a 2025 para os 12 meses seguintes, sempre só com dados até aquela data.

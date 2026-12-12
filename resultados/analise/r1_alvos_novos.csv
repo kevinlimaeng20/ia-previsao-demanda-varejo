@@ -1,0 +1,343 @@
+serie,data,valor
+Brasil | Hipermercados e supermercados,2026-09-01,107.86023
+Brasil | Hipermercados e supermercados,2026-10-01,116.5003
+"Brasil | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,124.42714
+"Brasil | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,125.73137
+"Brasil | Livros, jornais, revistas e papelaria",2026-09-01,68.81098
+"Brasil | Livros, jornais, revistas e papelaria",2026-10-01,71.82839
+"Brasil | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,116.7874
+"Brasil | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,116.63399
+Brasil | Outros artigos de uso pessoal e doméstico,2026-09-01,90.64365
+Brasil | Outros artigos de uso pessoal e doméstico,2026-10-01,98.11255
+Brasil | Móveis e eletrodomésticos,2026-09-01,91.4803
+Brasil | Móveis e eletrodomésticos,2026-10-01,95.41475
+Brasil | Móveis,2026-09-01,88.04742
+Brasil | Móveis,2026-10-01,86.84902
+Brasil | Eletrodomésticos,2026-09-01,95.02177
+Brasil | Eletrodomésticos,2026-10-01,100.89461
+Brasil | Combustíveis e lubrificantes,2026-09-01,107.18804
+Brasil | Combustíveis e lubrificantes,2026-10-01,110.39529
+"Brasil | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,106.48846
+"Brasil | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,114.69671
+"Brasil | Tecidos, vestuário e calçados",2026-09-01,86.13392
+"Brasil | Tecidos, vestuário e calçados",2026-10-01,89.78127
+Brasil | Varejo total,2026-09-01,104.42404
+Brasil | Varejo total,2026-10-01,110.59568
+Rondônia | Varejo total,2026-09-01,110.39917
+Rondônia | Varejo total,2026-10-01,102.61035
+Acre | Varejo total,2026-09-01,119.26551
+Acre | Varejo total,2026-10-01,127.84465
+Amazonas | Varejo total,2026-09-01,107.24659
+Amazonas | Varejo total,2026-10-01,114.62351
+Roraima | Varejo total,2026-09-01,108.90581
+Roraima | Varejo total,2026-10-01,117.41858
+Pará | Varejo total,2026-09-01,98.1283
+Pará | Varejo total,2026-10-01,106.56694
+Amapá | Varejo total,2026-09-01,123.78072
+Amapá | Varejo total,2026-10-01,142.73447
+Tocantins | Varejo total,2026-09-01,121.95511
+Tocantins | Varejo total,2026-10-01,119.22279
+Maranhão | Varejo total,2026-09-01,113.48617
+Maranhão | Varejo total,2026-10-01,116.39381
+Piauí | Varejo total,2026-09-01,101.18369
+Piauí | Varejo total,2026-10-01,104.85305
+Ceará | Hipermercados e supermercados,2026-09-01,115.64609
+Ceará | Hipermercados e supermercados,2026-10-01,122.54693
+"Ceará | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,134.56026
+"Ceará | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,140.07521
+"Ceará | Livros, jornais, revistas e papelaria",2026-09-01,43.50399
+"Ceará | Livros, jornais, revistas e papelaria",2026-10-01,52.27329
+"Ceará | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,59.52682
+"Ceará | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,62.14126
+Ceará | Outros artigos de uso pessoal e doméstico,2026-09-01,118.31431
+Ceará | Outros artigos de uso pessoal e doméstico,2026-10-01,136.26964
+Ceará | Móveis e eletrodomésticos,2026-09-01,98.14675
+Ceará | Móveis e eletrodomésticos,2026-10-01,100.87369
+Ceará | Móveis,2026-09-01,111.14189
+Ceará | Móveis,2026-10-01,115.05682
+Ceará | Eletrodomésticos,2026-09-01,99.93564
+Ceará | Eletrodomésticos,2026-10-01,103.55759
+Ceará | Combustíveis e lubrificantes,2026-09-01,126.5724
+Ceará | Combustíveis e lubrificantes,2026-10-01,127.91921
+"Ceará | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,115.60591
+"Ceará | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,123.09742
+"Ceará | Tecidos, vestuário e calçados",2026-09-01,105.46499
+"Ceará | Tecidos, vestuário e calçados",2026-10-01,113.10721
+Ceará | Varejo total,2026-09-01,116.13606
+Ceará | Varejo total,2026-10-01,123.226
+Rio Grande do Norte | Varejo total,2026-09-01,104.05276
+Rio Grande do Norte | Varejo total,2026-10-01,108.41828
+Paraíba | Varejo total,2026-09-01,108.45727
+Paraíba | Varejo total,2026-10-01,116.68854
+Pernambuco | Hipermercados e supermercados,2026-09-01,139.49349
+Pernambuco | Hipermercados e supermercados,2026-10-01,149.19097
+"Pernambuco | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,118.07001
+"Pernambuco | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,97.9108
+"Pernambuco | Livros, jornais, revistas e papelaria",2026-09-01,84.324
+"Pernambuco | Livros, jornais, revistas e papelaria",2026-10-01,60.50884
+"Pernambuco | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,64.88218
+"Pernambuco | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,78.97082
+Pernambuco | Outros artigos de uso pessoal e doméstico,2026-09-01,93.60914
+Pernambuco | Outros artigos de uso pessoal e doméstico,2026-10-01,98.25507
+Pernambuco | Móveis e eletrodomésticos,2026-09-01,80.70551
+Pernambuco | Móveis e eletrodomésticos,2026-10-01,81.20087
+Pernambuco | Móveis,2026-09-01,95.75654
+Pernambuco | Móveis,2026-10-01,90.92257
+Pernambuco | Eletrodomésticos,2026-09-01,77.48481
+Pernambuco | Eletrodomésticos,2026-10-01,79.92888
+Pernambuco | Combustíveis e lubrificantes,2026-09-01,102.61035
+Pernambuco | Combustíveis e lubrificantes,2026-10-01,106.56959
+"Pernambuco | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,130.13708
+"Pernambuco | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,138.06945
+"Pernambuco | Tecidos, vestuário e calçados",2026-09-01,65.35529
+"Pernambuco | Tecidos, vestuário e calçados",2026-10-01,70.55227
+Pernambuco | Varejo total,2026-09-01,110.84295
+Pernambuco | Varejo total,2026-10-01,113.15296
+Alagoas | Varejo total,2026-09-01,108.0576
+Alagoas | Varejo total,2026-10-01,115.01359
+Sergipe | Varejo total,2026-09-01,104.87149
+Sergipe | Varejo total,2026-10-01,109.26446
+Bahia | Hipermercados e supermercados,2026-09-01,117.3892
+Bahia | Hipermercados e supermercados,2026-10-01,126.75441
+"Bahia | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,139.6194
+"Bahia | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,150.98948
+"Bahia | Livros, jornais, revistas e papelaria",2026-09-01,34.57829
+"Bahia | Livros, jornais, revistas e papelaria",2026-10-01,43.32746
+"Bahia | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,56.46785
+"Bahia | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,55.73856
+Bahia | Outros artigos de uso pessoal e doméstico,2026-09-01,102.49415
+Bahia | Outros artigos de uso pessoal e doméstico,2026-10-01,111.03833
+Bahia | Móveis e eletrodomésticos,2026-09-01,86.65463
+Bahia | Móveis e eletrodomésticos,2026-10-01,88.76243
+Bahia | Móveis,2026-09-01,97.8096
+Bahia | Móveis,2026-10-01,96.58778
+Bahia | Eletrodomésticos,2026-09-01,80.61125
+Bahia | Eletrodomésticos,2026-10-01,86.23714
+Bahia | Combustíveis e lubrificantes,2026-09-01,117.76362
+Bahia | Combustíveis e lubrificantes,2026-10-01,122.49687
+"Bahia | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,114.95363
+"Bahia | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,124.57064
+"Bahia | Tecidos, vestuário e calçados",2026-09-01,70.67541
+"Bahia | Tecidos, vestuário e calçados",2026-10-01,76.43109
+Bahia | Varejo total,2026-09-01,111.67499
+Bahia | Varejo total,2026-10-01,119.50732
+Minas Gerais | Hipermercados e supermercados,2026-09-01,109.02181
+Minas Gerais | Hipermercados e supermercados,2026-10-01,128.60882
+"Minas Gerais | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,133.92707
+"Minas Gerais | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,135.69499
+"Minas Gerais | Livros, jornais, revistas e papelaria",2026-09-01,69.74905
+"Minas Gerais | Livros, jornais, revistas e papelaria",2026-10-01,75.54819
+"Minas Gerais | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,219.75412
+"Minas Gerais | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,201.55279
+Minas Gerais | Outros artigos de uso pessoal e doméstico,2026-09-01,101.91871
+Minas Gerais | Outros artigos de uso pessoal e doméstico,2026-10-01,103.81245
+Minas Gerais | Móveis e eletrodomésticos,2026-09-01,91.76496
+Minas Gerais | Móveis e eletrodomésticos,2026-10-01,93.31534
+Minas Gerais | Móveis,2026-09-01,63.45676
+Minas Gerais | Móveis,2026-10-01,62.03237
+Minas Gerais | Eletrodomésticos,2026-09-01,104.62292
+Minas Gerais | Eletrodomésticos,2026-10-01,108.64901
+Minas Gerais | Combustíveis e lubrificantes,2026-09-01,90.81765
+Minas Gerais | Combustíveis e lubrificantes,2026-10-01,92.62528
+"Minas Gerais | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,107.16676
+"Minas Gerais | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,126.00212
+"Minas Gerais | Tecidos, vestuário e calçados",2026-09-01,74.94947
+"Minas Gerais | Tecidos, vestuário e calçados",2026-10-01,74.13913
+Minas Gerais | Varejo total,2026-09-01,104.94264
+Minas Gerais | Varejo total,2026-10-01,115.57448
+Espírito Santo | Hipermercados e supermercados,2026-09-01,103.29228
+Espírito Santo | Hipermercados e supermercados,2026-10-01,115.44757
+"Espírito Santo | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,232.5742
+"Espírito Santo | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,210.61078
+"Espírito Santo | Livros, jornais, revistas e papelaria",2026-09-01,39.09107
+"Espírito Santo | Livros, jornais, revistas e papelaria",2026-10-01,43.82072
+"Espírito Santo | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,76.3405
+"Espírito Santo | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,125.33647
+Espírito Santo | Outros artigos de uso pessoal e doméstico,2026-09-01,96.33975
+Espírito Santo | Outros artigos de uso pessoal e doméstico,2026-10-01,155.81855
+Espírito Santo | Móveis e eletrodomésticos,2026-09-01,113.67855
+Espírito Santo | Móveis e eletrodomésticos,2026-10-01,115.28023
+Espírito Santo | Móveis,2026-09-01,127.30369
+Espírito Santo | Móveis,2026-10-01,119.17254
+Espírito Santo | Eletrodomésticos,2026-09-01,115.57114
+Espírito Santo | Eletrodomésticos,2026-10-01,118.53111
+Espírito Santo | Combustíveis e lubrificantes,2026-09-01,88.91453
+Espírito Santo | Combustíveis e lubrificantes,2026-10-01,93.50364
+"Espírito Santo | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,108.99789
+"Espírito Santo | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,121.22308
+"Espírito Santo | Tecidos, vestuário e calçados",2026-09-01,98.90322
+"Espírito Santo | Tecidos, vestuário e calçados",2026-10-01,104.50999
+Espírito Santo | Varejo total,2026-09-01,104.84528
+Espírito Santo | Varejo total,2026-10-01,123.87439
+Rio de Janeiro | Hipermercados e supermercados,2026-09-01,110.08729
+Rio de Janeiro | Hipermercados e supermercados,2026-10-01,119.4314
+"Rio de Janeiro | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,99.15796
+"Rio de Janeiro | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,105.68592
+"Rio de Janeiro | Livros, jornais, revistas e papelaria",2026-09-01,60.20366
+"Rio de Janeiro | Livros, jornais, revistas e papelaria",2026-10-01,67.69846
+"Rio de Janeiro | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,78.14832
+"Rio de Janeiro | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,91.67492
+Rio de Janeiro | Outros artigos de uso pessoal e doméstico,2026-09-01,65.31569
+Rio de Janeiro | Outros artigos de uso pessoal e doméstico,2026-10-01,70.61275
+Rio de Janeiro | Móveis e eletrodomésticos,2026-09-01,33.54842
+Rio de Janeiro | Móveis e eletrodomésticos,2026-10-01,38.3745
+Rio de Janeiro | Móveis,2026-09-01,52.17794
+Rio de Janeiro | Móveis,2026-10-01,57.37413
+Rio de Janeiro | Eletrodomésticos,2026-09-01,29.50993
+Rio de Janeiro | Eletrodomésticos,2026-10-01,34.19531
+Rio de Janeiro | Combustíveis e lubrificantes,2026-09-01,103.69521
+Rio de Janeiro | Combustíveis e lubrificantes,2026-10-01,101.56911
+"Rio de Janeiro | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,103.0586
+"Rio de Janeiro | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,110.94723
+"Rio de Janeiro | Tecidos, vestuário e calçados",2026-09-01,76.00794
+"Rio de Janeiro | Tecidos, vestuário e calçados",2026-10-01,76.97803
+Rio de Janeiro | Varejo total,2026-09-01,91.50295
+Rio de Janeiro | Varejo total,2026-10-01,97.26955
+São Paulo | Hipermercados e supermercados,2026-09-01,99.41769
+São Paulo | Hipermercados e supermercados,2026-10-01,106.12502
+"São Paulo | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,125.55241
+"São Paulo | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,125.48996
+"São Paulo | Livros, jornais, revistas e papelaria",2026-09-01,74.91335
+"São Paulo | Livros, jornais, revistas e papelaria",2026-10-01,77.15802
+"São Paulo | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,222.73946
+"São Paulo | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,127.66173
+São Paulo | Outros artigos de uso pessoal e doméstico,2026-09-01,83.21084
+São Paulo | Outros artigos de uso pessoal e doméstico,2026-10-01,85.87835
+São Paulo | Móveis e eletrodomésticos,2026-09-01,87.83373
+São Paulo | Móveis e eletrodomésticos,2026-10-01,89.19533
+São Paulo | Móveis,2026-09-01,64.8484
+São Paulo | Móveis,2026-10-01,63.39486
+São Paulo | Eletrodomésticos,2026-09-01,90.58909
+São Paulo | Eletrodomésticos,2026-10-01,92.56765
+São Paulo | Combustíveis e lubrificantes,2026-09-01,113.41697
+São Paulo | Combustíveis e lubrificantes,2026-10-01,118.3386
+"São Paulo | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,98.72217
+"São Paulo | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,104.9735
+"São Paulo | Tecidos, vestuário e calçados",2026-09-01,98.16003
+"São Paulo | Tecidos, vestuário e calçados",2026-10-01,99.27798
+São Paulo | Varejo total,2026-09-01,100.57554
+São Paulo | Varejo total,2026-10-01,104.25266
+Paraná | Hipermercados e supermercados,2026-09-01,111.73336
+Paraná | Hipermercados e supermercados,2026-10-01,117.92414
+"Paraná | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,120.9565
+"Paraná | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,122.48312
+"Paraná | Livros, jornais, revistas e papelaria",2026-09-01,59.74415
+"Paraná | Livros, jornais, revistas e papelaria",2026-10-01,65.3402
+"Paraná | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,72.55481
+"Paraná | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,69.15915
+Paraná | Outros artigos de uso pessoal e doméstico,2026-09-01,99.99497
+Paraná | Outros artigos de uso pessoal e doméstico,2026-10-01,112.09595
+Paraná | Móveis e eletrodomésticos,2026-09-01,134.01842
+Paraná | Móveis e eletrodomésticos,2026-10-01,127.53266
+Paraná | Móveis,2026-09-01,108.54619
+Paraná | Móveis,2026-10-01,105.00441
+Paraná | Eletrodomésticos,2026-09-01,146.02314
+Paraná | Eletrodomésticos,2026-10-01,137.97128
+Paraná | Combustíveis e lubrificantes,2026-09-01,103.62628
+Paraná | Combustíveis e lubrificantes,2026-10-01,111.35074
+"Paraná | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,110.68034
+"Paraná | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,117.12777
+"Paraná | Tecidos, vestuário e calçados",2026-09-01,87.46916
+"Paraná | Tecidos, vestuário e calçados",2026-10-01,91.94924
+Paraná | Varejo total,2026-09-01,109.5772
+Paraná | Varejo total,2026-10-01,115.2956
+Santa Catarina | Hipermercados e supermercados,2026-09-01,120.93288
+Santa Catarina | Hipermercados e supermercados,2026-10-01,127.87052
+"Santa Catarina | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,121.27491
+"Santa Catarina | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,124.96289
+"Santa Catarina | Livros, jornais, revistas e papelaria",2026-09-01,81.99823
+"Santa Catarina | Livros, jornais, revistas e papelaria",2026-10-01,93.78171
+"Santa Catarina | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,164.61934
+"Santa Catarina | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,120.87523
+Santa Catarina | Outros artigos de uso pessoal e doméstico,2026-09-01,95.90035
+Santa Catarina | Outros artigos de uso pessoal e doméstico,2026-10-01,107.36002
+Santa Catarina | Móveis e eletrodomésticos,2026-09-01,82.90627
+Santa Catarina | Móveis e eletrodomésticos,2026-10-01,87.7484
+Santa Catarina | Móveis,2026-09-01,73.74187
+Santa Catarina | Móveis,2026-10-01,75.80903
+Santa Catarina | Eletrodomésticos,2026-09-01,93.67967
+Santa Catarina | Eletrodomésticos,2026-10-01,98.71509
+Santa Catarina | Combustíveis e lubrificantes,2026-09-01,112.48453
+Santa Catarina | Combustíveis e lubrificantes,2026-10-01,117.47254
+"Santa Catarina | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,119.26877
+"Santa Catarina | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,126.33465
+"Santa Catarina | Tecidos, vestuário e calçados",2026-09-01,73.67841
+"Santa Catarina | Tecidos, vestuário e calçados",2026-10-01,78.33584
+Santa Catarina | Varejo total,2026-09-01,112.93257
+Santa Catarina | Varejo total,2026-10-01,118.40996
+Rio Grande do Sul | Hipermercados e supermercados,2026-09-01,116.05204
+Rio Grande do Sul | Hipermercados e supermercados,2026-10-01,125.01304
+"Rio Grande do Sul | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,119.25147
+"Rio Grande do Sul | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,124.64467
+"Rio Grande do Sul | Livros, jornais, revistas e papelaria",2026-09-01,59.2124
+"Rio Grande do Sul | Livros, jornais, revistas e papelaria",2026-10-01,64.37178
+"Rio Grande do Sul | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,84.01432
+"Rio Grande do Sul | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,78.11683
+Rio Grande do Sul | Outros artigos de uso pessoal e doméstico,2026-09-01,93.62669
+Rio Grande do Sul | Outros artigos de uso pessoal e doméstico,2026-10-01,112.89805
+Rio Grande do Sul | Móveis e eletrodomésticos,2026-09-01,85.33556
+Rio Grande do Sul | Móveis e eletrodomésticos,2026-10-01,88.79827
+Rio Grande do Sul | Móveis,2026-09-01,76.51741
+Rio Grande do Sul | Móveis,2026-10-01,77.97678
+Rio Grande do Sul | Eletrodomésticos,2026-09-01,104.06991
+Rio Grande do Sul | Eletrodomésticos,2026-10-01,109.45786
+Rio Grande do Sul | Combustíveis e lubrificantes,2026-09-01,114.25755
+Rio Grande do Sul | Combustíveis e lubrificantes,2026-10-01,118.33278
+"Rio Grande do Sul | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,116.28743
+"Rio Grande do Sul | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,125.06942
+"Rio Grande do Sul | Tecidos, vestuário e calçados",2026-09-01,72.5885
+"Rio Grande do Sul | Tecidos, vestuário e calçados",2026-10-01,81.59198
+Rio Grande do Sul | Varejo total,2026-09-01,108.57665
+Rio Grande do Sul | Varejo total,2026-10-01,116.62397
+Mato Grosso do Sul | Varejo total,2026-09-01,112.12769
+Mato Grosso do Sul | Varejo total,2026-10-01,117.11849
+Mato Grosso | Varejo total,2026-09-01,107.05567
+Mato Grosso | Varejo total,2026-10-01,110.34537
+Goiás | Hipermercados e supermercados,2026-09-01,108.5257
+Goiás | Hipermercados e supermercados,2026-10-01,114.698
+"Goiás | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,120.71184
+"Goiás | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,122.48096
+"Goiás | Livros, jornais, revistas e papelaria",2026-09-01,88.09703
+"Goiás | Livros, jornais, revistas e papelaria",2026-10-01,82.89751
+"Goiás | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,72.73988
+"Goiás | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,83.19818
+Goiás | Outros artigos de uso pessoal e doméstico,2026-09-01,100.38173
+Goiás | Outros artigos de uso pessoal e doméstico,2026-10-01,117.95266
+Goiás | Móveis e eletrodomésticos,2026-09-01,122.12636
+Goiás | Móveis e eletrodomésticos,2026-10-01,167.50416
+Goiás | Móveis,2026-09-01,114.03377
+Goiás | Móveis,2026-10-01,106.8323
+Goiás | Eletrodomésticos,2026-09-01,126.00598
+Goiás | Eletrodomésticos,2026-10-01,185.46113
+Goiás | Combustíveis e lubrificantes,2026-09-01,80.5683
+Goiás | Combustíveis e lubrificantes,2026-10-01,82.96751
+"Goiás | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,105.40211
+"Goiás | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,111.9686
+"Goiás | Tecidos, vestuário e calçados",2026-09-01,80.64284
+"Goiás | Tecidos, vestuário e calçados",2026-10-01,85.26851
+Goiás | Varejo total,2026-09-01,101.35302
+Goiás | Varejo total,2026-10-01,111.19728
+Distrito Federal | Hipermercados e supermercados,2026-09-01,124.53167
+Distrito Federal | Hipermercados e supermercados,2026-10-01,134.30153
+"Distrito Federal | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-09-01,124.49799
+"Distrito Federal | Artigos farmacêuticos, médicos, ortopédicos, de perfumaria e cosméticos",2026-10-01,124.69831
+"Distrito Federal | Livros, jornais, revistas e papelaria",2026-09-01,105.98036
+"Distrito Federal | Livros, jornais, revistas e papelaria",2026-10-01,116.34689
+"Distrito Federal | Equipamentos e materiais para escritório, informática e comunicação",2026-09-01,93.96451
+"Distrito Federal | Equipamentos e materiais para escritório, informática e comunicação",2026-10-01,100.83611
+Distrito Federal | Outros artigos de uso pessoal e doméstico,2026-09-01,102.177
+Distrito Federal | Outros artigos de uso pessoal e doméstico,2026-10-01,108.49449
+Distrito Federal | Móveis e eletrodomésticos,2026-09-01,118.04978
+Distrito Federal | Móveis e eletrodomésticos,2026-10-01,173.90541
+Distrito Federal | Móveis,2026-09-01,53.77652
+Distrito Federal | Móveis,2026-10-01,53.52497
+Distrito Federal | Eletrodomésticos,2026-09-01,137.22966
+Distrito Federal | Eletrodomésticos,2026-10-01,209.58971
+Distrito Federal | Combustíveis e lubrificantes,2026-09-01,89.31644
+Distrito Federal | Combustíveis e lubrificantes,2026-10-01,87.56128
+"Distrito Federal | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-09-01,123.47206
+"Distrito Federal | Hipermercados, supermercados, produtos alimentícios, bebidas e fumo",2026-10-01,132.30727
+"Distrito Federal | Tecidos, vestuário e calçados",2026-09-01,86.21005
+"Distrito Federal | Tecidos, vestuário e calçados",2026-10-01,91.55373
+Distrito Federal | Varejo total,2026-09-01,112.61303
+Distrito Federal | Varejo total,2026-10-01,121.58357

@@ -5,7 +5,7 @@ os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 import numpy as np
 import pandas as pd
 import torch
-from comum import carrega_painel, ORIGENS, H, QUANTIS, formato_longo, contexto, SUFIXO
+from comum import carrega_painel, ORIGENS, H, QUANTIS, formato_longo, contexto, SUFIXO, REVISOES
 
 torch.manual_seed(0)
 torch.set_num_threads(2)
@@ -16,7 +16,7 @@ series = {u: g.set_index("data").valor for u, g in p.groupby("unique_id")}
 if nome.startswith("Chronos"):
     from chronos import BaseChronosPipeline
     repo = {"Chronos-Bolt small": "amazon/chronos-bolt-small", "Chronos-Bolt base": "amazon/chronos-bolt-base"}[nome]
-    pipe = BaseChronosPipeline.from_pretrained(repo, device_map="cpu", torch_dtype=torch.float32)
+    pipe = BaseChronosPipeline.from_pretrained(repo, device_map="cpu", torch_dtype=torch.float32, revision=REVISOES[repo])
 
     def prever(contextos):
         q, _ = pipe.predict_quantiles(inputs=[torch.tensor(c, dtype=torch.float32) for c in contextos],
@@ -24,7 +24,8 @@ if nome.startswith("Chronos"):
         return q.numpy()  # (n, H, 9)
 elif nome == "TimesFM 2.5":
     import timesfm
-    m = timesfm.TimesFM_2p5_200M_torch.from_pretrained("google/timesfm-2.5-200m-pytorch")
+    m = timesfm.TimesFM_2p5_200M_torch.from_pretrained("google/timesfm-2.5-200m-pytorch",
+                                                       revision=REVISOES["google/timesfm-2.5-200m-pytorch"])
     m.compile(timesfm.ForecastConfig(max_context=512, max_horizon=128, normalize_inputs=True,
                                      use_continuous_quantile_head=True, force_flip_invariance=True,
                                      infer_is_positive=True, fix_quantile_crossing=True))

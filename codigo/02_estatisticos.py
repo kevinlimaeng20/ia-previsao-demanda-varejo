@@ -5,7 +5,7 @@ import pandas as pd
 from statsforecast import StatsForecast
 from statsforecast.models import SeasonalNaive, AutoETS, AutoTheta, AutoARIMA
 import os
-from comum import carrega_painel, ORIGENS, FIM_USO, H, QCOLS, SUFIXO
+from comum import carrega_painel, ORIGENS, FIM_USO, H, QCOLS, SUFIXO, CONJ
 
 p = carrega_painel()
 df = p.rename(columns={"data": "ds", "valor": "y"})[["unique_id", "ds", "y"]]
@@ -22,7 +22,15 @@ if os.environ.get("FM_MODELOS"):
 NIVEIS = [20, 40, 60, 80]
 t0 = time.time()
 sf = StatsForecast(models=modelos, freq="MS", n_jobs=2)
-cv = sf.cross_validation(df=df, h=H, step_size=1, n_windows=len(ORIGENS), level=NIVEIS)
+if CONJ == "prospectivo":   # origens até o fim dos dados: um ajuste por origem, como na validação cruzada com reajuste
+    partes = []
+    for o in ORIGENS:
+        f = sf.forecast(df=df[df.ds <= o], h=H, level=NIVEIS)
+        f = f.reset_index() if "unique_id" not in f.columns else f
+        partes.append(f.assign(cutoff=o))
+    cv = pd.concat(partes, ignore_index=True)
+else:
+    cv = sf.cross_validation(df=df, h=H, step_size=1, n_windows=len(ORIGENS), level=NIVEIS)
 print(f"tempo: {time.time() - t0:.0f}s")
 cv = cv.reset_index() if "unique_id" not in cv.columns else cv
 assert cv.cutoff.min() == ORIGENS[0] and cv.cutoff.max() == ORIGENS[-1], (cv.cutoff.min(), cv.cutoff.max())

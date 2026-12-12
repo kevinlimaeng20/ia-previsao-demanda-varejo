@@ -12,7 +12,7 @@ from base import OUT, painel, QCOLS
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 from chronos import Chronos2Pipeline
-from comum import ORIGENS_TESTE, QUANTIS
+from comum import ORIGENS, ORIGENS_TESTE, QUANTIS, REVISOES, SUFIXO
 
 modo = sys.argv[1]; PASSOS = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
 torch.set_num_threads(2); torch.manual_seed(0)
@@ -42,7 +42,7 @@ def entrada(u, ate, futuro=False):
     return e
 
 
-pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
+pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu", revision=REVISOES["amazon/chronos-2"])
 t0 = time.time()
 if modo.startswith("ft"):
     lote = 32 if modo == "ft_uni" else 4 * (1 + len(PASS + FUT))  # 4 séries por lote (limite de memória)
@@ -50,7 +50,8 @@ if modo.startswith("ft"):
                     output_dir=tempfile.mkdtemp(prefix=f"c2_{modo}_"), logging_steps=50, report_to="none", disable_tqdm=True)
     print("ajuste fino:", f"{time.time() - t0:.0f}s", flush=True)
 out = []; us = list(series)
-for o in ORIGENS_TESTE:
+ORIG = ORIGENS if modo == "cruzado" else ORIGENS_TESTE   # o modo em conjunto também roda no teste prospectivo
+for o in ORIG:
     kw = dict(cross_learning=True, batch_size=256) if modo == "cruzado" else dict(batch_size=256)
     q, _ = pipe.predict_quantiles([entrada(u, o, futuro=True) for u in us], prediction_length=H, quantile_levels=QUANTIS, **kw)
     for u, Q in zip(us, q):
@@ -59,4 +60,4 @@ for o in ORIGENS_TESTE:
         out.append(g)
     print(o.date(), f"{time.time() - t0:.0f}s", flush=True)
 nome = {"cruzado": "Chronos-2 conjunto", "ft_uni": "Chronos-2 ajustado", "ft_cov": "Chronos-2 ajustado + fatores"}[modo]
-pd.concat(out, ignore_index=True).assign(modelo=nome).to_parquet(f"{OUT}/c2_{modo}.parquet", index=False); print("ok", modo)
+pd.concat(out, ignore_index=True).assign(modelo=nome).to_parquet(f"{OUT}/c2_{modo}{SUFIXO if modo == 'cruzado' else ''}.parquet", index=False); print("ok", modo)

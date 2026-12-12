@@ -1,0 +1,11 @@
+modelo,dados_exigidos,licenca,implantacao,tempo_por_origem_s,cpu_por_origem_s,memoria_max_gb,custo_por_origem_usd,custo_100mil_series_usd
+"Estatísticos (ingênuo, ETS, Theta, ARIMA)",histórico de cada série,Apache Software License 2.0,pip; CPU; um ajuste por série e origem,39.184615384615384,74.9076923076923,0.34384765625,0.0008589019119365984,0.502281819845964
+LightGBM,histórico de todas as séries,MIT,pip; CPU; busca de hiperparâmetros uma vez e reajuste anual,10.376923076923077,15.623076923076923,1.84560546875,0.00019931823380784253,0.11656037064786112
+LightGBM + fatores,histórico + 29 fatores externos com data de divulgação,MIT,pip; CPU; exige coleta mensal dos fatores e controle das defasagens de divulgação,14.338461538461539,22.923076923076923,2.4466796875,0.0003010728808293269,0.17606601218089293
+LightGBM + fatores selecionados,"histórico + fatores de economia, clima e calendário",MIT,"como o anterior, com menos fontes",13.338461538461539,21.015384615384615,2.3193359375,0.0002745034055138221,0.16052830731802462
+Chronos-Bolt Small,histórico de cada série,apache-2.0,pip; CPU; download dos pesos; sem treino,1.8461538461538463,2.8,1.32802734375,3.451110234375e-05,0.02018193119517544
+Chronos-Bolt Base,histórico de cada série,apache-2.0,pip; CPU; download dos pesos; sem treino,5.023076923076923,9.069230769230769,2.17900390625,0.00011549188150165263,0.06753911198927054
+TimesFM 2.5,histórico de cada série,apache-2.0,pip; CPU; download dos pesos; sem treino,56.107692307692304,110.16153846153846,2.47626953125,0.0014102444830904446,0.8247043760762834
+Moirai 2.0,histórico de cada série,cc-by-nc-4.0,ambiente Python 3.11 separado (uni2ts exige numpy < 2); uso só não comercial,1.6538461538461537,2.1846153846153844,0.50732421875,2.5600025101412257e-05,0.014970774913106583
+Chronos-2,histórico de cada série,apache-2.0,pip; CPU; download dos pesos; sem treino,5.276923076923077,9.638461538461538,1.5873046875,0.00011871932618689904,0.06942650654204623
+Chronos-2 conjunto,"histórico de todas as séries, previstas juntas",apache-2.0,pip; CPU; todas as séries numa chamada,6.123076923076923,11.146153846153847,1.65029296875,0.00013780686927584136,0.08058881244201249
